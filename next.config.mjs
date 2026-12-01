@@ -2,10 +2,18 @@ import createNextIntlPlugin from 'next-intl/plugin'
 
 const withNextIntl = createNextIntlPlugin('./src/app/_i18n/request.ts')
 
-let r2Hostname = ''
+let r2RemotePattern
 if (process.env.CLOUDFLARE_PUBLIC_URL) {
   try {
-    r2Hostname = new URL(process.env.CLOUDFLARE_PUBLIC_URL).hostname
+    const publicUrl = new URL(process.env.CLOUDFLARE_PUBLIC_URL)
+    const pathname = publicUrl.pathname.replace(/\/+$/, '')
+
+    r2RemotePattern = {
+      protocol: publicUrl.protocol.slice(0, -1),
+      hostname: publicUrl.hostname,
+      port: publicUrl.port,
+      pathname: `${pathname}/**`,
+    }
   } catch (error) {
     console.warn(
       'The variable CLOUDFLARE_PUBLIC_URL is invalid or missing. Please check your environment variables: ',
@@ -42,13 +50,8 @@ const nextConfig = {
   },
 }
 
-if (r2Hostname) {
-  nextConfig.images.remotePatterns.push({
-    protocol: 'https',
-    hostname: r2Hostname,
-    port: '',
-    pathname: '/**',
-  })
+if (r2RemotePattern) {
+  nextConfig.images.remotePatterns.push(r2RemotePattern)
 }
 
 export default withNextIntl(nextConfig)

@@ -1,0 +1,4077 @@
+{
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "isDefault": false
+    },
+    {
+      "code": "pt",
+      "name": "Português",
+      "isDefault": true
+    }
+  ],
+  "profiles": [
+    {
+      "id": "7901d479-88a3-4eb3-bcd3-098fd636805f",
+      "email": "contato@robsonhrodrigues.com.br",
+      "phone": "+5511982145920",
+      "locationUrl": "https://maps.app.goo.gl/vTWz8snMHN1RdMkK6",
+      "avatarUrl": "http://localhost:4566/meu-bucket-portfolio/006f9ada-68b4-4f21-a3ae-d2e8788690b7-avatar.png",
+      "createdAt": "2026-09-28T20:52:11.631Z",
+      "updatedAt": "2026-11-13T21:53:38.197Z",
+      "name": "Robson H. Rodrigues"
+    }
+  ],
+  "profileTranslations": [
+    {
+      "id": "49579513-57ef-4e29-a75a-331c9067fa5a",
+      "profileId": "7901d479-88a3-4eb3-bcd3-098fd636805f",
+      "locale": "pt",
+      "locationName": "Jundiaí - São Paulo / Brasil",
+      "bio": "Desenvolvedor Full Stack e Analista de Sistemas focado na modernização e criação de aplicações web escaláveis. Tenho sólida experiência com interfaces reativas em React.js, integração de APIs RESTful e refatoração de sistemas legados em PHP. Possuo vivência em infraestrutura (Docker, Linux) e modelagem de dados.",
+      "title": "Desenvolvedor Web",
+      "objective": "Em busca de recolocação profissional e novos desafios como Analista de Sistemas / Desenvolvedor Full Stack, com disponibilidade para atuação em formato remoto, presencial ou híbrido."
+    },
+    {
+      "id": "c7b601da-d097-492f-b288-f567b3121d98",
+      "profileId": "7901d479-88a3-4eb3-bcd3-098fd636805f",
+      "locale": "en",
+      "locationName": "Jundiaí - São Paulo / Brazil",
+      "bio": "Full Stack Developer and Systems Analyst focused on modernizing and creating scalable web applications. I have solid experience with reactive interfaces in React.js, RESTful API integration, and refactoring legacy systems in PHP. I also have experience in infrastructure (Docker, Linux) and data modeling.",
+      "title": "Web Developer",
+      "objective": "Seeking professional relocation and new challenges as a Systems Analyst / Full Stack Developer, with availability to work remotely, in person, or in a hybrid format."
+    }
+  ],
+  "socialLinks": [
+    {
+      "id": "8e6ff75d-f0d3-4108-9af8-baa7b72116cd",
+      "name": "GitHub",
+      "url": "https://github.com/Robson16",
+      "order": 1,
+      "createdAt": "2026-09-28T20:56:16.700Z",
+      "updatedAt": "2026-09-28T20:56:16.700Z",
+      "icon": "github"
+    },
+    {
+      "id": "417dce02-0721-41d3-ac47-f46b7964a17a",
+      "name": "GitLab",
+      "url": "https://gitlab.com/Robson16",
+      "order": 2,
+      "createdAt": "2026-09-28T20:56:16.700Z",
+      "updatedAt": "2026-09-28T20:56:16.700Z",
+      "icon": "gitlab"
+    },
+    {
+      "id": "604797fd-d6a7-44ab-97b7-caa91637e262",
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/robson-h-rodrigues-93341746/",
+      "order": 3,
+      "createdAt": "2026-09-28T20:56:16.700Z",
+      "updatedAt": "2026-09-28T20:56:16.700Z",
+      "icon": "linkedin"
+    }
+  ],
+  "educations": [
+    {
+      "id": "f69fa8b1-7d5c-45e3-b67d-2c169c80a347",
+      "startDate": "2024-07-01T06:00:00.000Z",
+      "endDate": null,
+      "order": 1,
+      "createdAt": "2026-09-28T20:52:14.701Z",
+      "updatedAt": "2026-09-28T20:52:14.701Z"
+    },
+    {
+      "id": "29c9033f-c6d0-4d41-bc30-56968be40927",
+      "startDate": "2015-07-01T06:00:00.000Z",
+      "endDate": "2016-12-01T04:00:00.000Z",
+      "order": 2,
+      "createdAt": "2026-09-28T20:52:15.364Z",
+      "updatedAt": "2026-09-28T20:52:15.364Z"
+    },
+    {
+      "id": "8dd9eee7-8f37-4677-8bf9-3920636d6270",
+      "startDate": "2010-01-01T04:00:00.000Z",
+      "endDate": "2012-12-01T04:00:00.000Z",
+      "order": 3,
+      "createdAt": "2026-09-28T20:52:16.030Z",
+      "updatedAt": "2026-09-28T20:52:16.030Z"
+    }
+  ],
+  "educationTranslations": [
+    {
+      "id": "070df6fe-6cf7-4de3-93f1-17d2387b32f4",
+      "educationId": "29c9033f-c6d0-4d41-bc30-56968be40927",
+      "locale": "pt",
+      "title": "Informática para Internet",
+      "institution": "Etec Vasco Antônio Venchiarutti",
+      "description": "Desenvolvimento de aplicativos web e móveis, com foco em programação, design, banco de dados, marketing digital e empreendedorismo."
+    },
+    {
+      "id": "15dc395d-ab12-4496-ac80-5a2c42642851",
+      "educationId": "f69fa8b1-7d5c-45e3-b67d-2c169c80a347",
+      "locale": "pt",
+      "title": "Análise de Sistemas",
+      "institution": "Fatec Jundiaí - Faculdade de Tecnologia - Deputado Ary Fossen",
+      "description": "Análise, projeto, documentação, teste, implantação e manutenção de sistemas computacionais, com foco em linguagens de programação, metodologias de projetos e garantia da qualidade e segurança dos sistemas."
+    },
+    {
+      "id": "210ebde4-bfdc-42a4-8154-40d84c30d546",
+      "educationId": "8dd9eee7-8f37-4677-8bf9-3920636d6270",
+      "locale": "pt",
+      "title": "Gestão da Informação",
+      "institution": "Fatec Jundiaí - Faculdade de Tecnologia - Deputado Ary Fossen",
+      "description": "Gestão dos recursos de infraestrutura e sistemas informatizados, com ênfase em administração de banco de dados, níveis de serviço, e a utilização estratégica dos sistemas de informação nas organizações."
+    },
+    {
+      "id": "3a20a161-2c46-4a06-b31a-328a9fbd7ef4",
+      "educationId": "8dd9eee7-8f37-4677-8bf9-3920636d6270",
+      "locale": "en",
+      "title": "Information Management",
+      "institution": "Fatec Jundiaí - Faculty of Technology - Deputy Ary Fossen",
+      "description": "Management of infrastructure resources and computerized systems, with an emphasis on database administration, service levels, and the strategic use of information systems in organizations."
+    },
+    {
+      "id": "d7cb41a5-c16a-41cf-ac1b-6ed798c16f98",
+      "educationId": "29c9033f-c6d0-4d41-bc30-56968be40927",
+      "locale": "en",
+      "title": "Internet Informatics",
+      "institution": "Etec Vasco Antônio Venchiarutti",
+      "description": "Development of web and mobile applications, with a focus on programming, design, databases, digital marketing, and entrepreneurship."
+    },
+    {
+      "id": "f5aef2e0-7045-479e-9fd6-002a0fd990c8",
+      "educationId": "f69fa8b1-7d5c-45e3-b67d-2c169c80a347",
+      "locale": "en",
+      "title": "Systems Analysis",
+      "institution": "Fatec Jundiaí - Faculty of Technology - Deputy Ary Fossen",
+      "description": "Analysis, design, documentation, testing, implementation, and maintenance of computer systems, with a focus on programming languages, project methodologies, and ensuring the quality and security of systems."
+    }
+  ],
+  "features": [
+    {
+      "id": "111037f6-15e4-4f3f-ae9a-9511aad81646",
+      "icon": "code",
+      "order": 1,
+      "createdAt": "2026-09-28T20:52:12.699Z",
+      "updatedAt": "2026-09-28T20:52:12.699Z"
+    },
+    {
+      "id": "319ef72e-46be-4cd2-b4ea-9145c9398c63",
+      "icon": "database",
+      "order": 2,
+      "createdAt": "2026-09-28T20:52:13.367Z",
+      "updatedAt": "2026-09-28T20:52:13.367Z"
+    },
+    {
+      "id": "5e59915d-572d-4b5e-9c31-2de04254488f",
+      "icon": "performance",
+      "order": 3,
+      "createdAt": "2026-09-28T20:52:14.045Z",
+      "updatedAt": "2026-09-28T20:52:14.045Z"
+    }
+  ],
+  "featureTranslations": [
+    {
+      "id": "3c5bde82-cdbc-4475-a449-512892c459bb",
+      "featureId": "111037f6-15e4-4f3f-ae9a-9511aad81646",
+      "locale": "pt",
+      "title": "Desenvolvimento Web e Mobile",
+      "description": "Criação de aplicações web e mobile responsivas e escaláveis, utilizando tecnologias modernas para garantir alta performance, segurança e uma excelente experiência do usuário."
+    },
+    {
+      "id": "8f8a5f60-2fc6-4a9e-91da-5fa03db94801",
+      "featureId": "111037f6-15e4-4f3f-ae9a-9511aad81646",
+      "locale": "en",
+      "title": "Web and Mobile Development",
+      "description": "Creation of responsive and scalable web and mobile applications, using modern technologies to ensure high performance, security, and an excellent user experience."
+    },
+    {
+      "id": "c427b86a-8b24-4481-bd84-15501c648618",
+      "featureId": "5e59915d-572d-4b5e-9c31-2de04254488f",
+      "locale": "pt",
+      "title": "Boas Práticas e Performance",
+      "description": "Aplicação de princípios como SOLID, TDD e DDD para garantir código limpo e sustentável. Implementação de estratégias para otimizar a performance das aplicações, seguindo as melhores práticas do mercado."
+    },
+    {
+      "id": "dd8e25f1-af69-45ad-83aa-9b6e95e7f931",
+      "featureId": "319ef72e-46be-4cd2-b4ea-9145c9398c63",
+      "locale": "pt",
+      "title": "API e Banco de Dados",
+      "description": "Desenvolvimento de APIs eficientes e bem estruturadas, garantindo integração fluida entre sistemas. Trabalho com bancos de dados relacionais e não relacionais, com foco em otimização e escalabilidade."
+    },
+    {
+      "id": "e436a99a-68f7-40f0-b19c-7467c79466c4",
+      "featureId": "5e59915d-572d-4b5e-9c31-2de04254488f",
+      "locale": "en",
+      "title": "Best Practices and Performance",
+      "description": "Application of principles such as SOLID, TDD, and DDD to ensure clean and sustainable code. Implementation of strategies to optimize application performance, following market best practices."
+    },
+    {
+      "id": "e87f0489-8b66-4208-8951-0d2881f5c550",
+      "featureId": "319ef72e-46be-4cd2-b4ea-9145c9398c63",
+      "locale": "en",
+      "title": "API and Database",
+      "description": "Development of efficient and well-structured APIs, ensuring smooth integration between systems. Work with relational and non-relational databases, focusing on optimization and scalability."
+    }
+  ],
+  "skills": [
+    {
+      "id": "068024f2-1272-4b41-8d1a-bce8819a80c9",
+      "icon": "SiVitest",
+      "category": "tools",
+      "createdAt": "2026-10-08T18:57:10.772Z",
+      "updatedAt": "2026-10-08T18:57:10.772Z"
+    },
+    {
+      "id": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:43.689Z",
+      "updatedAt": "2026-09-24T04:26:43.689Z"
+    },
+    {
+      "id": "0d04a3ee-f73e-48ef-abbd-7c7527e6fe32",
+      "icon": null,
+      "category": "Professional",
+      "createdAt": "2026-09-24T04:26:27.009Z",
+      "updatedAt": "2026-09-24T04:26:27.009Z"
+    },
+    {
+      "id": "14854d89-5348-46bb-a6a4-4924072a79c9",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:46.501Z",
+      "updatedAt": "2026-09-24T04:26:46.501Z"
+    },
+    {
+      "id": "175a7504-cd96-4fc8-aed8-0a40c5892101",
+      "icon": null,
+      "category": "Professional",
+      "createdAt": "2026-09-24T04:26:26.350Z",
+      "updatedAt": "2026-09-24T04:26:26.350Z"
+    },
+    {
+      "id": "18e55667-296c-4a84-9790-ee4e23d34696",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:27:19.424Z",
+      "updatedAt": "2026-09-24T04:27:19.424Z"
+    },
+    {
+      "id": "2b562403-b51b-4e13-bfd7-ac0809d9e92d",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:22.967Z",
+      "updatedAt": "2026-09-24T04:26:22.967Z"
+    },
+    {
+      "id": "340a4802-f4d3-4237-b577-fc370920d7a5",
+      "icon": null,
+      "category": "Professional",
+      "createdAt": "2026-09-24T04:26:27.672Z",
+      "updatedAt": "2026-09-24T04:26:27.672Z"
+    },
+    {
+      "id": "3674b17b-0184-4fb6-8348-a86e199daaa5",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:24.193Z",
+      "updatedAt": "2026-09-24T04:26:24.193Z"
+    },
+    {
+      "id": "4b1868e1-b6a9-4d50-a897-fb797c72478e",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:27:18.457Z",
+      "updatedAt": "2026-09-24T04:27:18.457Z"
+    },
+    {
+      "id": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:54.629Z",
+      "updatedAt": "2026-09-24T04:26:54.629Z"
+    },
+    {
+      "id": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:19.658Z",
+      "updatedAt": "2026-09-24T04:26:19.658Z"
+    },
+    {
+      "id": "61794c15-0cec-4df2-9b85-93c1f4a93e70",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:55.547Z",
+      "updatedAt": "2026-09-24T04:26:55.547Z"
+    },
+    {
+      "id": "63a9e264-87ef-4b8f-9978-2a5005dac318",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:58.127Z",
+      "updatedAt": "2026-09-24T04:26:58.127Z"
+    },
+    {
+      "id": "7491f865-e5ef-4f61-9d2e-1de47334617e",
+      "icon": "RiPlayLargeFill",
+      "category": "tools",
+      "createdAt": "2026-10-08T18:58:27.252Z",
+      "updatedAt": "2026-10-08T18:58:27.252Z"
+    },
+    {
+      "id": "823a28aa-a488-4a48-9d76-3bfee341eda9",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:24.859Z",
+      "updatedAt": "2026-09-24T04:26:24.859Z"
+    },
+    {
+      "id": "9605f180-b4c4-4bfe-9213-9871b1576777",
+      "icon": "SiPostgresql",
+      "category": "backend",
+      "createdAt": "2026-10-08T18:56:00.213Z",
+      "updatedAt": "2026-10-08T18:56:00.213Z"
+    },
+    {
+      "id": "9b205bfd-9e16-4b88-824b-a303d20a4c50",
+      "icon": "SiNextdotjs",
+      "category": "frontend",
+      "createdAt": "2026-10-08T19:10:52.903Z",
+      "updatedAt": "2026-10-08T19:10:52.903Z"
+    },
+    {
+      "id": "b23ecab0-28a1-446e-a24c-38f0fe6c2e3b",
+      "icon": "SiPrisma",
+      "category": "backend",
+      "createdAt": "2026-10-08T18:55:29.707Z",
+      "updatedAt": "2026-10-08T18:55:29.707Z"
+    },
+    {
+      "id": "b330af02-34fc-434f-99d2-2639a7bf2fc0",
+      "icon": null,
+      "category": "Professional",
+      "createdAt": "2026-09-24T04:26:25.521Z",
+      "updatedAt": "2026-09-24T04:26:25.521Z"
+    },
+    {
+      "id": "b4d57fdf-cf7f-4a04-84cf-9795f6528126",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:42.897Z",
+      "updatedAt": "2026-09-24T04:26:42.897Z"
+    },
+    {
+      "id": "be53910c-0ff9-401f-98fb-be15af8e5408",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:20.329Z",
+      "updatedAt": "2026-09-24T04:26:20.329Z"
+    },
+    {
+      "id": "d82bab25-e819-49dd-8b52-11b9e3a0e86c",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:42.091Z",
+      "updatedAt": "2026-09-24T04:26:42.091Z"
+    },
+    {
+      "id": "dd947804-5408-4077-b379-28cb6d694ed5",
+      "icon": "SiNestjs",
+      "category": "backend",
+      "createdAt": "2026-10-08T19:11:51.061Z",
+      "updatedAt": "2026-10-08T19:11:51.061Z"
+    },
+    {
+      "id": "e63e3ca6-400a-49fb-bea2-8b1c1febf194",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:26:41.282Z",
+      "updatedAt": "2026-09-24T04:26:41.282Z"
+    },
+    {
+      "id": "ebd9bb9f-204f-47de-b1b8-7671f2fdfafe",
+      "icon": null,
+      "category": "Technical",
+      "createdAt": "2026-09-24T04:27:06.449Z",
+      "updatedAt": "2026-09-24T04:27:06.449Z"
+    },
+    {
+      "id": "ed73e569-2b32-4cd5-93ed-e2e499ece08a",
+      "icon": "SiCloudflare",
+      "category": "backend",
+      "createdAt": "2026-10-08T18:56:36.484Z",
+      "updatedAt": "2026-10-08T18:56:36.484Z"
+    }
+  ],
+  "skillTranslations": [
+    {
+      "id": "07e82fab-0922-4369-b721-b97b402d14fd",
+      "skillId": "18e55667-296c-4a84-9790-ee4e23d34696",
+      "locale": "pt",
+      "name": "SpeechRecognition API"
+    },
+    {
+      "id": "0823e629-d644-4a4a-bad7-f8a86101fe09",
+      "skillId": "ebd9bb9f-204f-47de-b1b8-7671f2fdfafe",
+      "locale": "en",
+      "name": "WooCommerce"
+    },
+    {
+      "id": "0849c083-47ab-43a1-90d2-0b2d24026e75",
+      "skillId": "dd947804-5408-4077-b379-28cb6d694ed5",
+      "locale": "en",
+      "name": "Nest.js"
+    },
+    {
+      "id": "0852158a-55d0-405c-b0b7-57a4249764d6",
+      "skillId": "dd947804-5408-4077-b379-28cb6d694ed5",
+      "locale": "pt",
+      "name": "Nest.js"
+    },
+    {
+      "id": "08b0891f-4c4e-4f12-b32c-96ba05cbd13d",
+      "skillId": "61794c15-0cec-4df2-9b85-93c1f4a93e70",
+      "locale": "en",
+      "name": "Styled Components"
+    },
+    {
+      "id": "094ce860-2fa5-41ce-907a-5991fae7b0ad",
+      "skillId": "b23ecab0-28a1-446e-a24c-38f0fe6c2e3b",
+      "locale": "pt",
+      "name": "Prisma"
+    },
+    {
+      "id": "09661003-4c2f-4c44-8097-9fe59d6870ea",
+      "skillId": "175a7504-cd96-4fc8-aed8-0a40c5892101",
+      "locale": "pt",
+      "name": "Trabalho em Equipe"
+    },
+    {
+      "id": "0d8355ea-d9de-4e0e-bb8f-524ad36dacdc",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c",
+      "locale": "en",
+      "name": "Node.js"
+    },
+    {
+      "id": "0ec2e1be-9bf6-4260-b941-3acf9e19010f",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d",
+      "locale": "en",
+      "name": "PHP"
+    },
+    {
+      "id": "1f5b1d98-252c-436a-a5ce-dd6b001743c3",
+      "skillId": "4b1868e1-b6a9-4d50-a897-fb797c72478e",
+      "locale": "pt",
+      "name": "Tailwind CSS"
+    },
+    {
+      "id": "2aabcc06-a024-4b08-ac7f-5e7f65c2cd06",
+      "skillId": "7491f865-e5ef-4f61-9d2e-1de47334617e",
+      "locale": "pt",
+      "name": "Playwright"
+    },
+    {
+      "id": "2c5e4c7f-704c-4fa2-9559-aec2b5bb6a03",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9",
+      "locale": "pt",
+      "name": "Java"
+    },
+    {
+      "id": "3326ba28-9660-4338-9158-8439ea9825fe",
+      "skillId": "0d04a3ee-f73e-48ef-abbd-7c7527e6fe32",
+      "locale": "pt",
+      "name": "Gerenciamento de Projetos"
+    },
+    {
+      "id": "3470d6d5-3b1a-4e4d-b2d8-5de6419885ec",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61",
+      "locale": "en",
+      "name": "Babel"
+    },
+    {
+      "id": "362ef987-1a8c-4971-8749-40949db3125e",
+      "skillId": "ed73e569-2b32-4cd5-93ed-e2e499ece08a",
+      "locale": "en",
+      "name": "Cloudflare R2"
+    },
+    {
+      "id": "377dfba0-1a44-456d-94ba-11914e177679",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9",
+      "locale": "en",
+      "name": "Java"
+    },
+    {
+      "id": "3dab9d34-c277-434e-ad27-c45b4cf02667",
+      "skillId": "b23ecab0-28a1-446e-a24c-38f0fe6c2e3b",
+      "locale": "en",
+      "name": "Prisma"
+    },
+    {
+      "id": "466d2c94-92ed-4a1c-b723-ec8c3dfd01e8",
+      "skillId": "340a4802-f4d3-4237-b577-fc370920d7a5",
+      "locale": "pt",
+      "name": "Autodidatismo"
+    },
+    {
+      "id": "49707a1b-6a6b-4704-9de8-b69f8b4d2509",
+      "skillId": "0d04a3ee-f73e-48ef-abbd-7c7527e6fe32",
+      "locale": "en",
+      "name": "Project Management"
+    },
+    {
+      "id": "4c31087a-8d65-4a38-9fcb-f07bdcb8233a",
+      "skillId": "14854d89-5348-46bb-a6a4-4924072a79c9",
+      "locale": "en",
+      "name": "Gulp"
+    },
+    {
+      "id": "4e9564be-fb70-4e48-baa4-21e79fe2eac3",
+      "skillId": "9605f180-b4c4-4bfe-9213-9871b1576777",
+      "locale": "en",
+      "name": "PostgreSQL"
+    },
+    {
+      "id": "51c5cd67-4250-45e8-a629-f5e98500de7d",
+      "skillId": "9605f180-b4c4-4bfe-9213-9871b1576777",
+      "locale": "pt",
+      "name": "PostgreSQL"
+    },
+    {
+      "id": "5941833f-41bf-4715-a371-a726c5e130be",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194",
+      "locale": "en",
+      "name": "SASS"
+    },
+    {
+      "id": "61b6fd74-8210-4f40-b1b7-904b78bd9ba1",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee",
+      "locale": "pt",
+      "name": "React.js"
+    },
+    {
+      "id": "63c6f978-bb2d-4ee8-87b4-805c4a153127",
+      "skillId": "7491f865-e5ef-4f61-9d2e-1de47334617e",
+      "locale": "en",
+      "name": "Playwright"
+    },
+    {
+      "id": "66101813-d726-4876-8a13-c38a38635001",
+      "skillId": "340a4802-f4d3-4237-b577-fc370920d7a5",
+      "locale": "en",
+      "name": "Self-taught"
+    },
+    {
+      "id": "6764632b-88f2-4081-a576-432e044dd605",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c",
+      "locale": "pt",
+      "name": "Node.js"
+    },
+    {
+      "id": "721b327d-2e64-4603-9977-330584001369",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408",
+      "locale": "pt",
+      "name": "TypeScript"
+    },
+    {
+      "id": "7b8a3e6e-49ea-4cbb-8e0d-5c078b6bc132",
+      "skillId": "ed73e569-2b32-4cd5-93ed-e2e499ece08a",
+      "locale": "pt",
+      "name": "Cloudflare R2"
+    },
+    {
+      "id": "804b949d-c823-4208-949c-d01717dcfe71",
+      "skillId": "175a7504-cd96-4fc8-aed8-0a40c5892101",
+      "locale": "en",
+      "name": "Teamwork"
+    },
+    {
+      "id": "862a20ce-e8d4-4535-be7f-6b0009b3fa2d",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318",
+      "locale": "pt",
+      "name": "WordPress Block Theme"
+    },
+    {
+      "id": "863bde3c-b6cb-4dec-b133-bac5c7b78abc",
+      "skillId": "ebd9bb9f-204f-47de-b1b8-7671f2fdfafe",
+      "locale": "pt",
+      "name": "WooCommerce"
+    },
+    {
+      "id": "88a09901-cade-4f93-a443-daf09265048e",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408",
+      "locale": "en",
+      "name": "TypeScript"
+    },
+    {
+      "id": "8c63844d-3cfa-4f71-8484-b0a612e139c0",
+      "skillId": "4b1868e1-b6a9-4d50-a897-fb797c72478e",
+      "locale": "en",
+      "name": "Tailwind CSS"
+    },
+    {
+      "id": "8cdc0552-dfb7-4c5f-9134-76e32fa0cad2",
+      "skillId": "068024f2-1272-4b41-8d1a-bce8819a80c9",
+      "locale": "pt",
+      "name": "Vitest"
+    },
+    {
+      "id": "8e9ee2a5-2341-482f-95ea-9748a168313e",
+      "skillId": "068024f2-1272-4b41-8d1a-bce8819a80c9",
+      "locale": "en",
+      "name": "Vitest"
+    },
+    {
+      "id": "91b0fa71-ffd1-4a14-9c2a-f934a6d6797a",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d",
+      "locale": "pt",
+      "name": "PHP"
+    },
+    {
+      "id": "922ef662-3ac6-4ec6-81d6-0839fb109461",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126",
+      "locale": "pt",
+      "name": "Webpack"
+    },
+    {
+      "id": "97d091c7-0821-4e31-b4c1-943ad6c2f960",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61",
+      "locale": "pt",
+      "name": "Babel"
+    },
+    {
+      "id": "9c009cf9-68fb-4854-872b-cef264f89d77",
+      "skillId": "14854d89-5348-46bb-a6a4-4924072a79c9",
+      "locale": "pt",
+      "name": "Gulp"
+    },
+    {
+      "id": "a37929d2-d2a3-4642-92e9-b12d73b2e9e9",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d",
+      "locale": "pt",
+      "name": "JavaScript"
+    },
+    {
+      "id": "a5db4c6b-3b3b-428b-b2b8-4ef7d9fdd67e",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194",
+      "locale": "pt",
+      "name": "SASS"
+    },
+    {
+      "id": "abd5369f-789a-45c4-8cd9-f6678be6a6e2",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee",
+      "locale": "en",
+      "name": "React.js"
+    },
+    {
+      "id": "af380e31-b81d-414a-bab0-9bfbceb64f11",
+      "skillId": "18e55667-296c-4a84-9790-ee4e23d34696",
+      "locale": "en",
+      "name": "SpeechRecognition API"
+    },
+    {
+      "id": "b11ee795-cd5e-493b-bed8-5d98c92e5fe0",
+      "skillId": "9b205bfd-9e16-4b88-824b-a303d20a4c50",
+      "locale": "en",
+      "name": "Next.js"
+    },
+    {
+      "id": "b2033c6a-6169-4c0b-8ef4-f60bcc7171fe",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d",
+      "locale": "en",
+      "name": "JavaScript"
+    },
+    {
+      "id": "bc0e8218-46d6-412c-aceb-d26b3882ed53",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126",
+      "locale": "en",
+      "name": "Webpack"
+    },
+    {
+      "id": "c9fe5f6a-da8a-4a00-918a-b09624811264",
+      "skillId": "b330af02-34fc-434f-99d2-2639a7bf2fc0",
+      "locale": "en",
+      "name": "Problem Solving"
+    },
+    {
+      "id": "ca136d45-d398-443f-b790-9918d4e7b526",
+      "skillId": "b330af02-34fc-434f-99d2-2639a7bf2fc0",
+      "locale": "pt",
+      "name": "Resolução de Problemas"
+    },
+    {
+      "id": "cee6801d-41e1-4e47-ad7d-b72034d0ad84",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5",
+      "locale": "pt",
+      "name": "WordPress"
+    },
+    {
+      "id": "d511223a-8d24-4400-b59c-fbe719772e32",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318",
+      "locale": "en",
+      "name": "WordPress Block Theme"
+    },
+    {
+      "id": "daac384a-75f9-4d6e-85c9-b8c6c4d22113",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5",
+      "locale": "en",
+      "name": "WordPress"
+    },
+    {
+      "id": "db6f3137-3062-4aab-8574-f614e120fdd2",
+      "skillId": "61794c15-0cec-4df2-9b85-93c1f4a93e70",
+      "locale": "pt",
+      "name": "Styled Components"
+    },
+    {
+      "id": "ef8541c8-76a8-449b-bff3-03804db390b9",
+      "skillId": "9b205bfd-9e16-4b88-824b-a303d20a4c50",
+      "locale": "pt",
+      "name": "Next.js"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "12f0dc32-fd18-4114-8399-f4dda6033b04",
+      "company": "Capgemini, GZ Sistemas, MEQSO Group e outras",
+      "startDate": "2009-10-09T03:00:00.000Z",
+      "endDate": "2017-05-10T03:00:00.000Z",
+      "createdAt": "2026-11-14T01:39:40.464Z",
+      "updatedAt": "2026-11-14T01:39:40.464Z"
+    },
+    {
+      "id": "b3840f79-3780-4c0f-899c-c51bf1bd1456",
+      "company": "Agência Jundiaí - Internet, Marketing, Propaganda e Comunicação",
+      "startDate": "2017-05-01T03:00:00.000Z",
+      "endDate": "2017-06-01T03:00:00.000Z",
+      "createdAt": "2026-09-24T04:26:34.067Z",
+      "updatedAt": "2026-11-14T01:36:59.016Z"
+    },
+    {
+      "id": "5c88a485-e5c5-4f1c-a001-f1b1685ad531",
+      "company": "Grupo IV2",
+      "startDate": "2017-09-01T03:00:00.000Z",
+      "endDate": "2018-02-01T02:00:00.000Z",
+      "createdAt": "2026-09-24T04:26:33.407Z",
+      "updatedAt": "2026-11-14T01:32:26.467Z"
+    },
+    {
+      "id": "72a1d8ae-efb4-48dd-a08f-b0b24be0aec5",
+      "company": "AD-ONE Marketing Digital",
+      "startDate": "2018-07-01T03:00:00.000Z",
+      "endDate": "2019-01-01T02:00:00.000Z",
+      "createdAt": "2026-09-24T04:26:32.740Z",
+      "updatedAt": "2026-11-14T01:31:08.305Z"
+    },
+    {
+      "id": "d9efcf4c-a999-4baf-b04f-5026f17ba157",
+      "company": "Stratesign Publicidade Propaganda",
+      "startDate": "2019-03-01T03:00:00.000Z",
+      "endDate": "2019-12-01T03:00:00.000Z",
+      "createdAt": "2026-09-24T04:26:32.066Z",
+      "updatedAt": "2026-11-14T01:30:18.113Z"
+    },
+    {
+      "id": "945fd10e-3f19-49c9-808a-f1c18afb8e71",
+      "company": "Agência io!",
+      "startDate": "2020-11-01T03:00:00.000Z",
+      "endDate": "2020-12-01T03:00:00.000Z",
+      "createdAt": "2026-09-24T04:26:31.393Z",
+      "updatedAt": "2026-11-14T01:29:14.787Z"
+    },
+    {
+      "id": "2fc14ec3-becc-45da-a01d-5978222fabed",
+      "company": "Vollup Creative Agency",
+      "startDate": "2021-01-01T03:00:00.000Z",
+      "endDate": "2021-09-01T03:00:00.000Z",
+      "createdAt": "2026-09-24T04:26:30.232Z",
+      "updatedAt": "2026-11-14T01:28:11.498Z"
+    },
+    {
+      "id": "e03324dc-ccc2-4660-8992-d7389eed25f9",
+      "company": "Agência B&B",
+      "startDate": "2021-09-13T03:00:00.000Z",
+      "endDate": "2022-03-10T03:00:00.000Z",
+      "createdAt": "2026-11-14T01:24:45.133Z",
+      "updatedAt": "2026-11-14T01:24:45.133Z"
+    },
+    {
+      "id": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "company": "Agência B&B",
+      "startDate": "2022-03-10T03:00:00.000Z",
+      "endDate": "2024-01-18T03:00:00.000Z",
+      "createdAt": "2026-09-24T04:26:29.572Z",
+      "updatedAt": "2026-11-14T01:26:04.096Z"
+    },
+    {
+      "id": "9b76cc38-26d5-4e1e-8640-37929d15885f",
+      "company": "Atuação Autônoma / Projetos",
+      "startDate": "2024-01-10T03:00:00.000Z",
+      "endDate": null,
+      "createdAt": "2026-11-14T01:12:07.532Z",
+      "updatedAt": "2026-11-14T01:12:41.223Z"
+    },
+    {
+      "id": "752c92b1-89f9-41ef-9621-d2b0d3e7d7c4",
+      "company": "Siemens Energy",
+      "startDate": "2026-02-09T03:00:00.000Z",
+      "endDate": "2026-07-08T03:00:00.000Z",
+      "createdAt": "2026-11-13T21:57:31.382Z",
+      "updatedAt": "2026-11-14T01:27:00.572Z"
+    }
+  ],
+  "experienceTranslations": [
+    {
+      "id": "0243d9f6-6cb5-456a-a12d-b57061d0bdc5",
+      "experienceId": "b3840f79-3780-4c0f-899c-c51bf1bd1456",
+      "locale": "en",
+      "role": "Web Designer (Temporary Project)",
+      "description": "I developed the visual concept focused on user experience and performed the semantic front-end coding (HTML5 and CSS3) of web solutions and content management systems for the Small and Medium Enterprises (SMEs) market."
+    },
+    {
+      "id": "03a5554f-2392-4cd0-bf0e-9d10c98fdbd4",
+      "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
+      "locale": "en",
+      "role": "Systems Analyst / Full Stack Developer (Contractor)",
+      "description": "Provision of freelance development and ongoing support services for direct clients and agencies; Maintenance, security, and evolution of WordPress websites and e-commerce platforms (clients such as Hiflex, Centro Studi, Itinerância Ruspoli, and Castello Ruspoli); Development of landing pages and maintenance of web projects, working as a freelance partner for the Vollup agency; Development of full-stack architecture and projects using Node.js, NestJS, React, and Next.js, applying SOLID and DDD principles."
+    },
+    {
+      "id": "04c6d557-def1-4852-a436-b1cd976b4910",
+      "experienceId": "b3840f79-3780-4c0f-899c-c51bf1bd1456",
+      "locale": "pt",
+      "role": "Web Designer (Projeto Temporário)",
+      "description": "Elaborei a concepção visual focada na experiência do usuário e realizei a codificação front-end semântica (HTML5 e CSS3) de soluções web e gerenciadores de conteúdo para o mercado de Pequenas e Médias Empresas (PMEs)."
+    },
+    {
+      "id": "0591d264-6b4b-4947-bb04-15472e072af8",
+      "experienceId": "d9efcf4c-a999-4baf-b04f-5026f17ba157",
+      "locale": "pt",
+      "role": "Desenvolvedor Front-End",
+      "description": "Desenvolvi e gerenciei o ciclo de vida de aplicações web, portais e landing pages voltados ao setor imobiliário utilizando PHP, SASS e JavaScript, incluindo integração com sistemas de gestão de propriedades.\n\nImplementei pipelines de automação de build com Gulp.js e Webpack para minificação de assets e apliquei práticas avançadas de SEO técnico."
+    },
+    {
+      "id": "0b05a3ab-7574-4833-8ac7-181dae5f8ae2",
+      "experienceId": "12f0dc32-fd18-4114-8399-f4dda6033b04",
+      "locale": "pt",
+      "role": "Técnico de Suporte, Infraestrutura e TI",
+      "description": "Acumulei sólida base técnica em infraestrutura de TI e suporte N1/N2 em projetos corporativos, consultorias e empresas de software, incluindo atuação em projetos de rollout e sustentação pós implantação.\n\nExecução manutenção preventiva/corretiva de hardware e software, administração e monitoramento de redes, migração de dados e suporte direto à sustentação de sistemas comerciais e ERPs."
+    },
+    {
+      "id": "125b06a6-5283-4859-9807-61e7f51b9ddd",
+      "experienceId": "12f0dc32-fd18-4114-8399-f4dda6033b04",
+      "locale": "en",
+      "role": "IT Support, Infrastructure and Technician",
+      "description": "I have built a solid technical foundation in IT infrastructure and Level 1/Level 2 support in corporate projects, consulting firms, and software companies, including experience in rollout projects and post-implementation support.\n\nExperience includes preventive/corrective maintenance of hardware and software, network administration and monitoring, data migration, and direct support for commercial systems and ERPs."
+    },
+    {
+      "id": "172429ba-a621-43d0-a1b6-e0f736fd5fd7",
+      "experienceId": "5c88a485-e5c5-4f1c-a001-f1b1685ad531",
+      "locale": "pt",
+      "role": "Consultor de Sistemas",
+      "description": "Prestei consultoria técnica especializada na plataforma de BPM e ECM TOTVS Fluig, conduzindo o levantamento de requisitos e a personalização de sistemas corporativos.\n\nDesenvolvi componentes reativos em JavaScript e AngularJS e automatização de processos internos de negócio por meio de scripts integrados."
+    },
+    {
+      "id": "1dd8357b-b94c-41a9-bd2b-cb696a5914a6",
+      "experienceId": "d9efcf4c-a999-4baf-b04f-5026f17ba157",
+      "locale": "en",
+      "role": "Front-End Developer",
+      "description": "I developed and managed the lifecycle of web applications, portals, and landing pages focused on the real estate sector using PHP, SASS, and JavaScript, including integration with property management systems.\n\nI implemented build automation pipelines with Gulp.js and Webpack for asset minification and applied advanced technical SEO practices."
+    },
+    {
+      "id": "265bbcdf-f524-42d9-af61-c486d3070393",
+      "experienceId": "752c92b1-89f9-41ef-9621-d2b0d3e7d7c4",
+      "locale": "pt",
+      "role": "Estagiário de Tecnologia",
+      "description": "Atuação na digitalização e automação de processos nas áreas de Meio Ambiente e Qualidade com o objetivo de aumentar a eficiência operacional. \n\nMapeamento de rotinas manuais, tratamento e integração de dados e apoio na criação de aplicações low-code utilizando o Mendix."
+    },
+    {
+      "id": "2f597d69-7531-4d06-87ba-a7435bd2bc3a",
+      "experienceId": "72a1d8ae-efb4-48dd-a08f-b0b24be0aec5",
+      "locale": "pt",
+      "role": "Designer Web",
+      "description": "Projetei interfaces (UI/UX) e codifiquei o front-end (HTML5 e CSS3) de portais institucionais funcionais, aplicando diretrizes de SEO on-page para ampliar a visibilidade orgânica dos clientes."
+    },
+    {
+      "id": "3ca3d19c-6f93-4bd9-a83d-80cf5128824d",
+      "experienceId": "945fd10e-3f19-49c9-808a-f1c18afb8e71",
+      "locale": "en",
+      "role": "System Analyst (Temporary)",
+      "description": "I worked strategically on a temporary critical support project, performing maintenance, optimization, and technical support on PHP-based web systems and WordPress CMS for multiple clients."
+    },
+    {
+      "id": "3fc001fa-a9d3-41bc-9ed6-566773dc7c3d",
+      "experienceId": "752c92b1-89f9-41ef-9621-d2b0d3e7d7c4",
+      "locale": "en",
+      "role": "Technology Intern",
+      "description": "Focus on digitizing and automating processes in the areas of Environment and Quality with the goal of increasing operational efficiency. \n\nMapping manual routines, processing and integrating data, and supporting the creation of low-code applications using Mendix."
+    },
+    {
+      "id": "5c71fea2-1746-499e-95e3-213ab0f3d8b5",
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "locale": "en",
+      "role": "Mid-level Front-End Developer",
+      "description": "I served as the main technical reference in the architecture, engineering, and delivery of e-commerce platforms, custom WordPress themes/plugins, and responsive web applications. I led the performance engineering of the applications, optimizing critical loading metrics (Core Web Vitals) and implementing structural technical SEO with Webpack and Babel."
+    },
+    {
+      "id": "6211c785-cfff-4e3c-b209-cff7220487e3",
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "locale": "pt",
+      "role": "Desenvolvedor Front-End Pleno",
+      "description": "Atuei como principal referência técnica na arquitetura, engenharia e entrega de plataformas de comércio eletrônico, temas/plugins customizados em WordPress e aplicações web responsivas. \n\nLiderei a engenharia de performance das aplicações, otimizando métricas críticas de carregamento (Core Web Vitals) e implementando SEO técnico estrutural com Webpack e Babel."
+    },
+    {
+      "id": "77a84d8b-cb19-484a-88aa-c6d9d8eee9cb",
+      "experienceId": "2fc14ec3-becc-45da-a01d-5978222fabed",
+      "locale": "en",
+      "role": "Junior Front-End Developer",
+      "description": "I provided ongoing support and evolution for corporate web applications and customized platforms in PHP and WordPress, creating intuitive and stable interfaces.\n\nI resolved critical system incidents through advanced debugging in PHP and JavaScript, applying security patches and implementing functional improvements."
+    },
+    {
+      "id": "83a667b0-46bd-4cca-b934-5d6ff573d754",
+      "experienceId": "2fc14ec3-becc-45da-a01d-5978222fabed",
+      "locale": "pt",
+      "role": "Desenvolvedor Front-End Junior",
+      "description": "Realizei a sustentação e evolução contínua de aplicações web corporativas e plataformas customizadas em PHP e WordPress, criando interfaces intuitivas e estáveis.\n\nSolucionei incidentes sistêmicos críticos por meio de debugging avançado em PHP e JavaScript, aplicando patches de segurança e implementando melhorias funcionais.\n"
+    },
+    {
+      "id": "af63e4a1-4614-4360-981e-5fa9e9b0fe1c",
+      "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
+      "locale": "pt",
+      "role": "Analista de Sistemas / Desenvolvedor Full Stack (Contractor)",
+      "description": "Prestação de serviços autônomos de desenvolvimento e suporte contínuo para clientes diretos e agências; Sustentação, segurança e evolução de sites e e-commerces em WordPress (clientes como Hiflex, Centro Studi, Itinerância Ruspoli e Castello Ruspoli); Desenvolvimento de landing pages e manutenção de projetos web atuando como freelancer parceiro para a agência Vollup; Desenvolvimento de arquitetura e projetos full stack utilizando Node.js, NestJS, React e Next.js, aplicando princípios SOLID e DDD."
+    },
+    {
+      "id": "c8459eb5-1882-4382-9f4b-32c5b7f0d6cb",
+      "experienceId": "72a1d8ae-efb4-48dd-a08f-b0b24be0aec5",
+      "locale": "en",
+      "role": "Web Designer",
+      "description": "I designed user interfaces (UI/UX) and coded the front-end (HTML5 and CSS3) of functional institutional portals, applying on-page SEO guidelines to increase the organic visibility of clients."
+    },
+    {
+      "id": "c848de33-d0ca-4b6b-9a03-3b1b5f1fa500",
+      "experienceId": "e03324dc-ccc2-4660-8992-d7389eed25f9",
+      "locale": "en",
+      "role": "Junior Front-End Developer",
+      "description": "I developed web interfaces focused on usability and high visual fidelity, converting complex Figma and Adobe XD prototypes into semantic and responsive (pixel-perfect) code using HTML5, SASS, and JavaScript.\n\nIntroduction and configuration of tools for automated builds (Webpack) in the team's workflow, eliminating manual compilation processes and reducing project delivery time."
+    },
+    {
+      "id": "ca9af380-59b0-4699-9310-1c834750bb88",
+      "experienceId": "945fd10e-3f19-49c9-808a-f1c18afb8e71",
+      "locale": "pt",
+      "role": "Analista de Sistemas (Temporário)",
+      "description": "Atuei estrategicamente em projeto temporário de sustentação crítica, realizando manutenção, otimização e suporte técnico em sistemas web baseados em PHP e CMS WordPress para múltiplos clientes."
+    },
+    {
+      "id": "ccc0589c-8f7a-4ced-9046-a6e45595c0fd",
+      "experienceId": "5c88a485-e5c5-4f1c-a001-f1b1685ad531",
+      "locale": "en",
+      "role": "Systems Consultant",
+      "description": "I provided specialized technical consulting on the TOTVS Fluig BPM and ECM platform, conducting requirements gathering and customizing corporate systems.\n\nI developed reactive components in JavaScript and AngularJS and automated internal business processes through integrated scripts."
+    },
+    {
+      "id": "f908968f-c8a8-4010-bef5-3ecb8d299724",
+      "experienceId": "e03324dc-ccc2-4660-8992-d7389eed25f9",
+      "locale": "pt",
+      "role": "Desenvolvedor Front-End Júnior",
+      "description": "Desenvolvi interfaces web com foco em usabilidade e alta fidelidade visual, convertendo protótipos complexos do Figma e Adobe XD em código semântico e responsivo (pixel perfect) com HTML5, SASS e JavaScript.\n\nIntrodução e configuração de ferramentas para build automatizadas (Webpack) no fluxo da equipe, eliminando processos manuais de compilação e reduzindo o tempo de entrega de projetos."
+    }
+  ],
+  "projects": [
+    {
+      "id": "c209addd-9a76-4753-aedb-4771c7779672",
+      "tier": 3,
+      "createdAt": "2026-09-24T04:27:15.017Z",
+      "updatedAt": "2026-10-08T00:21:44.437Z",
+      "slug": "agencia-bb",
+      "developedAt": "2022-09-06T03:00:00.000Z"
+    },
+    {
+      "id": "9046ef22-c125-4637-a97c-88ac4591eb33",
+      "tier": 3,
+      "createdAt": "2026-10-08T02:48:55.558Z",
+      "updatedAt": "2026-10-08T02:50:31.322Z",
+      "slug": "agencia-nova-horda",
+      "developedAt": "2019-06-02T03:00:00.000Z"
+    },
+    {
+      "id": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "tier": 3,
+      "createdAt": "2026-09-24T04:27:12.638Z",
+      "updatedAt": "2026-10-08T00:21:13.085Z",
+      "slug": "baby-dufy",
+      "developedAt": "2022-03-21T03:00:00.000Z"
+    },
+    {
+      "id": "3d4dc463-3ce9-4394-ad78-91a31346eacc",
+      "tier": 1,
+      "createdAt": "2026-10-09T22:12:38.083Z",
+      "updatedAt": "2026-10-09T22:12:38.083Z",
+      "slug": "beryl-ui-design-system-em-react",
+      "developedAt": "2026-01-12T03:00:00.000Z"
+    },
+    {
+      "id": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "tier": 3,
+      "createdAt": "2026-09-24T04:27:08.338Z",
+      "updatedAt": "2026-10-08T00:25:20.012Z",
+      "slug": "bmg-seguros",
+      "developedAt": "2022-06-01T03:00:00.000Z"
+    },
+    {
+      "id": "09de603d-accd-495e-a2ef-9c1c9d44e1d2",
+      "tier": 3,
+      "createdAt": "2026-10-08T02:21:00.316Z",
+      "updatedAt": "2026-10-08T02:21:00.316Z",
+      "slug": "brasil-a-gosto",
+      "developedAt": "2021-05-20T03:00:00.000Z"
+    },
+    {
+      "id": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "tier": 1,
+      "createdAt": "2026-09-24T04:27:04.859Z",
+      "updatedAt": "2026-10-08T00:20:46.289Z",
+      "slug": "castello-ruspoli",
+      "developedAt": "2021-02-04T03:00:00.000Z"
+    },
+    {
+      "id": "5592a657-cbf8-4ad9-812a-017aa07fb9a7",
+      "tier": 2,
+      "createdAt": "2026-10-09T19:33:03.892Z",
+      "updatedAt": "2026-10-09T19:33:03.892Z",
+      "slug": "coffee-delivery-e-commerce-de-cafeteria",
+      "developedAt": "2025-08-24T03:00:00.000Z"
+    },
+    {
+      "id": "437b63ab-a23f-4922-be18-c51eb3142f1d",
+      "tier": 2,
+      "createdAt": "2026-10-09T18:14:57.584Z",
+      "updatedAt": "2026-10-09T18:14:57.584Z",
+      "slug": "convert-text-app-utilitario-de-manipulacao",
+      "developedAt": "2020-08-27T03:00:00.000Z"
+    },
+    {
+      "id": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "tier": 3,
+      "createdAt": "2026-10-08T02:34:24.393Z",
+      "updatedAt": "2026-10-08T02:34:24.393Z",
+      "slug": "deluiggi-rostworowski-da-costa-advogados",
+      "developedAt": "2025-11-17T03:00:00.000Z"
+    },
+    {
+      "id": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "tier": 1,
+      "createdAt": "2026-09-24T04:26:40.217Z",
+      "updatedAt": "2026-10-08T00:15:38.933Z",
+      "slug": "df-checker",
+      "developedAt": "2024-10-26T03:00:00.000Z"
+    },
+    {
+      "id": "694bd3ff-785d-4370-b9a9-67b22226dfdc",
+      "tier": 3,
+      "createdAt": "2026-10-09T21:46:04.169Z",
+      "updatedAt": "2026-10-09T21:46:47.578Z",
+      "slug": "dt-money-dashboard-de-controle-financeiro",
+      "developedAt": "2025-09-22T03:00:00.000Z"
+    },
+    {
+      "id": "d30f50fc-ca1c-474c-8ba2-d733e1c65b24",
+      "tier": 2,
+      "createdAt": "2026-10-14T03:37:45.507Z",
+      "updatedAt": "2026-10-14T03:55:17.864Z",
+      "slug": "dynamic-chess-tabuleiro-customizavel-de-xadrez",
+      "developedAt": "2026-10-13T03:00:00.000Z"
+    },
+    {
+      "id": "d526065e-4691-49ab-a993-7ee3f75274c9",
+      "tier": 3,
+      "createdAt": "2026-10-10T18:35:17.058Z",
+      "updatedAt": "2026-10-10T18:37:41.715Z",
+      "slug": "espaco-aberto",
+      "developedAt": "2025-09-26T03:00:00.000Z"
+    },
+    {
+      "id": "8b141e9e-e834-48f0-9582-07795cdc6646",
+      "tier": 3,
+      "createdAt": "2026-10-09T22:30:05.479Z",
+      "updatedAt": "2026-10-09T22:30:05.479Z",
+      "slug": "film-finder-recomendador-de-filmes-interativo",
+      "developedAt": "2025-06-21T03:00:00.000Z"
+    },
+    {
+      "id": "cf86cd90-3e91-40c0-8bce-6612a0d02b5e",
+      "tier": 3,
+      "createdAt": "2026-10-08T02:41:59.101Z",
+      "updatedAt": "2026-10-08T02:51:43.730Z",
+      "slug": "florabella",
+      "developedAt": "2019-05-11T03:00:00.000Z"
+    },
+    {
+      "id": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "tier": 1,
+      "createdAt": "2026-09-24T04:26:57.198Z",
+      "updatedAt": "2026-10-08T00:19:53.720Z",
+      "slug": "grupo-planta",
+      "developedAt": "2023-10-22T03:00:00.000Z"
+    },
+    {
+      "id": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "tier": 3,
+      "createdAt": "2026-09-24T04:27:10.492Z",
+      "updatedAt": "2026-10-08T00:25:39.966Z",
+      "slug": "grupo-triar",
+      "developedAt": "2022-02-16T03:00:00.000Z"
+    },
+    {
+      "id": "162a2862-54d0-43f6-b031-33cfad233062",
+      "tier": 3,
+      "createdAt": "2026-09-24T04:27:02.645Z",
+      "updatedAt": "2026-10-08T00:24:48.440Z",
+      "slug": "higi-mulher",
+      "developedAt": "2021-03-09T03:00:00.000Z"
+    },
+    {
+      "id": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "tier": 2,
+      "createdAt": "2026-10-09T21:56:39.567Z",
+      "updatedAt": "2026-10-09T21:57:09.076Z",
+      "slug": "ignite-call-plataforma-de-agendamentos",
+      "developedAt": "2026-01-26T03:00:00.000Z"
+    },
+    {
+      "id": "32797114-6f47-42c0-9456-8655baef5a4b",
+      "tier": 3,
+      "createdAt": "2026-10-09T18:56:27.642Z",
+      "updatedAt": "2026-10-09T18:56:27.642Z",
+      "slug": "ignite-feed-rede-social-interativa",
+      "developedAt": "2025-04-19T03:00:00.000Z"
+    },
+    {
+      "id": "2b94c88e-5dbf-440b-acda-ba1ea0ccc41a",
+      "tier": 2,
+      "createdAt": "2026-10-09T19:42:44.637Z",
+      "updatedAt": "2026-10-09T19:42:44.637Z",
+      "slug": "ignite-timer-gerenciador-de-ciclos-de-foco",
+      "developedAt": "2025-05-12T03:00:00.000Z"
+    },
+    {
+      "id": "3efac37b-a76d-4d10-ba82-6a9b4ed4a18a",
+      "tier": 2,
+      "createdAt": "2026-10-09T19:05:07.529Z",
+      "updatedAt": "2026-10-09T19:08:08.912Z",
+      "slug": "ignite-todo-gestor-de-tarefas",
+      "developedAt": "2025-05-05T03:00:00.000Z"
+    },
+    {
+      "id": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "tier": 3,
+      "createdAt": "2026-09-24T04:26:53.294Z",
+      "updatedAt": "2026-10-08T00:23:54.802Z",
+      "slug": "lux-energia",
+      "developedAt": "2023-06-14T03:00:00.000Z"
+    },
+    {
+      "id": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "tier": 3,
+      "createdAt": "2026-09-24T04:27:00.266Z",
+      "updatedAt": "2026-10-08T00:24:25.540Z",
+      "slug": "menu-planta",
+      "developedAt": "2023-10-22T03:00:00.000Z"
+    },
+    {
+      "id": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "tier": 3,
+      "createdAt": "2026-09-24T04:26:45.009Z",
+      "updatedAt": "2026-10-08T00:22:55.694Z",
+      "slug": "micro-plant",
+      "developedAt": "2023-10-25T03:00:00.000Z"
+    },
+    {
+      "id": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b",
+      "tier": 2,
+      "createdAt": "2026-10-09T18:43:45.712Z",
+      "updatedAt": "2026-10-09T18:43:45.712Z",
+      "slug": "next-quiz-jogo-de-perguntas-e-respostas-dinamico",
+      "developedAt": "2021-08-19T03:00:00.000Z"
+    },
+    {
+      "id": "145a22d0-da7c-4a4f-9ef7-aea9fae79f51",
+      "tier": 2,
+      "createdAt": "2026-09-24T04:27:17.222Z",
+      "updatedAt": "2026-10-08T00:22:23.711Z",
+      "slug": "nlw-14-notes",
+      "developedAt": "2024-02-05T03:00:00.000Z"
+    },
+    {
+      "id": "5a8a42c9-2997-46b3-8873-dea5a80237cb",
+      "tier": 2,
+      "createdAt": "2026-10-09T22:05:31.520Z",
+      "updatedAt": "2026-10-09T22:05:31.520Z",
+      "slug": "pizza-shop-dashboard-de-gestao-e-api-full-stack",
+      "developedAt": "2025-11-10T03:00:00.000Z"
+    },
+    {
+      "id": "7808a48f-0e40-412c-99f7-dc33c2721a5b",
+      "tier": 3,
+      "createdAt": "2026-10-08T03:02:35.589Z",
+      "updatedAt": "2026-10-08T03:03:30.810Z",
+      "slug": "proseftur-regimesc",
+      "developedAt": "2020-03-25T03:00:00.000Z"
+    },
+    {
+      "id": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "tier": 1,
+      "createdAt": "2026-10-08T04:39:30.913Z",
+      "updatedAt": "2026-10-08T19:12:16.789Z",
+      "slug": "ramengo-plataforma-de-pedidos-e-gestao-de-restaurante",
+      "developedAt": "2024-06-16T03:00:00.000Z"
+    },
+    {
+      "id": "d2f8fd0c-2206-496c-b680-beb38170f842",
+      "tier": 2,
+      "createdAt": "2026-10-09T19:22:57.507Z",
+      "updatedAt": "2026-10-09T19:23:51.562Z",
+      "slug": "rock-paper-scissors-x99-jogo-de-estrategia-em-js",
+      "developedAt": "2025-07-05T03:00:00.000Z"
+    },
+    {
+      "id": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "tier": 3,
+      "createdAt": "2026-09-24T04:26:49.975Z",
+      "updatedAt": "2026-10-08T00:23:20.971Z",
+      "slug": "smile-lovers",
+      "developedAt": "2024-01-03T03:00:00.000Z"
+    },
+    {
+      "id": "87e6c1c8-4c11-406a-b2b8-33f716ce403f",
+      "tier": 3,
+      "createdAt": "2026-10-08T03:07:15.929Z",
+      "updatedAt": "2026-10-08T03:07:15.929Z",
+      "slug": "spinet-bank",
+      "developedAt": "2021-03-13T03:00:00.000Z"
+    },
+    {
+      "id": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "tier": 1,
+      "createdAt": "2026-09-24T04:26:47.831Z",
+      "updatedAt": "2026-10-08T00:16:36.653Z",
+      "slug": "tucan-travel",
+      "developedAt": "2023-12-31T03:00:00.000Z"
+    }
+  ],
+  "projectTranslations": [
+    {
+      "id": "034c6256-29e3-43e4-b73b-9f8132e5ecf8",
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2",
+      "locale": "en",
+      "title": "Brasil a Gosto",
+      "description": "Development of a bespoke WordPress theme tailored for the gastronomic organization Brasil a Gosto. The project focused on building an exclusive, high-performance visual identity integrated with modern front-end tooling like SASS, Webpack, and Babel to optimize assets and streamline the user experience.",
+      "challenge": "Building a fully customized, lightweight layout within the WordPress ecosystem while establishing a professional workflow with asset bundling and preprocessors.",
+      "solution": "Engineered a clean, custom WordPress theme from scratch, integrating a robust development environment powered by Node.js, Babel, and Webpack for optimized asset compiling and maintainability.",
+      "impact": null
+    },
+    {
+      "id": "0e5e6bbf-eab6-448a-94c0-63e62bd05ef6",
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "locale": "en",
+      "title": "Higi Mulher",
+      "description": "This is a custom WordPress theme developed for Higi Mulher, a brand dedicated to women's intimate health. The proposal is to promote meaningful dialogues about intimate care, empowering women and respecting diversity. The project uses technologies such as WordPress, SASS, Node.js, Webpack and Babel to ensure clean, organized and optimized code, offering the best for users.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "127b42b5-7057-4c73-82fe-3e2e62b6258a",
+      "projectId": "d526065e-4691-49ab-a993-7ee3f75274c9",
+      "locale": "en",
+      "title": "Espaço Aberto",
+      "description": "Development of a bespoke WordPress theme for the Espaço Aberto emotional health clinic. The project involved converting a static HTML template into a fully dynamic, accessible, and manageable ecosystem, reflecting the institution's care and humanity through clean, content-focused navigation.",
+      "challenge": "Transforming a pre-existing HTML layout into a 100% functional and modern WordPress theme, ensuring full integration with the Block Editor (Gutenberg). It was essential to grant the clinic's team autonomy to change logos, menus, header/footer text, and colors without breaking the original design or accessibility guidelines.",
+      "solution": "The theme was architected in PHP 7.4+, replacing static content with dynamic WordPress hooks and functions. A global theme.json file was implemented to perfectly map the color palette and typography (Lato and Montserrat) directly into Gutenberg. Additionally, the Kirki Framework was integrated via functions.php to create powerful customizer options, allowing full control over contact data, social media links, and the website's visual identity.",
+      "impact": null
+    },
+    {
+      "id": "1e533d0a-3f90-4fe0-86b1-74d4faddf2f1",
+      "projectId": "7808a48f-0e40-412c-99f7-dc33c2721a5b",
+      "locale": "pt",
+      "title": "Proseftur Regimesc",
+      "description": "Desenvolvimento de um tema corporativo customizado em WordPress para a Proseftur Regimesc, empresa com atuação nos setores de importação e transporte internacional de cargas. O projeto uniu uma arquitetura confiável e profissional com um fluxo de desenvolvimento eficiente, empregando SASS para estruturação de estilos e jQuery para interações dinâmicas.",
+      "challenge": "Criar uma presença digital sóbria, funcional e de fácil navegação para o mercado de comércio exterior e logística internacional, assegurando que o código mantivesse padrões adequados para futuras manutenções e adaptações pelo cliente.",
+      "solution": "Desenvolveu-se um layout exclusivo com base no ecossistema WordPress, implementando o uso de Node.js e SASS para compilação automatizada de CSS. Esse fluxo de trabalho garantiu um front-end leve, com interações pontuais em jQuery que facilitaram a experiência do usuário final no acesso a serviços logísticos.",
+      "impact": null
+    },
+    {
+      "id": "20d832fd-97ce-404b-acc3-57d625a1d17a",
+      "projectId": "32797114-6f47-42c0-9456-8655baef5a4b",
+      "locale": "en",
+      "title": "Ignite Feed - Interactive Social Feed",
+      "description": "Development of a social feed web application centered on reusable and interactive UI components. The project emphasizes fundamental React concepts, including dynamic data rendering via JSX, modular componentization, prop drilling, and state management (useState) for reactive interactions such as commenting and liking posts.",
+      "challenge": "Building an interactive interface capable of handling component communication, controlled forms, list immutability, and input validation for comments, while strictly adhering to React's unidirectional data flow.",
+      "solution": "The application was architected using React 19 and TypeScript, bundled with Vite for rapid development and high performance. Styling was securely isolated utilizing CSS Modules. Strict static typing via TypeScript interfaces was enforced to prevent errors and ensure type safety when managing complex UI states (comments, likes, item deletion).",
+      "impact": null
+    },
+    {
+      "id": "2478c170-fcd9-4f6c-9998-e03bff1b29b5",
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "locale": "pt",
+      "title": "Agência B&B",
+      "description": "Desenvolvimento de um tema WordPress personalizado para a Agência B&B, uma agência de publicidade onde tive a oportunidade de criar diversos trabalhos significativos. O site foi projetado para refletir a essência criativa e dinâmica da agência, com foco em destacar o portfólio e facilitar a conexão com clientes. Utilizando tecnologias como SASS, Node.js, Webpack e Babel, o projeto combina um design limpo e funcionalidade otimizada.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "26fd7eb2-13e9-408b-ab72-f3b23546be89",
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2",
+      "locale": "pt",
+      "title": "Brasil a Gosto",
+      "description": "Desenvolvimento de tema WordPress sob medida para a organização gastronômica Brasil a Gosto. O projeto focou em criar uma identidade visual exclusiva e performática, integrando ferramentas modernas de front-end como SASS, Webpack e Babel para otimizar a compilação de estilos e scripts, garantindo uma experiência fluida para os usuários.",
+      "challenge": "Desenvolver um layout totalmente personalizado e leve dentro do ecossistema WordPress, estruturando um fluxo de trabalho profissional com automação de ativos via Webpack e pré-processadores SASS.",
+      "solution": "Criação de um tema customizado do zero estruturado com arquitetura limpa, aproveitando o ecossistema do WordPress e integrando um ambiente de desenvolvimento robusto com Node.js, Babel e Webpack para compilação eficiente de código.",
+      "impact": null
+    },
+    {
+      "id": "28cb6f71-517a-4ca8-baa9-6df59bf75465",
+      "projectId": "8b141e9e-e834-48f0-9582-07795cdc6646",
+      "locale": "en",
+      "title": "Film Finder - Interactive Movie Recommender",
+      "description": "An interactive web application built to make discovering new movies effortless. Powered in real-time by The Movie Database (TMDB) API, the tool allows users to filter titles by genre and \"like\" or \"dislike\" suggestions to seamlessly and dynamically receive new recommendations.",
+      "challenge": "Restructuring an educational backend-focused project into a modern frontend environment. The core technical challenge was orchestrating dynamic HTML injection, direct DOM manipulation, and asynchronous consumption of multiple external API endpoints (TMDB), while keeping the codebase clean and modular without relying on heavy UI frameworks like React or Vue.",
+      "solution": "The architecture was built strictly with Vanilla JavaScript (ES Modules), leveraging async/await to ensure fast HTTP request handling. Responsibilities were methodically decoupled between UI logic (main.js) and auxiliary functions (helpers.js). The entire environment was bundled using Vite, which enabled secure environment variable management and highly optimized deployment on Vercel.",
+      "impact": null
+    },
+    {
+      "id": "2af0fb6a-4926-4ec0-93d0-c4b29b961a79",
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7",
+      "locale": "en",
+      "title": "Coffee Delivery - Coffee Shop E-commerce",
+      "description": "Development of a comprehensive e-commerce web application simulating a coffee shop. The project encompasses a complete user journey, from product browsing to managing a complex shopping cart and processing checkout, delivering a rich, interactive, and seamless user experience.",
+      "challenge": "Managing the global state of a shopping cart containing multiple items with dynamic price calculations, item removal, and quantity adjustments. Additionally, implementing rigorous validation for a complex delivery address form during checkout while maintaining a scalable and strictly immutable data architecture.",
+      "solution": "Built the frontend using React, TypeScript, and Vite. Centralized cart management was architected using the Context API alongside the Immer library to handle complex state immutability elegantly. The checkout flow utilized React Hook Form integrated with Zod for precise schema validation, with routing managed by React Router DOM and interface styling powered by Styled Components.",
+      "impact": null
+    },
+    {
+      "id": "321a0176-0ab5-46e1-9bc7-93c166478e86",
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "locale": "pt",
+      "title": "Ignite Call - Plataforma de Agendamentos",
+      "description": "Desenvolvimento de uma aplicação web full-stack de agendamentos descomplicados. A plataforma permite que o usuário conecte sua conta do Google, escaneie sua disponibilidade de horários e compartilhe um link público para que outras pessoas marquem compromissos automaticamente em seu tempo livre.",
+      "challenge": "Lidar com a complexidade de fusos horários e manipulação de datas, além de implementar um fluxo de autenticação seguro (OAuth) com o Google Workspace para obter permissões de leitura e escrita na Google Calendar API. Outro desafio de infraestrutura foi realizar a migração e o deploy de banco de dados para PostgreSQL preparado para ambientes serverless.",
+      "solution": "A aplicação foi construída com Next.js (App Router) e React 19, utilizando NextAuth para o gerenciamento fluido de sessões e permissões do Google. Os dados e bloqueios de agenda foram modelados com o Prisma ORM rodando sobre um banco PostgreSQL (otimizado com connection pooling). A interface garantiu alta fidelidade visual e acessibilidade ao importar o @beryl-ui/react, um Design System customizado.",
+      "impact": null
+    },
+    {
+      "id": "32204a9a-6f6e-4f70-929e-68a64ba56672",
+      "projectId": "3d4dc463-3ce9-4394-ad78-91a31346eacc",
+      "locale": "pt",
+      "title": "Beryl UI - Design System em React",
+      "description": "Construção de um Design System corporativo e escalável focado em ecossistemas React, empacotado e distribuído oficialmente via NPM (@beryl-ui/react). A biblioteca entrega um conjunto de componentes visuais consistentes, acessíveis e prontos para uso (como Avatares, Inputs, Toasts, Tooltips e Checkboxes), fortemente documentados através do Storybook.",
+      "challenge": "Gerenciar uma infraestrutura de monorepo para separar as lógicas de tokens de design, componentes React e a documentação iterativa. Era crucial garantir que o sistema fosse tipado de ponta a ponta e que o processo de versionamento, build e publicação de pacotes independentes ocorresse de forma automatizada e sem fricção.",
+      "solution": "O ambiente do monorepo foi orquestrado utilizando o Turborepo, acelerando os scripts de build e desenvolvimento simultâneos. Os componentes foram arquitetados com TypeScript e Styled-components, encapsulando lógicas complexas de interface. Para a documentação interativa e visualização isolada, adotou-se o Storybook (hospedado no GitHub Pages). O fluxo de release e controle automático de versionamento foi configurado via Changesets.",
+      "impact": null
+    },
+    {
+      "id": "38153452-0ed4-4af3-9cdb-91802a64b6e6",
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "locale": "pt",
+      "title": "Grupo Planta",
+      "description": "Desenvolvimento de um WordPress Block Theme para o Grupo Planta, referência em inovação e alimentos plant-based. Este tipo de tema utiliza o editor de blocos do WordPress (Gutenberg) para oferecer personalização completa e flexível de todas as partes do site. Construído com SASS, Node.js, Webpack e Babel, o projeto combina design moderno, alta performance e alinhamento com os valores sustentáveis do grupo.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "39540513-fc5b-4fa0-bd63-93799ca03bc9",
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "locale": "en",
+      "title": "Menu Plant",
+      "description": "Development of a website for Menu Planta, using the same flexible WordPress Block Theme created for Grupo Planta. The B2B food service platform offers 100% plant-based products for food establishments, promoting inclusive and sustainable options. The site reflects the mission to expand vegan gastronomy, adapting to different cultures and international markets, focusing on cities like São Paulo, New York, London, Miami, Amsterdam and Tel Aviv.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "435b7d2f-cfe5-4d4b-b834-e0b78d60ca14",
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "locale": "pt",
+      "title": "RamenGo! - Plataforma de Pedidos e Gestão de Restaurante",
+      "description": "Desenvolvimento de uma aplicação web full-stack moderna para pedidos de lámen personalizados. O projeto engloba uma interface interativa para clientes montarem seus pratos e um painel administrativo completo (Backoffice) para gestão do catálogo, controle de status dos pedidos em tempo real e visualização de métricas do negócio.",
+      "challenge": "Criar uma plataforma robusta e segura que gerenciasse tanto a experiência fluida do cliente (desde o cadastro até o acompanhamento do pedido) quanto a operação do restaurante, exigindo autenticação JWT, controle de acesso baseado em roles (RBAC) e integridade relacional entre catálogo e histórico de vendas.",
+      "solution": "Construção de uma arquitetura limpa (DDD) com NestJS, Prisma e PostgreSQL no backend, garantindo uma API segura e testada de ponta a ponta (E2E). No frontend, utilizou-se Next.js, Tailwind CSS e React Query para entregar uma interface reativa, acessível e integrada a um sistema de Media Library desacoplado via Cloudflare R2 para gestão de imagens.",
+      "impact": null
+    },
+    {
+      "id": "4627355e-411a-4b9a-bd76-991299546abb",
+      "projectId": "d30f50fc-ca1c-474c-8ba2-d733e1c65b24",
+      "locale": "en",
+      "title": "",
+      "description": "A dynamic and responsive chess game built with Next.js. The project reimagines classic chess logic with a creative twist, replacing traditional pieces with tech roles (Developer, Designer, and Product Owner), each featuring unique movement rules and operating on a user-defined, custom-dimension board.",
+      "challenge": "Implementing algorithmic validation for a variable-sized board (ranging from 6x6 to 12x12) and ensuring the matrix rendering adapted responsively to any screen. The primary logical hurdle was building the specific movement and capture engine for each \"piece,\" calculating axes (X and Y), diagonals, and dynamic initial positioning based on the generated board size.",
+      "solution": "The game engine was built on the frontend utilizing complex React states to handle board reactivity and movement validation. The architecture leveraged Next.js for optimization and modular SCSS to ensure grid cells maintained their exact square aspect ratio and clean design across all mobile and desktop devices.",
+      "impact": null
+    },
+    {
+      "id": "4b67845b-4af9-4d52-99e9-df16ec8a0272",
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "locale": "pt",
+      "title": "Baby Dufy",
+      "description": "Desenvolvimento de um tema WordPress personalizado para o e-commerce Baby Dufy, focado em produtos de alta qualidade para bebês. O site foi projetado para criar uma experiência de compra intuitiva e acolhedora, utilizando WooCommerce para gestão de produtos e vendas. Com tecnologias como SASS, Node.js, Webpack e Babel, o projeto entrega alta performance e um design pensado para encantar os clientes.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "4caa4a06-0608-4c02-b743-78dafbb03e89",
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "locale": "en",
+      "title": "RamenGo! - Ordering Platform & Restaurant Management",
+      "description": "Development of a modern, full-stack web application for custom ramen orders. The project encompasses an interactive interface for customers to build their bowls and a comprehensive administrative dashboard (Backoffice) for catalog management, real-time order status tracking, and business metrics visualization.",
+      "challenge": "Building a robust and secure platform that manages both a seamless customer experience (from registration to order tracking) and the restaurant's operations. This required JWT authentication, Role-Based Access Control (RBAC), and strict relational integrity between the catalog and sales history.",
+      "solution": "Engineered a Clean Architecture (DDD) backend using NestJS, Prisma, and PostgreSQL, ensuring a secure and thoroughly E2E-tested API. The frontend was built with Next.js, Tailwind CSS, and React Query to deliver a reactive, accessible interface, integrated with a decoupled Media Library via Cloudflare R2 for asset management.",
+      "impact": null
+    },
+    {
+      "id": "4da203dd-80ac-4a44-a574-54ea5b0cd25a",
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b",
+      "locale": "en",
+      "title": "Next Quiz - Dynamic Trivia Game",
+      "description": "An interactive Quiz application built with React and Next.js, connected to the public Open Trivia Database API. The game features diverse trivia categories and implements an intelligent progression system that dynamically adjusts question difficulty (Easy, Medium, Hard) in real-time based on the player's hit/miss streaks.",
+      "challenge": "Managing the complex state of an ongoing match—tracking points, consecutive hits/misses, and controlling difficulty progression—while maintaining optimal performance. Additionally, the category listing needed to be fast and SEO-friendly.",
+      "solution": "The architecture leveraged Next.js getStaticProps to cache the category list for instantaneous loading. For the game engine, React's useReducer hook was implemented to predictably manage the player's state (difficulty-based scoring, round counting, and streaks), while external API requests (axios) fetched new questions on demand. The user interface was styled using a combination of SASS and Styled-components.",
+      "impact": null
+    },
+    {
+      "id": "4e3bc5ae-272c-480c-882a-f53018ad4424",
+      "projectId": "145a22d0-da7c-4a4f-9ef7-aea9fae79f51",
+      "locale": "en",
+      "title": "NLW 14 - Notes",
+      "description": "Developed during NLW Experts by Rocketseat, NLW14 Notes is a modern web-based notepad with real-time voice transcription using the SpeechRecognition API. Built with React, TypeScript, TailwindCSS, and Vercel tools, the project delivers a smooth and responsive interface for capturing ideas by voice or typing directly in the browser.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "4f328a58-9aa4-4a15-9a1f-d12d562a2666",
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "locale": "pt",
+      "title": "Grupo Triar",
+      "description": "Desenvolvimento de um tema WordPress personalizado para a Triar, uma empresa referência na comercialização de componentes elétricos industriais. O site reflete a sinergia e flexibilidade da empresa, com foco em apresentar produtos de qualidade e informações claras para os clientes. Utilizando SASS, Node.js, Webpack e Babel, o projeto entrega alta performance e um design moderno e funcional.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "50c86d39-6adb-4efc-8abc-774cc8767ba8",
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "locale": "en",
+      "title": "Deluiggi Rostworowski da Costa Lawyers",
+      "description": "Development of a modern, Full-Site Editing (FSE) WordPress theme tailored for Deluiggi Rostworowski da Costa Lawyers. The project delivers granular layout control via the block editor, featuring a custom design system (theme.json), privacy-optimized local Lato typography, and a robust developer toolchain powered by Gulp, SASS, PostCSS, and ESLint.",
+      "challenge": "Building a sophisticated, highly accessible (accessibility-ready) web presence for a legal firm within the WordPress 6.1+ ecosystem while maintaining strict code standards through PHP_CodeSniffer and automated workflows.",
+      "solution": "Engineered a bespoke FSE theme from the ground up, implementing a robust design system with custom color palettes, fluid typography scaling, and streamlined asset bundling utilizing Gulp and SASS.",
+      "impact": null
+    },
+    {
+      "id": "549ed58f-16e9-43be-870e-ccb1df1e7ad3",
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f",
+      "locale": "pt",
+      "title": "Spinet Bank",
+      "description": "Desenvolvimento de um tema corporativo WordPress sob medida para a instituição financeira Spinet Bank. O projeto aliou as necessidades de confiança e solidez do setor financeiro a um ambiente de desenvolvimento moderno, utilizando Webpack e Babel para o gerenciamento de JavaScript, além da arquitetura SASS para os estilos da interface.",
+      "challenge": "Desenvolver um portal seguro, de navegação clara e com uma identidade institucional forte, que transmitisse a solidez de uma empresa do setor financeiro, mantendo um front-end altamente performático.",
+      "solution": "Criação de um layout sob medida no ecossistema WordPress com um fluxo de trabalho estruturado via Node.js. A integração do Webpack e do Babel garantiu a otimização e a retrocompatibilidade do código JavaScript, enquanto o SASS proporcionou uma compilação automatizada do CSS, resultando em um código leve, seguro e fácil de gerenciar.",
+      "impact": null
+    },
+    {
+      "id": "59bb7285-7703-4dad-b5df-ad985e4bdff3",
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "locale": "en",
+      "title": "Castello Ruspoli",
+      "description": "A custom WordPress theme developed for the website of the historic Castello Ruspoli, a castle with origins dating back to 847. It uses technologies such as WordPress, SASS for styling, Node.js for task automation, Webpack for module bundling, and Babel for JavaScript transpilation, aiming to ensure optimized and efficient code for both visual and functional aspects.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "5c794aea-9d8f-4173-b545-9971391d293b",
+      "projectId": "5a8a42c9-2997-46b3-8873-dea5a80237cb",
+      "locale": "en",
+      "title": "Pizza Shop - Full-Stack Management Dashboard & API",
+      "description": "Development of a complete full-stack platform for managing pizzeria orders and deliveries. The project features a modern administrative dashboard focused on performance and UX, integrated with a robust, runtime-agnostic API designed to handle complex restaurant operations.",
+      "challenge": "Implementing a secure passwordless authentication flow (Magic Link) and handling complex asynchronous state management, such as dynamic order status updates and financial metrics. Additionally, structuring an immersive end-to-end (E2E) testing strategy to perfectly simulate the API during development.",
+      "solution": "The frontend was built using React 19, Tailwind CSS, and shadcn/ui, with TanStack Query handling advanced data fetching. Quality was ensured through E2E testing via Playwright coupled with MSW (Mock Service Worker). On the backend, the architecture was engineered for blazing-fast performance using Bun, the ElysiaJS framework, and Drizzle ORM connected to PostgreSQL.",
+      "impact": null
+    },
+    {
+      "id": "5f6dec5c-be63-4208-aa22-69c5269c1958",
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "locale": "en",
+      "title": "Plant Group",
+      "description": "Development of a WordPress Block Theme for Grupo Planta, a reference in innovation and plant-based foods. This type of theme uses the WordPress block editor (Gutenberg) to offer complete and flexible customization of all parts of the website. Built with SASS, Node.js, Webpack and Babel, the project combines modern design, high performance and alignment with the group's sustainable values.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "64acc4df-6969-444c-ab31-6edcbc73c769",
+      "projectId": "d2f8fd0c-2206-496c-b680-beb38170f842",
+      "locale": "en",
+      "title": "Rock Paper Scissors x99 - JS Strategy Game",
+      "description": "Developed the core logic engine for a strategic, enhanced variation of the classic Rock, Paper, Scissors game. In this version, players select three sequential moves and strategically distribute 99 strength points among them, adding an intense tactical layer to the matches.",
+      "challenge": "Implementing the complete game mechanics (move validation, type vs. strength comparisons, and win calculations) using strict JavaScript fundamentals (types, global variable scopes, and functions). An additional challenge was crafting a bonus algorithm for the computer to randomly generate three moves whose strength values perfectly sum up to 99.",
+      "solution": "Built function-driven client-side scripts to process the game logic. Code reliability and edge-case handling (such as strength-based ties) were verified and ensured through a comprehensive suite of automated unit tests running with Mocha and Chai.",
+      "impact": null
+    },
+    {
+      "id": "67457077-bd6e-4b46-a4e5-29b12aeaa17b",
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33",
+      "locale": "en",
+      "title": "Nova Horda Agency",
+      "description": "Development of a bespoke corporate WordPress theme for the Nova Horda advertising agency. The project merged a bold, creative design with an optimized development environment, utilizing Webpack and Babel for modular JavaScript structuring, alongside SASS for a highly maintainable CSS architecture.",
+      "challenge": "Translating the dynamic and disruptive identity of an advertising agency into a fast digital platform, ensuring the codebase remained clean, modern, and scalable for frequent portfolio and service updates.",
+      "solution": "Built a custom theme from scratch by integrating modern build tools (Webpack, Babel, and SASS preprocessor via Node.js). This approach delivered a high-performance interface and modularized source code, guaranteeing both visual excellence on the front-end and robust technical maintainability.",
+      "impact": null
+    },
+    {
+      "id": "67d67083-4f14-43bd-834e-30bb52f59dc8",
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "locale": "en",
+      "title": "Baby Dufy",
+      "description": "Development of a custom WordPress theme for the Baby Dufy e-commerce, focused on high-quality products for babies. The site was designed to create an intuitive and welcoming shopping experience, using WooCommerce for product and sales management. With technologies such as SASS, Node.js, Webpack and Babel, the project delivers high performance and a design aimed at delighting customers.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "6baaa2af-60ed-4c5a-ae2e-7a9ff6ccd02e",
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d",
+      "locale": "en",
+      "title": "Convert Text App - Manipulation Utility",
+      "description": "A practical and agile web application designed for text manipulation, formatting, and conversion. The tool provides a suite of quick utilities, ranging from string formatting (capitalization, string reversal, URL formatting) to a two-way text-to-binary translator.",
+      "challenge": "Building a lightweight, quick-access browser utility to assist users in daily text transformations, ensuring an intuitive, blazing-fast, and responsive user interface without server overhead.",
+      "solution": "Developed a modern Single Page Application (SPA) utilizing React and TypeScript, bundled with Vite for maximum performance and minimal load times. The interface was styled with Styled-components for a clean, modular design, featuring efficient routing via React Router DOM and real-time user feedback.",
+      "impact": null
+    },
+    {
+      "id": "6e52ca72-c483-4c4a-84b4-5f56f5d9c16f",
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7",
+      "locale": "pt",
+      "title": "Coffee Delivery - E-commerce de Cafeteria",
+      "description": "Desenvolvimento de uma aplicação web de e-commerce completa simulando uma cafeteria. O projeto engloba desde a vitrine de produtos até a gestão de um carrinho de compras complexo e a finalização de pedidos (checkout), garantindo uma experiência de usuário rica, interativa e fluida.",
+      "challenge": "Gerenciar o estado global de um carrinho de compras contendo múltiplos itens com lógicas de cálculo de preços dinâmicos, remoção de produtos e alteração de quantidades. Além disso, foi necessário implementar a validação rigorosa de um formulário de endereço na etapa de finalização da compra, mantendo a arquitetura de dados escalável e imutável.",
+      "solution": "Construção do frontend com React e TypeScript (utilizando Vite). O controle centralizado do carrinho foi arquitetado via Context API trabalhando em conjunto com a biblioteca Immer para lidar com a imutabilidade de estados complexos de forma legível. A etapa de finalização (checkout) aplicou o React Hook Form associado ao Zod para validações esquemáticas precisas, com roteamento gerenciado pelo React Router DOM e interface estilizada via Styled Components.",
+      "impact": null
+    },
+    {
+      "id": "6ead33a8-4bd8-4ad8-8949-2dcfdc93c98e",
+      "projectId": "cf86cd90-3e91-40c0-8bce-6612a0d02b5e",
+      "locale": "en",
+      "title": "Florabella",
+      "description": "Development of a bespoke WordPress theme tailored for the Florabella real estate development. The project focused on creating an attractive and responsive institutional portal, utilizing SASS for modular style structuring and jQuery for dynamic front-end interactions.",
+      "challenge": "Building an immersive and easy-to-navigate digital showcase for a new planned neighborhood, ensuring strict adherence to the brand's visual identity and delivering a highly maintainable codebase.",
+      "solution": "Engineered a clean and lightweight custom theme from scratch, integrating a development workflow powered by Node.js and SASS for agile CSS compilation, ensuring high-quality delivery and visual performance for prospective clients.",
+      "impact": null
+    },
+    {
+      "id": "71cff847-770a-4cbf-b526-3418f2f3dfb2",
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "locale": "en",
+      "title": "DF Checker",
+      "description": "Development of a custom WordPress theme for DF Checker, a platform for querying public data from the Federal District. The site was designed to be lightweight and fast, using SASS, Node.js, Webpack, and Babel to ensure optimized performance. The interface is intuitive and responsive, providing a smooth and pleasant user experience.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "74914702-8f56-4cdf-9f4a-90f5ee1f5f6d",
+      "projectId": "d526065e-4691-49ab-a993-7ee3f75274c9",
+      "locale": "pt",
+      "title": "Espaço Aberto",
+      "description": "Desenvolvimento de um tema WordPress sob medida para a clínica de saúde emocional Espaço Aberto. O projeto consistiu na conversão de um template HTML estático para um ecossistema totalmente dinâmico, acessível e gerenciável, refletindo o cuidado e a humanidade da instituição através de uma navegação limpa e focada no conteúdo.",
+      "challenge": "Transformar um layout HTML preexistente em um tema WordPress 100% funcional e moderno, garantindo integração total com o Editor de Blocos (Gutenberg). Era essencial fornecer autonomia à equipe da clínica para alterar logos, menus, textos de cabeçalho/rodapé e cores, sem que quebrassem o design original ou as diretrizes de acessibilidade.",
+      "solution": "O tema foi arquitetado em PHP 7.4+, substituindo o conteúdo estático por funções dinâmicas do WordPress. Implementou-se o arquivo theme.json para mapear perfeitamente a paleta de cores e a tipografia (Lato e Montserrat) no Gutenberg. Além disso, a ferramenta Kirki Framework foi integrada via functions.php para criar campos customizados poderosos no painel de Aparência, permitindo o controle total sobre os dados de contato, redes sociais e identidade visual do site.",
+      "impact": null
+    },
+    {
+      "id": "76887179-8028-46e5-907d-d22b1cfd5d2c",
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "locale": "en",
+      "title": "Micro Plant",
+      "description": "Development of a custom WordPress theme for Micro Plant, a company specializing in dental prosthetics solutions. The site was designed to be lightweight and fast, using SASS, Node.js, Gulp, and Babel to ensure optimized performance. The interface is intuitive and responsive, providing a smooth and pleasant user experience.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "7747e58a-e838-4c10-abe2-f83fb5e77cce",
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "locale": "en",
+      "title": "Tucan Travel",
+      "description": "Development of a custom WordPress theme for Tucan Travel, focused on creating a modern and functional visual experience for a travel agency. The project used SASS, Node.js, Webpack and Babel to ensure an optimized website with fluid navigation.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "79f53e75-a14d-4eb5-a8b1-b28ecff12024",
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f",
+      "locale": "en",
+      "title": "Spinet Bank",
+      "description": "Development of a bespoke corporate WordPress theme for the financial institution Spinet Bank. The project merged the financial sector's need for trust and solidity with a modern development environment, utilizing Webpack and Babel for JavaScript management, and a robust SASS architecture for interface styling.",
+      "challenge": "Building a secure, easily navigable portal with a strong institutional identity to convey the reliability expected of a financial company, while maintaining a highly performant front-end architecture.",
+      "solution": "Engineered a custom layout within the WordPress ecosystem, backed by a structured Node.js workflow. The integration of Webpack and Babel ensured JavaScript optimization and cross-browser compatibility, while SASS provided automated CSS compilation. This resulted in a lightweight, secure, and easily manageable codebase.",
+      "impact": null
+    },
+    {
+      "id": "7adc803c-90ec-41b4-a061-fb516fd83aa6",
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "locale": "pt",
+      "title": "Menu Planta",
+      "description": "Desenvolvimento de um site para o Menu Planta, utilizando o mesmo WordPress Block Theme flexível criado para o Grupo Planta. A plataforma B2B de food service oferece produtos 100% vegetais para estabelecimentos alimentícios, promovendo opções inclusivas e sustentáveis. O site reflete a missão de expandir a gastronomia vegana, adaptando-se a diferentes culturas e mercados internacionais, com foco em cidades como São Paulo, Nova Iorque, Londres, Miami, Amsterdam e Tel Aviv.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "7ea81316-1d52-48fd-bb36-c35b7cb63e6f",
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "locale": "en",
+      "title": "Smile Lovers",
+      "description": "Development of a custom WordPress theme for Smile Lovers, a dental clinic that combines advanced technology and hospitality in its services. The website was designed to reflect the company's mission: to transform the dental experience into something more human and comfortable, creating an inviting and modern environment. Built with SASS, Node.js, Webpack and Babel, the project delivers high performance and flexibility.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "834d8990-312d-45f2-b0f9-631f6a6e5a3e",
+      "projectId": "cf86cd90-3e91-40c0-8bce-6612a0d02b5e",
+      "locale": "pt",
+      "title": "Florabella",
+      "description": "Desenvolvimento de um tema WordPress sob medida para o empreendimento imobiliário Florabella. O projeto teve como foco a criação de um portal institucional atraente e responsivo, utilizando SASS para estruturação modular de estilos e jQuery para interações dinâmicas e fluidas no front-end.",
+      "challenge": "Criar uma vitrine digital imersiva e de fácil navegação para a apresentação de um novo bairro planejado, garantindo alta fidelidade à identidade visual da marca e um código de fácil manutenção.",
+      "solution": "Construção de um tema customizado e leve a partir do zero, integrando um fluxo de trabalho de desenvolvimento com Node.js e SASS para a compilação ágil do CSS, entregando um portal com excelente performance visual para os futuros clientes do empreendimento.",
+      "impact": null
+    },
+    {
+      "id": "88d6c9a7-909d-4b33-8d2b-a880883d47c8",
+      "projectId": "7808a48f-0e40-412c-99f7-dc33c2721a5b",
+      "locale": "en",
+      "title": "Proseftur Regimesc",
+      "description": "Development of a bespoke corporate WordPress theme for Proseftur Regimesc, a company operating in the import and international cargo transport sectors. The project combined a reliable and professional architecture with an efficient development workflow, utilizing SASS for styling structure and jQuery for dynamic interactions.",
+      "challenge": "Establishing a functional, sober, and easily navigable digital presence for the international trade and logistics market, ensuring the codebase adhered to high standards for future maintenance and client adaptations.",
+      "solution": "Engineered an exclusive layout leveraging the WordPress ecosystem, implementing Node.js and SASS for automated CSS compilation. This workflow ensured a lightweight front-end with targeted jQuery interactions, facilitating a seamless end-user experience when accessing logistical services.",
+      "impact": null
+    },
+    {
+      "id": "8d8c6d68-b78b-4faf-a751-0df08b9d1317",
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "locale": "pt",
+      "title": "Micro Plant",
+      "description": "Desenvolvimento de um tema WordPress personalizado para a Micro Plant, uma empresa especializada em soluções em próteses dentárias. O site foi projetado para ser leve e rápido, utilizando SASS, Node.js, Gulp e Babel para garantir um desempenho otimizado. A interface é intuitiva e responsiva, proporcionando uma experiência de usuário fluida e agradável.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "8ea6deaf-e076-416b-aabf-8895f1f5fff1",
+      "projectId": "5a8a42c9-2997-46b3-8873-dea5a80237cb",
+      "locale": "pt",
+      "title": "Pizza Shop - Dashboard de Gestão e API Full-Stack",
+      "description": "Desenvolvimento de uma plataforma completa (Full-Stack) para gestão de pedidos e entregas de pizzarias. O projeto conta com um dashboard administrativo moderno focado em performance e UX, integrado a uma API robusta, agnóstica de runtime e desenhada para suportar operações complexas de restaurantes.",
+      "challenge": "Implementar um fluxo de autenticação seguro e sem senhas (Magic Link) e lidar com o gerenciamento de estados assíncronos complexos, como atualizações dinâmicas de status de pedidos e métricas financeiras. Além disso, estruturar uma estratégia de testes ponta a ponta (E2E) imersiva que simulasse a API com perfeição durante o desenvolvimento.",
+      "solution": "O frontend foi desenvolvido utilizando React 19, Tailwind CSS e shadcn/ui, com o TanStack Query gerenciando o data fetching avançado. A qualidade foi assegurada com testes E2E via Playwright acoplados ao MSW (Mock Service Worker). No backend, a arquitetura foi desenhada para altíssima performance utilizando Bun, o framework ElysiaJS e Drizzle ORM conectado ao PostgreSQL.",
+      "impact": null
+    },
+    {
+      "id": "90ff2e30-4520-4264-8452-43226d7de8ab",
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "locale": "en",
+      "title": "Triar Group",
+      "description": "Development of a custom WordPress theme for Triar, a reference company in the marketing of industrial electrical components. The site reflects the synergy and flexibility of the company, focusing on presenting quality products and clear information for customers. Using SASS, Node.js, Webpack and Babel, the project delivers high performance and a modern and functional design.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "93132132-c019-4ddf-af2c-723297cb4f0a",
+      "projectId": "2b94c88e-5dbf-440b-acda-ba1ea0ccc41a",
+      "locale": "pt",
+      "title": "Ignite Timer - Gerenciador de Ciclos de Foco",
+      "description": "Desenvolvimento de uma aplicação web focada em produtividade baseada na técnica Pomodoro. A ferramenta permite aos usuários criar, interromper e acompanhar cronômetros personalizados para tarefas específicas, além de manter um histórico completo de ciclos de foco concluídos e interrompidos.",
+      "challenge": "Lidar com a precisão do tempo decorrido no navegador, superando as inconsistências nativas do setInterval do JavaScript, especialmente quando a aba está em segundo plano. Era vital garantir também a integridade do estado global ao criar e atualizar ciclos ativos e gerenciar o histórico de tarefas.",
+      "solution": "A aplicação foi arquitetada com React 19 e TypeScript, utilizando a biblioteca date-fns para calcular a diferença de tempo exata a partir da data de criação do ciclo ativo. O gerenciamento do estado dos cronômetros e o histórico foram centralizados via Context API associados a reducers e à biblioteca Immer para manipulação imutável, garantindo consistência nos dados e previsibilidade nas renderizações.",
+      "impact": null
+    },
+    {
+      "id": "966936d8-7056-4daf-b28f-5de0ba618a15",
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "locale": "en",
+      "title": "Ignite Call - Scheduling Platform",
+      "description": "Development of a full-stack web application for hassle-free scheduling. The platform allows users to connect their Google accounts, scan their availability, and share a public link so others can seamlessly book appointments during their free time.",
+      "challenge": "Handling the complexities of timezones and date manipulation, while implementing a secure OAuth authentication flow with Google Workspace to grant read and write permissions via the Google Calendar API. An additional infrastructure challenge involved migrating and deploying the database to a serverless-ready PostgreSQL environment.",
+      "solution": "The application was built with Next.js (App Router) and React 19, utilizing NextAuth for seamless session and Google permission management. Data and schedule blocking logic were modeled using the Prisma ORM over a PostgreSQL database (optimized with connection pooling). The user interface achieved high visual fidelity and accessibility by leveraging @beryl-ui/react, a custom-built Design System.",
+      "impact": null
+    },
+    {
+      "id": "9ab5dfb9-4975-4513-ade5-aacc261e8c7f",
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "locale": "pt",
+      "title": "DF Checker",
+      "description": "Desenvolvimento de um tema WordPress personalizado para o DF Checker, uma plataforma de consulta de dados públicos do Distrito Federal. O site foi projetado para ser leve e rápido, utilizando SASS, Node.js, Webpack e Babel para garantir um desempenho otimizado. A interface é intuitiva e responsiva, proporcionando uma experiência de usuário fluida e agradável.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "a8a79eee-0248-4f86-8e89-5e14d91352bf",
+      "projectId": "145a22d0-da7c-4a4f-9ef7-aea9fae79f51",
+      "locale": "pt",
+      "title": "NLW 14 - Notes",
+      "description": "Aplicação web desenvolvida durante o NLW Experts da Rocketseat, o NLW14 Notes é um bloco de notas moderno com suporte à transcrição de voz em tempo real via SpeechRecognition API. Utilizando React, TypeScript, TailwindCSS e ferramentas da Vercel, o projeto oferece uma interface fluida e responsiva para registrar ideias por voz ou digitação, diretamente no navegador.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "a9bec203-0cbf-488f-8914-8f214d7c3dc8",
+      "projectId": "3efac37b-a76d-4d10-ba82-6a9b4ed4a18a",
+      "locale": "pt",
+      "title": "Ignite ToDo - Gestor de Tarefas",
+      "description": "Desenvolvimento de uma aplicação web focada no gerenciamento de tarefas diárias (To-Do List). O projeto entrega uma interface limpa onde o usuário pode cadastrar, marcar como concluída e excluir atividades, acompanhando seu progresso em tempo real através de contadores de produtividade.",
+      "challenge": "Gerenciar o estado de uma lista de dados complexa, aplicando rigorosamente o conceito de imutabilidade do React. O desafio central foi garantir que as operações de inclusão, alteração de status e remoção de tarefas refletissem instantaneamente na interface de forma performática.",
+      "solution": "A aplicação foi construída utilizando a versão mais recente do React (v19) e TypeScript, com empacotamento ultrarrápido provido pelo Vite. A estilização foi completamente isolada por meio de CSS Modules para evitar efeitos colaterais visuais. A lógica de contagem de tarefas criadas e finalizadas foi implementada utilizando o conceito de estado derivado, otimizando as re-renderizações do componente.",
+      "impact": null
+    },
+    {
+      "id": "b0127750-a2b7-4874-9ca6-251488f7b8a7",
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "locale": "pt",
+      "title": "Lux Energia",
+      "description": "Desenvolvimento de um tema WordPress personalizado e um plugin exclusivo para a Lux Energia. O tema reflete a expertise da empresa em economia energética, enquanto o plugin adiciona um bloco interativo de cálculo de CO2 ao site. Utilizando tecnologias como SASS, Node.js, React.js, Webpack, Styled Components e Babel, o projeto combina performance otimizada com uma experiência de usuário moderna.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "b3b6e5ad-0a80-45f4-94ca-561e58d386ec",
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "locale": "pt",
+      "title": "Smile Lovers",
+      "description": "Desenvolvimento de um tema WordPress personalizado para a Smile Lovers, uma clínica odontológica que alia tecnologia avançada e acolhimento em seus serviços. O site foi projetado para refletir a missão da empresa: transformar a experiência odontológica em algo mais humano e confortável, criando um ambiente convidativo e moderno. Construído com SASS, Node.js, Webpack e Babel, o projeto entrega alta performance e flexibilidade.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "b9f241e7-f0e1-4708-bee5-dbb8dbca24ea",
+      "projectId": "32797114-6f47-42c0-9456-8655baef5a4b",
+      "locale": "pt",
+      "title": "Ignite Feed - Rede Social Interativa",
+      "description": "Desenvolvimento de uma aplicação web de rede social (feed) baseada em componentes reutilizáveis e interativos. O projeto foca em fundamentos cruciais do React, englobando a renderização dinâmica de dados via JSX, componentização modular, controle de propriedades (props) e manipulação do estado (useState) para curtir e comentar postagens de forma reativa.",
+      "challenge": "Construir uma interface interativa que lidasse com comunicação bidirecional entre componentes, implementando formulários controlados, imutabilidade em listas dinâmicas e validação na inserção de comentários sem comprometer o fluxo de dados unidirecional do React.",
+      "solution": "A aplicação foi arquitetada utilizando React 19 e TypeScript, empacotada com o Vite para alta performance. A estilização foi isolada de forma segura usando CSS Modules. Adotou-se o uso rigoroso do TypeScript para tipagem estática e interfaces, garantindo a prevenção de erros e segurança na comunicação entre a lógica do estado (comentários, likes, exclusões) e a interface do usuário.",
+      "impact": null
+    },
+    {
+      "id": "ba3b98ff-590d-4f8b-b9c0-c703a198da92",
+      "projectId": "3efac37b-a76d-4d10-ba82-6a9b4ed4a18a",
+      "locale": "en",
+      "title": "Ignite ToDo - Task Management App",
+      "description": "Development of a web application focused on daily task management (To-Do List). The project delivers a clean interface where users can create, complete, and delete activities, tracking their progress in real-time through dynamic productivity counters.",
+      "challenge": "Managing complex list state while strictly applying React's immutability concepts. The core challenge was ensuring that task insertion, status toggling, and deletion operations instantly and performantly reflected on the user interface.",
+      "solution": "The application was built using the latest React version (v19) and TypeScript, powered by Vite for blazing-fast bundling. Styling was completely isolated using CSS Modules to prevent visual side effects. The logic for tracking created and completed tasks was implemented using derived state, optimizing component re-renders and ensuring a smooth user experience.",
+      "impact": null
+    },
+    {
+      "id": "bcd946b0-f6dd-47bc-9b36-9929168488a4",
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "locale": "pt",
+      "title": "Higi Mulher",
+      "description": "Este é um tema personalizado para WordPress, desenvolvido para a Higi Mulher, uma marca dedicada à saúde íntima feminina. A proposta é promover diálogos significativos sobre o cuidado íntimo, empoderando as mulheres e respeitando a diversidade. O projeto utiliza tecnologias como WordPress, SASS, Node.js, Webpack e Babel para garantir um código limpo, organizado e otimizado, oferecendo o melhor para as usuárias.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "bde7e3ca-2d86-4136-9c69-1835bac8dc34",
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "locale": "pt",
+      "title": "Tucan Travel",
+      "description": "Desenvolvimento de um tema WordPress personalizado para a Tucan Travel, focado em criar uma experiência visual moderna e funcional para uma agência de viagens. O projeto utilizou SASS, Node.js, Webpack e Babel para garantir um site otimizado e com uma navegação fluida.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "c71cbc7e-eaa3-45ad-bb80-1595830de06e",
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "locale": "en",
+      "title": "BMG Insurance",
+      "description": "Development of a custom WordPress theme for BMG Seguros, a Brazilian insurance company specializing in Guarantee Insurance and P&C. The site was designed to reflect the company's culture of innovation and excellence, providing a modern and functional interface for clients and partners. The project used SASS, Node.js, Webpack and Babel, ensuring high performance and flexibility.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "cbe7a1da-cbf2-4cdb-9497-f229bbefe91f",
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "locale": "en",
+      "title": "Lux Energy",
+      "description": "Development of a custom WordPress theme and an exclusive plugin for Lux Energia. The theme reflects the company's expertise in energy savings, while the plugin adds an interactive CO2 calculation block to the website. Using technologies such as SASS, Node.js, React.js, Webpack, Styled Components and Babel, the project combines optimized performance with a modern user experience.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "cd11f379-aee6-4e7a-aaba-efc0dd13dd34",
+      "projectId": "694bd3ff-785d-4370-b9a9-67b22226dfdc",
+      "locale": "pt",
+      "title": "DT Money - Dashboard de Controle Financeiro",
+      "description": "Desenvolvimento de uma aplicação de controle financeiro projetada para gerenciar transações de entradas e saídas de forma visual e intuitiva. A plataforma conta com um painel (dashboard) para resumo de saldos, listagem completa do histórico e um sistema de busca rápida por categoria e descrição.",
+      "challenge": "Lidar com problemas de renderização excessiva e queda de performance causados pela Context API nativa do React em aplicações complexas, ao mesmo tempo em que se exigia a construção de interfaces altamente acessíveis para modais e formulários.",
+      "solution": "A aplicação foi desenvolvida em React e TypeScript, adotando a biblioteca use-context-selector para contornar gargalos de performance e otimizar re-renderizações desnecessárias da Context API. A interface utilizou os componentes primitivos da Radix UI (como Dialog e Radio Group) para garantir total acessibilidade de modais e interações por teclado, aliados ao Zod e React Hook Form para o rigor técnico no cadastro de novas transações.",
+      "impact": null
+    },
+    {
+      "id": "ce5845c2-7de2-4346-8b4a-e25ac3310b2f",
+      "projectId": "d30f50fc-ca1c-474c-8ba2-d733e1c65b24",
+      "locale": "pt",
+      "title": "Dynamic Chess - Tabuleiro Customizável de Xadrez",
+      "description": "Um jogo de xadrez dinâmico e responsivo desenvolvido em Next.js. O projeto recria a lógica clássica do xadrez com uma abordagem criativa, substituindo as peças tradicionais por perfis de tecnologia (Developer, Designer e Product Owner), cada um com regras próprias de movimentação, operando em um tabuleiro de dimensões totalmente customizáveis pelo usuário.",
+      "challenge": "Implementar a validação algorítmica de um tabuleiro de tamanho variável (de 6x6 a 12x12) e garantir que a renderização das matrizes se adaptasse responsivamente a qualquer tela. O maior desafio lógico foi construir o motor de movimentação e captura específico para cada \"peça\", calculando eixos (X e Y), diagonais e posicionamento inicial dinâmico com base no tamanho do tabuleiro gerado.",
+      "solution": "O motor do jogo foi construído no frontend utilizando estados complexos do React para reatividade do tabuleiro e validação de movimentos. A arquitetura adotou Next.js para otimização e SCSS modular para garantir que as células do grid mantivessem a proporção exata e o design limpo em qualquer dispositivo móvel ou desktop.",
+      "impact": null
+    },
+    {
+      "id": "ce8845d7-cc3b-4ff4-a0d8-fbb279151085",
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "locale": "pt",
+      "title": "BMG Seguros",
+      "description": "Desenvolvimento de um tema WordPress personalizado para a BMG Seguros, uma seguradora brasileira especializada em Seguro Garantia e P&C. O site foi projetado para refletir a cultura de inovação e excelência da empresa, oferecendo uma interface moderna e funcional para clientes e parceiros. O projeto utilizou SASS, Node.js, Webpack e Babel, garantindo alta performance e flexibilidade.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "d13a2810-7ae0-4219-9f70-0251a5447562",
+      "projectId": "3d4dc463-3ce9-4394-ad78-91a31346eacc",
+      "locale": "en",
+      "title": "Beryl UI - React Design System",
+      "description": "Engineered a scalable, corporate-grade Design System tailored for React ecosystems, officially packaged and distributed via NPM (@beryl-ui/react). The library delivers a suite of consistent, accessible, and ready-to-use visual components (such as Avatars, Inputs, Toasts, Tooltips, and Checkboxes), comprehensively documented through Storybook.",
+      "challenge": "Managing a monorepo infrastructure to effectively decouple design tokens, React components, and interactive documentation. It was crucial to ensure end-to-end type safety and automate the versioning, building, and publishing processes of independent packages seamlessly.",
+      "solution": "The monorepo environment was orchestrated using Turborepo, significantly accelerating concurrent build and development scripts. Components were architected with TypeScript and Styled-components to encapsulate complex UI logic. Storybook (hosted on GitHub Pages) was adopted for interactive documentation and isolated component visualization. The release workflow and automated version control were streamlined using Changesets.",
+      "impact": null
+    },
+    {
+      "id": "d5b45a6d-28fa-4d9f-a526-1673aaba5adc",
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "locale": "pt",
+      "title": "Castello Ruspoli",
+      "description": "Um tema personalizado para WordPress, desenvolvido para o site do histórico Castello Ruspoli, um castelo com origens que remontam a 847. Utiliza tecnologias como WordPress, SASS para estilização, Node.js para a automação de tarefas, Webpack para empacotamento de módulos e Babel para a transpilação de JavaScript, visando garantir um código otimizado e eficiente tanto para a parte visual quanto para a funcionalidade.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "d6913542-e120-40ad-b6f3-a0ab53921db9",
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b",
+      "locale": "pt",
+      "title": "Next Quiz - Jogo de Perguntas e Respostas Dinâmico",
+      "description": "Aplicação interativa de Quiz desenvolvida em React e Next.js, conectada à API pública Open Trivia Database. O jogo oferece categorias de perguntas variadas e implementa um sistema inteligente de progressão que ajusta dinamicamente a dificuldade das questões (Fácil, Médio, Difícil) com base nos acertos e erros do jogador em tempo real.",
+      "challenge": "Gerenciar o estado complexo de uma partida em andamento, contabilizando pontos, sequências de acertos/erros e controlando a progressão da dificuldade sem perder a performance. Era necessário também garantir um carregamento rápido e otimizado para SEO na listagem das categorias de perguntas.",
+      "solution": "A arquitetura foi baseada no Next.js utilizando getStaticProps para cachear a lista de categorias, garantindo carregamento instantâneo. Para o motor do jogo, o hook useReducer do React foi implementado para gerenciar de forma previsível e centralizada o estado do jogador (pontuação por dificuldade, contagem de rodadas e sequências), enquanto as requisições para a API externa (axios) alimentam as novas perguntas sob demanda. A interface foi estilizada utilizando SASS e Styled-components.",
+      "impact": null
+    },
+    {
+      "id": "d7f5ec7a-a9cb-4905-a5d8-c4f629825b68",
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "locale": "pt",
+      "title": "Deluiggi Rostworowski da Costa Advogados",
+      "description": "Desenvolvimento de um tema WordPress moderno baseado em Full-Site Editing (FSE) para o escritório de advocacia Deluiggi Rostworowski da Costa. O projeto focou em entregar controle total de layout através do editor de blocos, incorporando design system personalizado (theme.json), tipografia local em fontes Lato para alta performance e privacidade, além de um workflow rigoroso com Gulp, SASS, PostCSS e ESLint.",
+      "challenge": "Construir um ecossistema visual sofisticado e acessível (accessibility-ready) para o ambiente jurídico, aproveitando os recursos nativos do WordPress 6.1+ e garantindo conformidade estricta com padrões de código limpo via PHP_CodeSniffer e Prettier.",
+      "solution": "Engenharia de um tema customizado utilizando a arquitetura FSE (Full-Site Editing), configurando um sistema de design avançado com paletas institucionais restritas, tipografia fluida e automação profissional de tarefas via Gulp e Sass.",
+      "impact": null
+    },
+    {
+      "id": "e77cad58-a9e8-4fbb-86a8-d34e55c72fd8",
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "locale": "en",
+      "title": "Agency B&B",
+      "description": "Development of a custom WordPress theme for Agência B&B, an advertising agency where I had the opportunity to create several significant works. The site was designed to reflect the creative and dynamic essence of the agency, focusing on highlighting the portfolio and facilitating connection with clients. Using technologies such as SASS, Node.js, Webpack and Babel, the project combines a clean design and optimized functionality.",
+      "challenge": null,
+      "solution": null,
+      "impact": null
+    },
+    {
+      "id": "ea97c0ab-ffdf-4ede-a256-e16121ae4bb3",
+      "projectId": "d2f8fd0c-2206-496c-b680-beb38170f842",
+      "locale": "pt",
+      "title": "Rock Paper Scissors x99 - Jogo de Estratégia em JS",
+      "description": "Desenvolvimento do motor lógico para uma versão estratégica e intensificada do clássico Pedra, Papel e Tesoura. Nesta variação, os jogadores escolhem três movimentos sequenciais e precisam distribuir estrategicamente 99 pontos de força entre eles, adicionando uma forte camada tática às partidas.",
+      "challenge": "Implementar todas as regras de negócio e mecânicas do jogo (validação de movimentos, comparação de tipos vs. força e cálculo de vitórias) utilizando estritamente fundamentos do JavaScript (tipos, escopos de variáveis globais e funções). Um desafio extra foi desenvolver o algoritmo da CPU capaz de gerar três jogadas aleatórias cuja soma de força fosse exatamente 99.",
+      "solution": "Construção de scripts modulares orientados a funções para processar a lógica do jogo (cliente). A confiabilidade do código e a prevenção de edge cases (casos extremos, como empates por força) foram garantidas através da execução de uma suíte de testes unitários automatizados utilizando Mocha e Chai.",
+      "impact": null
+    },
+    {
+      "id": "efb67120-7ca4-4029-96eb-6dc5172de023",
+      "projectId": "8b141e9e-e834-48f0-9582-07795cdc6646",
+      "locale": "pt",
+      "title": "Film Finder - Recomendador de Filmes Interativo",
+      "description": "Aplicação web interativa desenvolvida para facilitar a descoberta de novos filmes. Conectada em tempo real à API do The Movie Database (TMDB), a ferramenta permite aos usuários filtrar obras por gênero e \"curtir\" ou \"descurtir\" as sugestões apresentadas para receber novas recomendações de forma contínua e dinâmica.",
+      "challenge": "Reestruturar um projeto educacional nativamente focado em backend para um ambiente frontend moderno. O principal desafio técnico foi orquestrar a injeção dinâmica de HTML, a manipulação direta da árvore do DOM e o consumo assíncrono de múltiplos endpoints de uma API externa (TMDB), tudo isso mantendo um código limpo e modular sem o auxílio de frameworks visuais pesados (como React ou Vue).",
+      "solution": "A arquitetura foi desenvolvida estritamente com Vanilla JavaScript (ES Modules), utilizando async/await para garantir respostas ágeis nas requisições HTTP. As responsabilidades foram separadas metodicamente entre a lógica de interface (main.js) e as funções auxiliares (helpers.js). Todo o ambiente foi empacotado utilizando o Vite, o que garantiu uma gestão segura das variáveis de ambiente e um deploy de alta performance na Vercel.",
+      "impact": null
+    },
+    {
+      "id": "f1d6ea4a-d0ed-4d91-a0cd-b93beadfac53",
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d",
+      "locale": "pt",
+      "title": "Convert Text App - Utilitário de Manipulação",
+      "description": "Uma aplicação web prática e ágil focada na manipulação, formatação e conversão de textos. A ferramenta oferece um conjunto de utilitários rápidos, desde formatação de strings (capitalização, inversão, conversão para URL) até um tradutor bidirecional de texto para código binário.",
+      "challenge": "Criar uma ferramenta utilitária leve e de acesso rápido direto no navegador, projetada para auxiliar usuários em transformações textuais diárias com uma interface intuitiva, rápida e responsiva.",
+      "solution": "Desenvolvimento de uma Single Page Application (SPA) moderna utilizando React e TypeScript, empacotada com o Vite para máxima performance e tempo de carregamento reduzido. A interface foi construída com Styled-components para um design limpo e modular, com roteamento eficiente via React Router DOM e notificações em tempo real.",
+      "impact": null
+    },
+    {
+      "id": "fd2d71b8-ff00-4f14-8ebf-665217b7c268",
+      "projectId": "2b94c88e-5dbf-440b-acda-ba1ea0ccc41a",
+      "locale": "en",
+      "title": "Ignite Timer - Focus Cycle Manager",
+      "description": "Development of a productivity web application based on the Pomodoro technique. The tool allows users to create, interrupt, and track custom countdown timers for specific tasks while maintaining a comprehensive history of completed and interrupted focus cycles.",
+      "challenge": "Handling precise elapsed time within the browser, overcoming native JavaScript setInterval inconsistencies, especially during background tab throttling. It was also crucial to ensure the integrity of the global state when creating or updating active cycles and managing the task history.",
+      "solution": "The app was architected with React 19 and TypeScript, leveraging the date-fns library to calculate exact time differences based on the active cycle's creation date. The timer state and history management were centralized via the Context API, utilizing reducers and the Immer library for clean, immutable data manipulation, ensuring data consistency and predictable rendering.",
+      "impact": null
+    },
+    {
+      "id": "fdd14099-08d4-43e4-84a0-f4e0024b8a5e",
+      "projectId": "694bd3ff-785d-4370-b9a9-67b22226dfdc",
+      "locale": "en",
+      "title": "DT Money - Financial Control Dashboard",
+      "description": "Development of a financial control application designed to manage income and expense transactions in a visual and intuitive manner. The platform features a dashboard for balance summaries, a complete history ledger, and a fast search system by category and description.",
+      "challenge": "Tackling over-rendering issues and performance drops caused by React's native Context API in complex applications, while simultaneously ensuring the construction of highly accessible interfaces for modals and forms.",
+      "solution": "The application was built using React and TypeScript, adopting the use-context-selector library to bypass performance bottlenecks and optimize unnecessary Context API re-renders. The interface leveraged Radix UI's primitive components (such as Dialog and Radio Group) to guarantee full accessibility for modals and keyboard interactions, combined with Zod and React Hook Form to enforce technical rigor when registering new transactions.",
+      "impact": null
+    },
+    {
+      "id": "fe2f3305-e6a6-4969-b27c-58b7fbc1b3bd",
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33",
+      "locale": "pt",
+      "title": "Agência Nova Horda",
+      "description": "Desenvolvimento de um tema corporativo sob medida em WordPress para a agência de publicidade Nova Horda. O projeto combinou um design alinhado ao viés criativo da marca com um ambiente de desenvolvimento otimizado, utilizando Webpack e Babel para estruturação modular de JavaScript e SASS para a arquitetura de estilos.",
+      "challenge": "Traduzir a identidade criativa, dinâmica e disruptiva de uma agência de publicidade para uma plataforma digital rápida, garantindo que o código fosse limpo, moderno e escalável para a frequente atualização de seu portfólio e serviços.",
+      "solution": "Criação de um tema do zero com integração de ferramentas modernas de build (Webpack, Babel e pré-processador SASS via Node.js). Isso permitiu entregar uma interface de alta performance e um código-fonte modularizado, unindo excelência visual no front-end com facilidade de manutenção técnica.",
+      "impact": null
+    }
+  ],
+  "projectImages": [
+    {
+      "id": "447956c6-220a-4476-b022-bdf76466944e",
+      "url": "http://localhost:4566/meu-bucket-portfolio/b1d16f47-51f8-44ab-9c06-bdbe37c0e6ac-brasilagosto.jpg",
+      "order": 0,
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2"
+    },
+    {
+      "id": "faa87473-6a06-4676-9eaa-64644acb3b32",
+      "url": "http://localhost:4566/meu-bucket-portfolio/d290b6d8-2e46-43a7-bf86-02f64a46c3a8-brasilagosto-noticias.jpg",
+      "order": 1,
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2"
+    },
+    {
+      "id": "94490041-f5a9-4d53-8114-0f604af1a440",
+      "url": "http://localhost:4566/meu-bucket-portfolio/5204d857-9f09-420a-a07c-efa5cfa1c967-brasilagosto-sobre.jpg",
+      "order": 2,
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2"
+    },
+    {
+      "id": "6ab46193-2279-4051-880a-572689b76ef1",
+      "url": "http://localhost:4566/meu-bucket-portfolio/58261e48-b1d7-4ea1-8537-53129cd5d896-dfchecker.jpg",
+      "order": 0,
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7"
+    },
+    {
+      "id": "331bcfe0-88a8-445e-b779-2cd6c9baaa86",
+      "url": "http://localhost:4566/meu-bucket-portfolio/8970df86-d54e-4a03-b140-517e41618983-nlw14-notes.png",
+      "order": 0,
+      "projectId": "145a22d0-da7c-4a4f-9ef7-aea9fae79f51"
+    },
+    {
+      "id": "4bcf7b7d-788c-4423-ba21-61cdb3217ccb",
+      "url": "http://localhost:4566/meu-bucket-portfolio/2df1553b-d95c-494d-ae9b-3433a59c350c-higimulher.jpg",
+      "order": 0,
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062"
+    },
+    {
+      "id": "a4571ca4-b918-41e8-bd01-0a5247c0e863",
+      "url": "http://localhost:4566/meu-bucket-portfolio/758839a1-7f83-43d8-8f8c-3c6c4e46d325-menuplanta.jpg",
+      "order": 0,
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753"
+    },
+    {
+      "id": "274414c2-c594-47e4-998d-ed29fe3fbf4f",
+      "url": "http://localhost:4566/meu-bucket-portfolio/64ee4e0a-11d7-4f4c-af9b-02f8ee5dab10-my-next-quiz.png",
+      "order": 0,
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b"
+    },
+    {
+      "id": "9fe89e0b-10a0-4b8a-950e-4f10932537e0",
+      "url": "http://localhost:4566/meu-bucket-portfolio/2a27c48d-6c97-49c0-99df-0cb1d66020f7-my-next-quiz-reports.png",
+      "order": 1,
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b"
+    },
+    {
+      "id": "947df0be-d73b-4740-8509-e129375c0f93",
+      "url": "http://localhost:4566/meu-bucket-portfolio/7b08ec46-99e0-477c-ba6a-db9790392a97-my-next-quiz-questions.png",
+      "order": 2,
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b"
+    },
+    {
+      "id": "25b76fa8-60c3-4246-ba58-57c8f0b8a028",
+      "url": "http://localhost:4566/meu-bucket-portfolio/9ead9424-f505-4973-ac20-5296c6afd94d-ignite-timer.png",
+      "order": 0,
+      "projectId": "2b94c88e-5dbf-440b-acda-ba1ea0ccc41a"
+    },
+    {
+      "id": "3dc6a4a2-c2e8-47ea-af2a-6e711ef0426e",
+      "url": "http://localhost:4566/meu-bucket-portfolio/1ff4c533-6ccc-4f93-ad7d-74c337628d70-ignite-timer-history.png",
+      "order": 1,
+      "projectId": "2b94c88e-5dbf-440b-acda-ba1ea0ccc41a"
+    },
+    {
+      "id": "67636081-7481-4649-8168-5030cc6070fb",
+      "url": "http://localhost:4566/meu-bucket-portfolio/302cdd8f-94a4-4302-8f79-538a6b31920f-ignite-feed.png",
+      "order": 0,
+      "projectId": "32797114-6f47-42c0-9456-8655baef5a4b"
+    },
+    {
+      "id": "46023577-17a1-4ee6-8f93-8d6a6cb0ea2b",
+      "url": "http://localhost:4566/meu-bucket-portfolio/665fb5b6-59d5-4a5a-bbe8-e74aa4896c02-triar.jpg",
+      "order": 0,
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3"
+    },
+    {
+      "id": "1a2b2233-8469-4c10-b173-2f695a305ab1",
+      "url": "http://localhost:4566/meu-bucket-portfolio/a6a2d733-9b09-440a-9c71-a42e84f04679-beryl-ui.png",
+      "order": 0,
+      "projectId": "3d4dc463-3ce9-4394-ad78-91a31346eacc"
+    },
+    {
+      "id": "dde7e135-6762-489c-b7e9-dc656a9f1d6e",
+      "url": "http://localhost:4566/meu-bucket-portfolio/ea1ced04-c639-4792-8d3c-6cb2f741e739-ignite-todo.png",
+      "order": 0,
+      "projectId": "3efac37b-a76d-4d10-ba82-6a9b4ed4a18a"
+    },
+    {
+      "id": "02d58875-320f-4cbf-9552-59b61d9b4a52",
+      "url": "http://localhost:4566/meu-bucket-portfolio/56180f98-4d46-4209-8f51-85701b0e6d62-converttext.app.br.png",
+      "order": 0,
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d"
+    },
+    {
+      "id": "bcb59a33-4f03-489b-92fd-cd109128cf62",
+      "url": "http://localhost:4566/meu-bucket-portfolio/13e91442-a959-4af6-99dd-e1f1ddc06036-converttext-tradutor-binario.png",
+      "order": 1,
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d"
+    },
+    {
+      "id": "6e43c08f-4532-473a-86c0-eb8416c5edc1",
+      "url": "http://localhost:4566/meu-bucket-portfolio/8a1fd1a0-6632-4461-9100-8582987996d1-converttext.app.br-light.png",
+      "order": 2,
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d"
+    },
+    {
+      "id": "2f3242cb-ba4d-4198-b227-9f1c1c521de9",
+      "url": "http://localhost:4566/meu-bucket-portfolio/003a1280-778c-4df6-8452-fc4bdd1dea48-coffee-delivery.png",
+      "order": 0,
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7"
+    },
+    {
+      "id": "31091ab9-6613-43d5-9cda-9ec3c3af91fe",
+      "url": "http://localhost:4566/meu-bucket-portfolio/2fc7caca-eecf-40e2-9515-33eec560630a-coffee-delivery-catalog.png",
+      "order": 1,
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7"
+    },
+    {
+      "id": "7d06c774-8d21-4680-8e3f-204a9614e3d9",
+      "url": "http://localhost:4566/meu-bucket-portfolio/1fa2527b-28d6-408b-81d2-966de851013e-coffee-delivery-checkout.png",
+      "order": 2,
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7"
+    },
+    {
+      "id": "3d3b642d-1186-4b76-9fc9-89706856aa3b",
+      "url": "http://localhost:4566/meu-bucket-portfolio/f6a56507-3735-4bcc-9796-a4d6bf938230-coffee-delivery-order-placed.png",
+      "order": 3,
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7"
+    },
+    {
+      "id": "2e66527c-7585-4f5d-bfc0-9dc7d854ccda",
+      "url": "http://localhost:4566/meu-bucket-portfolio/a0413fb5-3b20-44cd-9998-1b53af3296b8-pizza-shop-web.png",
+      "order": 0,
+      "projectId": "5a8a42c9-2997-46b3-8873-dea5a80237cb"
+    },
+    {
+      "id": "d296aeff-9992-4562-b745-0b16250b2d0a",
+      "url": "http://localhost:4566/meu-bucket-portfolio/eaa62be6-9090-4b5a-a300-888cff7c7e66-pizza-shop-web-profile.png",
+      "order": 1,
+      "projectId": "5a8a42c9-2997-46b3-8873-dea5a80237cb"
+    },
+    {
+      "id": "f9cd17a3-50ea-4e6a-8f48-3cdb2edf682f",
+      "url": "http://localhost:4566/meu-bucket-portfolio/82ea78ee-ba46-44bf-85f6-9ec4c1323e1a-pizza-shop-orders.png",
+      "order": 2,
+      "projectId": "5a8a42c9-2997-46b3-8873-dea5a80237cb"
+    },
+    {
+      "id": "440d252e-cf2f-4f69-8539-4653a1904e73",
+      "url": "http://localhost:4566/meu-bucket-portfolio/991cefce-5141-41ee-8b59-f86836974ffd-dt-money.png",
+      "order": 0,
+      "projectId": "694bd3ff-785d-4370-b9a9-67b22226dfdc"
+    },
+    {
+      "id": "920b8703-fc29-455f-b51a-db1f9e5f22b1",
+      "url": "http://localhost:4566/meu-bucket-portfolio/742b9f50-7848-4a78-b0cb-01d8cea89521-dt-money-new-entry.png",
+      "order": 1,
+      "projectId": "694bd3ff-785d-4370-b9a9-67b22226dfdc"
+    },
+    {
+      "id": "2aaeff74-d08d-4a99-939d-d08023483889",
+      "url": "http://localhost:4566/meu-bucket-portfolio/1cbb8a5f-a75b-48f5-bc47-5c3b0088aa73-ramenGo.jpg",
+      "order": 0,
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0"
+    },
+    {
+      "id": "f7ea7496-7663-460c-afb3-ca5d14eee24c",
+      "url": "http://localhost:4566/meu-bucket-portfolio/15053915-50ac-4f6e-9e53-11e767c90cd3-ramenGo-catalog.jpg",
+      "order": 1,
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0"
+    },
+    {
+      "id": "997c4dc9-ffe1-4a9f-bfab-72940446371b",
+      "url": "http://localhost:4566/meu-bucket-portfolio/d11599da-068f-4d90-8a28-e05537004ef9-ramenGo-admin-media.jpg",
+      "order": 2,
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0"
+    },
+    {
+      "id": "3eec5156-d130-4a18-9697-e4aae5c619fb",
+      "url": "http://localhost:4566/meu-bucket-portfolio/e6465984-fdca-4dad-ab1e-2fcbcdd51620-ramenGo-admin-broths.jpg",
+      "order": 3,
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0"
+    },
+    {
+      "id": "187c58f2-de65-4c2f-ad91-d535b38ac0a5",
+      "url": "http://localhost:4566/meu-bucket-portfolio/94d5f966-2c34-4bb7-97d4-2c88935168f7-ramenGo-admin-proteins.jpg",
+      "order": 4,
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0"
+    },
+    {
+      "id": "fcf73727-4d8e-4a11-b5f4-fb37fa2d3525",
+      "url": "http://localhost:4566/meu-bucket-portfolio/577df9b4-a326-4a58-9b51-eeb5d61f8080-ramenGo-making-order.jpg",
+      "order": 5,
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0"
+    },
+    {
+      "id": "2f133638-1729-44cc-9e88-3b55aef25113",
+      "url": "http://localhost:4566/meu-bucket-portfolio/9c57c7fc-7c45-4047-aa22-b51fcc0d3866-ramenGo-success.jpg",
+      "order": 6,
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0"
+    },
+    {
+      "id": "2a331c02-aca4-41c5-8557-fc5864154fc8",
+      "url": "http://localhost:4566/meu-bucket-portfolio/b241e046-e97f-4975-a261-fbb278b65e04-ramenGo-orders.jpg",
+      "order": 7,
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0"
+    },
+    {
+      "id": "2f48fd94-8e70-41cd-b758-752a0db21422",
+      "url": "http://localhost:4566/meu-bucket-portfolio/5643c0f8-b544-4d36-adfe-38bde5162a8d-ramenGo-admin-orders.jpg",
+      "order": 8,
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0"
+    },
+    {
+      "id": "9131058d-12ad-4cff-8599-55c44992f69b",
+      "url": "http://localhost:4566/meu-bucket-portfolio/eb1f3758-f790-4a75-afd3-2df2308edd57-ramenGo-admin-media-details.jpg",
+      "order": 9,
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0"
+    },
+    {
+      "id": "f92efef6-c1a3-437c-8240-e7220214c5b9",
+      "url": "http://localhost:4566/meu-bucket-portfolio/28ba99ef-fefc-49ab-b913-bd18ad015c6d-ramenGo-admin-broths-edit.jpg",
+      "order": 10,
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0"
+    },
+    {
+      "id": "41c91f9e-4ff0-41e8-a16f-3854403daba4",
+      "url": "http://localhost:4566/meu-bucket-portfolio/fc26e24e-de4a-4e35-8bf6-74974ee2c19d-ignite-call.png",
+      "order": 0,
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8"
+    },
+    {
+      "id": "5376f282-c59e-4c9d-89d3-67822a49d696",
+      "url": "http://localhost:4566/meu-bucket-portfolio/e31ad0bb-d34c-4bc7-b3ad-0d7041106cc3-proseftur.jpg",
+      "order": 0,
+      "projectId": "7808a48f-0e40-412c-99f7-dc33c2721a5b"
+    },
+    {
+      "id": "21c3be6f-d48e-4981-a28c-21a6a74b0701",
+      "url": "http://localhost:4566/meu-bucket-portfolio/dc16c0e5-90bb-42b3-88af-2d8bd4ac9410-spinetbank.jpg",
+      "order": 0,
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f"
+    },
+    {
+      "id": "08aafd74-2a4c-4e1a-a9ad-ca5440c3cd77",
+      "url": "http://localhost:4566/meu-bucket-portfolio/ac42c531-3dd4-4ae5-a79f-badd82f8967b-deluiggi.jpg",
+      "order": 0,
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100"
+    },
+    {
+      "id": "94e8cbc9-c61b-4736-9897-2b1e5796de49",
+      "url": "http://localhost:4566/meu-bucket-portfolio/6b7ba5a5-1f3b-41d8-b817-1a88d9eaf87c-film-finder.png",
+      "order": 0,
+      "projectId": "8b141e9e-e834-48f0-9582-07795cdc6646"
+    },
+    {
+      "id": "f87945e3-8c6f-40b4-b090-ad5cc7bb4b1a",
+      "url": "http://localhost:4566/meu-bucket-portfolio/84cb73cd-da7f-4ffa-9b2a-fd7ebc539b1d-tucantravel.jpg",
+      "order": 0,
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3"
+    },
+    {
+      "id": "cd32293a-2e5a-4a88-b2b2-3a7bcafa0f28",
+      "url": "http://localhost:4566/meu-bucket-portfolio/d9bc2575-6ce1-4021-910f-baeaea669986-novahorda.jpg",
+      "order": 0,
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33"
+    },
+    {
+      "id": "6e14ffbc-1f44-40fe-85f9-c18f8326b440",
+      "url": "http://localhost:4566/meu-bucket-portfolio/c6772c9c-0737-4cd0-b124-51aa9b88bbd1-castelloruspoli.jpg",
+      "order": 0,
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1"
+    },
+    {
+      "id": "462acbe7-7b80-41de-b27b-34fec464003c",
+      "url": "http://localhost:4566/meu-bucket-portfolio/77b6e4b1-eb58-4fd2-82c9-6d10fecb02ba-bmgseguros.jpg",
+      "order": 0,
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180"
+    },
+    {
+      "id": "65e50e1e-fb7f-4725-bb51-b6ede2ed7833",
+      "url": "http://localhost:4566/meu-bucket-portfolio/a81bd442-ecff-42af-86e8-2b19c9cfc50c-luxenergia.jpg",
+      "order": 0,
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae"
+    },
+    {
+      "id": "d09f48e0-d240-456b-982f-371223e7d0a9",
+      "url": "http://localhost:4566/meu-bucket-portfolio/9b63e850-01d6-44bb-b806-d37772ff787d-agenciabeb.jpg",
+      "order": 0,
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672"
+    },
+    {
+      "id": "bd4e6597-8079-4256-924f-eadcfd3e446f",
+      "url": "http://localhost:4566/meu-bucket-portfolio/55a64b19-28fa-433b-ae56-baaf43822778-florabellabairroplanejado.jpg",
+      "order": 0,
+      "projectId": "cf86cd90-3e91-40c0-8bce-6612a0d02b5e"
+    },
+    {
+      "id": "85efb171-b4a4-4c15-8368-74faa0e587f7",
+      "url": "http://localhost:4566/meu-bucket-portfolio/1b36ec8a-dc35-4a6a-b7eb-3d2d48e67dbb-microplant.jpg",
+      "order": 0,
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705"
+    },
+    {
+      "id": "89dddd8a-e001-4a5e-8aa9-05969ce6814c",
+      "url": "http://localhost:4566/meu-bucket-portfolio/40a07168-1c6f-4b8b-bd11-944dba79bbab-rock-paper-scissors-x99.png",
+      "order": 0,
+      "projectId": "d2f8fd0c-2206-496c-b680-beb38170f842"
+    },
+    {
+      "id": "1122c403-7bfd-41da-ba1d-12773d235009",
+      "url": "http://localhost:4566/meu-bucket-portfolio/72f0094d-7748-445c-b763-2da23f07d77d-rock-paper-scissors-x99-winner.png",
+      "order": 1,
+      "projectId": "d2f8fd0c-2206-496c-b680-beb38170f842"
+    },
+    {
+      "id": "6dce35ae-9c0c-4ec3-9a3d-bd694ed6df6c",
+      "url": "http://localhost:4566/meu-bucket-portfolio/c928ef85-91e1-4df6-931a-e88d83fa4835-rock-paper-scissors-x99-round.png",
+      "order": 2,
+      "projectId": "d2f8fd0c-2206-496c-b680-beb38170f842"
+    },
+    {
+      "id": "71144abe-484d-457e-b09b-279b368332be",
+      "url": "http://localhost:4566/meu-bucket-portfolio/8226646c-138e-437e-a208-1232d6c757e1-rock-paper-scissors-x99-select.png",
+      "order": 3,
+      "projectId": "d2f8fd0c-2206-496c-b680-beb38170f842"
+    },
+    {
+      "id": "900f072d-d8c2-4858-9de8-40acecf7f6e1",
+      "url": "http://localhost:4566/meu-bucket-portfolio/de91621a-3358-4df6-b642-42e4717a4eee-dynamic-chess.png",
+      "order": 0,
+      "projectId": "d30f50fc-ca1c-474c-8ba2-d733e1c65b24"
+    },
+    {
+      "id": "5d01a592-3e9c-4242-8046-fcc63f787cfa",
+      "url": "http://localhost:4566/meu-bucket-portfolio/fa35dd5d-24f0-4c6b-b11b-7b4e21eec2f9-clinicaespacoaberto.jpg",
+      "order": 0,
+      "projectId": "d526065e-4691-49ab-a993-7ee3f75274c9"
+    },
+    {
+      "id": "1884379d-56b8-4251-9542-b96816a6e876",
+      "url": "http://localhost:4566/meu-bucket-portfolio/f713a7a6-2cbf-4016-8d6c-4ca9158d278f-grupoplanta.jpg",
+      "order": 0,
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad"
+    },
+    {
+      "id": "87f353e2-b493-4aff-9faa-f3692e0f6d49",
+      "url": "http://localhost:4566/meu-bucket-portfolio/72a4f04e-9f2a-41b6-aaf9-244226a7f20e-babydufy.jpg",
+      "order": 0,
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca"
+    },
+    {
+      "id": "13841035-1a18-4c57-a3a6-6fe29cdf3cbc",
+      "url": "http://localhost:4566/meu-bucket-portfolio/b65eb57e-bd3d-4beb-beea-d8280de6257c-smilelovers.jpg",
+      "order": 0,
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a"
+    }
+  ],
+  "projectLinks": [
+    {
+      "id": "cd97b786-72af-4b51-8309-10ef18269a05",
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/brasilagosto"
+    },
+    {
+      "id": "f5b11eaa-82b3-469b-b7d4-840168035533",
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2",
+      "type": "WEBSITE",
+      "url": "https://brasilagosto.org/"
+    },
+    {
+      "id": "1886e7c5-d438-4ec3-b534-be605caf5e8f",
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/df-checker"
+    },
+    {
+      "id": "d7e96d52-2651-47fc-b0b9-b4e0db32a8c1",
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "type": "WEBSITE",
+      "url": "https://dfchecker.com.br"
+    },
+    {
+      "id": "1812b002-c330-4a76-846c-c8fe96dc1869",
+      "projectId": "145a22d0-da7c-4a4f-9ef7-aea9fae79f51",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/nlw14-notes"
+    },
+    {
+      "id": "aed4dbaf-ad28-40c9-94ae-2936ec812446",
+      "projectId": "145a22d0-da7c-4a4f-9ef7-aea9fae79f51",
+      "type": "WEBSITE",
+      "url": "https://nlw14-notes.vercel.app/"
+    },
+    {
+      "id": "6e6c6ee4-efe3-45b3-894c-821759f8e6f1",
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/higimulher"
+    },
+    {
+      "id": "07b05f8b-006f-4aba-b68f-95b632c04054",
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "type": "WEBSITE",
+      "url": "https://higimulher.com.br/"
+    },
+    {
+      "id": "4b0a0792-df42-4f7b-a993-8dcc05c65c71",
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/grupo-planta"
+    },
+    {
+      "id": "f1b740d7-2590-4902-8a17-5a307b77416d",
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "type": "WEBSITE",
+      "url": "https://menuplanta.com.br/"
+    },
+    {
+      "id": "c348c1cb-3558-4510-b532-b716d72dc7e8",
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/next-quiz"
+    },
+    {
+      "id": "305593ac-ee2c-40f8-a0d8-9473b69acdc8",
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b",
+      "type": "WEBSITE",
+      "url": "https://my-next-quiz.vercel.app/"
+    },
+    {
+      "id": "da4e1ade-e5b8-4551-a72c-b8d40396266f",
+      "projectId": "2b94c88e-5dbf-440b-acda-ba1ea0ccc41a",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/ignite-timer"
+    },
+    {
+      "id": "b9e8fdae-a4da-4c99-be1d-2cd284ec5c21",
+      "projectId": "2b94c88e-5dbf-440b-acda-ba1ea0ccc41a",
+      "type": "WEBSITE",
+      "url": "https://ignite-timer-blue-gamma.vercel.app/"
+    },
+    {
+      "id": "a31a2044-6247-4671-91d5-2d093f6d06bf",
+      "projectId": "32797114-6f47-42c0-9456-8655baef5a4b",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/ignite-feed"
+    },
+    {
+      "id": "5f04613f-a424-4b27-8be4-9c232a5a79d8",
+      "projectId": "32797114-6f47-42c0-9456-8655baef5a4b",
+      "type": "WEBSITE",
+      "url": "https://ignite-feed-tawny-ten.vercel.app/"
+    },
+    {
+      "id": "f31c4bbb-2861-459d-8593-4ef22b7c2468",
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/triar"
+    },
+    {
+      "id": "d4e7aada-9850-4843-a251-39ec1298e7a3",
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "type": "WEBSITE",
+      "url": "https://grupotriar.com.br/"
+    },
+    {
+      "id": "21325c37-e89c-49cb-8143-a6cdfa622d38",
+      "projectId": "3d4dc463-3ce9-4394-ad78-91a31346eacc",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/beryl-ui"
+    },
+    {
+      "id": "d6444bae-8ef2-4d17-9194-1db64bb08067",
+      "projectId": "3d4dc463-3ce9-4394-ad78-91a31346eacc",
+      "type": "WEBSITE",
+      "url": "https://robson16.github.io/beryl-ui/?path=/docs/home--docs"
+    },
+    {
+      "id": "163e41cd-66d5-49ed-bfac-f85fe3d90e7f",
+      "projectId": "3efac37b-a76d-4d10-ba82-6a9b4ed4a18a",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/ignite-todo"
+    },
+    {
+      "id": "3202d78e-f57b-4195-aa14-e9501856ddb5",
+      "projectId": "3efac37b-a76d-4d10-ba82-6a9b4ed4a18a",
+      "type": "WEBSITE",
+      "url": "https://ignite-todo-pi.vercel.app/"
+    },
+    {
+      "id": "f12e05f4-b29a-416c-bfc1-dbc6c3ddb9c7",
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/converttext-app"
+    },
+    {
+      "id": "581a1887-fa61-418e-9fc5-027ebcd8a4e0",
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d",
+      "type": "WEBSITE",
+      "url": "https://converttext.app.br/"
+    },
+    {
+      "id": "8b4ad5ad-5e02-4e20-8031-d7a0a61db338",
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/coffee-delivery"
+    },
+    {
+      "id": "105dddb3-0e52-46bc-975f-9033c1e4e587",
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7",
+      "type": "WEBSITE",
+      "url": "https://coffee-delivery-vert.vercel.app/order-placed"
+    },
+    {
+      "id": "339c695f-a446-4866-b14b-853f85af4298",
+      "projectId": "5a8a42c9-2997-46b3-8873-dea5a80237cb",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/pizza-shop-web"
+    },
+    {
+      "id": "5ff6896d-98f6-4931-aba4-c652eb3d5e69",
+      "projectId": "5a8a42c9-2997-46b3-8873-dea5a80237cb",
+      "type": "WEBSITE",
+      "url": "https://pizza-shop-web-nine.vercel.app/"
+    },
+    {
+      "id": "63fa12a2-81e5-47a5-a475-fdf6b6f87aef",
+      "projectId": "694bd3ff-785d-4370-b9a9-67b22226dfdc",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/dt-money"
+    },
+    {
+      "id": "082a55e2-34f4-4ccd-9f52-64515c58032d",
+      "projectId": "694bd3ff-785d-4370-b9a9-67b22226dfdc",
+      "type": "WEBSITE",
+      "url": "https://dt-money-alpha-six.vercel.app/"
+    },
+    {
+      "id": "3c9cde81-e12e-490a-b4c1-d1d602d037d3",
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/ramen-go"
+    },
+    {
+      "id": "eda92163-1548-44fc-954a-2dd518f42cc4",
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/ramen-go-api"
+    },
+    {
+      "id": "3dd7de4e-fc18-4c94-9a65-7606bb259719",
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "type": "WEBSITE",
+      "url": "https://ramen-go-kappa.vercel.app/"
+    },
+    {
+      "id": "1a7bac6f-94e4-46a9-8061-cd1129d69ba7",
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "type": "OTHER",
+      "url": "https://ramen-go-api-xyjm.onrender.com/api"
+    },
+    {
+      "id": "1fc4b3e2-ad2d-460e-96e7-192e70eaeb6f",
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/ignite-call"
+    },
+    {
+      "id": "5f0d0ef8-ca3d-4d94-9151-633bec1a3360",
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "type": "WEBSITE",
+      "url": "https://ignite-call-gamma-liart.vercel.app/"
+    },
+    {
+      "id": "54c6c081-299e-467e-8fb5-c2ead963e933",
+      "projectId": "7808a48f-0e40-412c-99f7-dc33c2721a5b",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/proseftur-regimesc"
+    },
+    {
+      "id": "d8e3f5ca-718b-4e53-bfcd-3c8980299df4",
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/spinet-bank"
+    },
+    {
+      "id": "dca9302b-d91e-4441-8bb0-6f8c5265fe57",
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/drc"
+    },
+    {
+      "id": "ce2d7700-1e0a-4eb2-af6f-7d9c49e7f0c5",
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "type": "WEBSITE",
+      "url": "https://www.deluiggi.com.br/"
+    },
+    {
+      "id": "a7345701-7dca-4abb-85f5-48a6be495b17",
+      "projectId": "8b141e9e-e834-48f0-9582-07795cdc6646",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/film-finder"
+    },
+    {
+      "id": "26dc35bd-9edf-42d1-bc51-2efac4fc2f89",
+      "projectId": "8b141e9e-e834-48f0-9582-07795cdc6646",
+      "type": "WEBSITE",
+      "url": "https://film-finder-tau-ruddy.vercel.app/"
+    },
+    {
+      "id": "e37484fa-e554-40dd-810e-d92dae17d051",
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/tucan"
+    },
+    {
+      "id": "9073265a-d0da-4b83-8c3f-aeee1758dd28",
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/nhrd"
+    },
+    {
+      "id": "27b5b5a8-b85d-4ee8-965d-3992ffee55e4",
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/castelloruspoli"
+    },
+    {
+      "id": "26c5e4d4-7bf3-4367-9a67-5cfc067ef3f6",
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "type": "WEBSITE",
+      "url": "https://castelloruspoli.com/"
+    },
+    {
+      "id": "29c18a29-106b-4755-9ac3-9226a7b461b6",
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/bmg-seguros-timeline-cpt"
+    },
+    {
+      "id": "6b882cd8-4137-40de-8876-8511d895887c",
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/bmg-seguros-onthepress-cpt"
+    },
+    {
+      "id": "89001bd3-c026-4dde-8504-de4efa9d360f",
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/bmg-seguros"
+    },
+    {
+      "id": "8b3c0449-e660-48b3-8bed-e1d592a0798b",
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "type": "WEBSITE",
+      "url": "https://bmgseguros.com.br/"
+    },
+    {
+      "id": "a5c38649-3cd8-4066-bc1a-562fb1efe423",
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/luxenergia"
+    },
+    {
+      "id": "df14799b-3d04-4285-9d1e-8699a26b13a8",
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/luxenergia-co2calc-block"
+    },
+    {
+      "id": "8b382d93-77ab-4c8b-885f-7d9d3dd7cdb6",
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/agenciabeb"
+    },
+    {
+      "id": "d9e035f8-4632-4583-97e9-2d5c386a3851",
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/agenciabeb-cpt"
+    },
+    {
+      "id": "963e776b-b76b-4945-a77d-e7b37dbf9429",
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "type": "WEBSITE",
+      "url": "https://agenciabeb.com.br/"
+    },
+    {
+      "id": "ea42390c-b614-4cf1-8d26-88ab60067999",
+      "projectId": "cf86cd90-3e91-40c0-8bce-6612a0d02b5e",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/florabella"
+    },
+    {
+      "id": "cf3f1efe-a6d7-4d8f-83e3-0daaad4fc54d",
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/microplant"
+    },
+    {
+      "id": "09371e4e-70b6-44ee-bfd6-dd111b95cee3",
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "type": "WEBSITE",
+      "url": "https://microplant.com.br/"
+    },
+    {
+      "id": "44a010c4-2fdf-48a5-9b52-30e7d795f3c1",
+      "projectId": "d2f8fd0c-2206-496c-b680-beb38170f842",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/rock-paper-scissors-x99"
+    },
+    {
+      "id": "fa63d396-c711-4468-a3eb-16b68b731a09",
+      "projectId": "d2f8fd0c-2206-496c-b680-beb38170f842",
+      "type": "WEBSITE",
+      "url": "https://rock-paper-scissors-x99.vercel.app/"
+    },
+    {
+      "id": "61f6b26b-f959-4e4b-81d3-c5ce6e88d9c6",
+      "projectId": "d30f50fc-ca1c-474c-8ba2-d733e1c65b24",
+      "type": "GITHUB",
+      "url": "https://github.com/Robson16/dynamic-chess"
+    },
+    {
+      "id": "128cd43d-f9ab-4ec1-8747-bbf62a91df2e",
+      "projectId": "d30f50fc-ca1c-474c-8ba2-d733e1c65b24",
+      "type": "WEBSITE",
+      "url": "https://dynamic-chess.vercel.app/"
+    },
+    {
+      "id": "ab368993-ec9c-47c3-a7cf-b400f54096ac",
+      "projectId": "d526065e-4691-49ab-a993-7ee3f75274c9",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/espaco-aberto"
+    },
+    {
+      "id": "39bb409f-47b3-4578-a139-633a9e3b29c9",
+      "projectId": "d526065e-4691-49ab-a993-7ee3f75274c9",
+      "type": "WEBSITE",
+      "url": "https://clinicaespacoaberto.com.br/"
+    },
+    {
+      "id": "4928e722-2870-4863-8abe-52dfed5b1dea",
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/grupo-planta"
+    },
+    {
+      "id": "8d27be3c-d356-4bc5-a314-bb0c4721df58",
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "type": "WEBSITE",
+      "url": "https://grupoplanta.com.br/"
+    },
+    {
+      "id": "24e3cbc4-18ba-49f3-a4ac-34d50fc1712d",
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/babydufy"
+    },
+    {
+      "id": "66577cf0-0d10-49dd-8868-238ebe1b06d0",
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "type": "WEBSITE",
+      "url": "https://babydufy.com.br/"
+    },
+    {
+      "id": "4b66a4bc-254b-4171-9093-d69f5611d0ab",
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "type": "GITLAB",
+      "url": "https://gitlab.com/Robson16/smilelovers"
+    },
+    {
+      "id": "b776a7d8-f380-4156-81e4-ec9c170e0ecb",
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "type": "WEBSITE",
+      "url": "https://smilelovers.com.br/"
+    }
+  ],
+  "projectSkills": [
+    {
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "0b3837a4-dd47-4f28-8da2-6493a24951d7",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "145a22d0-da7c-4a4f-9ef7-aea9fae79f51",
+      "skillId": "18e55667-296c-4a84-9790-ee4e23d34696"
+    },
+    {
+      "projectId": "145a22d0-da7c-4a4f-9ef7-aea9fae79f51",
+      "skillId": "4b1868e1-b6a9-4d50-a897-fb797c72478e"
+    },
+    {
+      "projectId": "145a22d0-da7c-4a4f-9ef7-aea9fae79f51",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "145a22d0-da7c-4a4f-9ef7-aea9fae79f51",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "145a22d0-da7c-4a4f-9ef7-aea9fae79f51",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062",
+      "skillId": "ebd9bb9f-204f-47de-b1b8-7671f2fdfafe"
+    },
+    {
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "skillId": "61794c15-0cec-4df2-9b85-93c1f4a93e70"
+    },
+    {
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b",
+      "skillId": "61794c15-0cec-4df2-9b85-93c1f4a93e70"
+    },
+    {
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b",
+      "skillId": "9b205bfd-9e16-4b88-824b-a303d20a4c50"
+    },
+    {
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "27d3f1ad-e17b-4281-a7ac-fc3e50a4017b",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "2b94c88e-5dbf-440b-acda-ba1ea0ccc41a",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "2b94c88e-5dbf-440b-acda-ba1ea0ccc41a",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "2b94c88e-5dbf-440b-acda-ba1ea0ccc41a",
+      "skillId": "61794c15-0cec-4df2-9b85-93c1f4a93e70"
+    },
+    {
+      "projectId": "2b94c88e-5dbf-440b-acda-ba1ea0ccc41a",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "32797114-6f47-42c0-9456-8655baef5a4b",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "32797114-6f47-42c0-9456-8655baef5a4b",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "32797114-6f47-42c0-9456-8655baef5a4b",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "3d4dc463-3ce9-4394-ad78-91a31346eacc",
+      "skillId": "340a4802-f4d3-4237-b577-fc370920d7a5"
+    },
+    {
+      "projectId": "3d4dc463-3ce9-4394-ad78-91a31346eacc",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "3d4dc463-3ce9-4394-ad78-91a31346eacc",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "3d4dc463-3ce9-4394-ad78-91a31346eacc",
+      "skillId": "61794c15-0cec-4df2-9b85-93c1f4a93e70"
+    },
+    {
+      "projectId": "3d4dc463-3ce9-4394-ad78-91a31346eacc",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "3efac37b-a76d-4d10-ba82-6a9b4ed4a18a",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "3efac37b-a76d-4d10-ba82-6a9b4ed4a18a",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "3efac37b-a76d-4d10-ba82-6a9b4ed4a18a",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d",
+      "skillId": "61794c15-0cec-4df2-9b85-93c1f4a93e70"
+    },
+    {
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "437b63ab-a23f-4922-be18-c51eb3142f1d",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7",
+      "skillId": "61794c15-0cec-4df2-9b85-93c1f4a93e70"
+    },
+    {
+      "projectId": "5592a657-cbf8-4ad9-812a-017aa07fb9a7",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "5a8a42c9-2997-46b3-8873-dea5a80237cb",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "5a8a42c9-2997-46b3-8873-dea5a80237cb",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "5a8a42c9-2997-46b3-8873-dea5a80237cb",
+      "skillId": "9b205bfd-9e16-4b88-824b-a303d20a4c50"
+    },
+    {
+      "projectId": "5a8a42c9-2997-46b3-8873-dea5a80237cb",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "694bd3ff-785d-4370-b9a9-67b22226dfdc",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "694bd3ff-785d-4370-b9a9-67b22226dfdc",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "694bd3ff-785d-4370-b9a9-67b22226dfdc",
+      "skillId": "61794c15-0cec-4df2-9b85-93c1f4a93e70"
+    },
+    {
+      "projectId": "694bd3ff-785d-4370-b9a9-67b22226dfdc",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "skillId": "068024f2-1272-4b41-8d1a-bce8819a80c9"
+    },
+    {
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "skillId": "4b1868e1-b6a9-4d50-a897-fb797c72478e"
+    },
+    {
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "skillId": "7491f865-e5ef-4f61-9d2e-1de47334617e"
+    },
+    {
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "skillId": "9605f180-b4c4-4bfe-9213-9871b1576777"
+    },
+    {
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "skillId": "9b205bfd-9e16-4b88-824b-a303d20a4c50"
+    },
+    {
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "skillId": "dd947804-5408-4077-b379-28cb6d694ed5"
+    },
+    {
+      "projectId": "6e98f952-d326-4350-b6c0-d6e61699c3e0",
+      "skillId": "ed73e569-2b32-4cd5-93ed-e2e499ece08a"
+    },
+    {
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "skillId": "61794c15-0cec-4df2-9b85-93c1f4a93e70"
+    },
+    {
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "skillId": "9605f180-b4c4-4bfe-9213-9871b1576777"
+    },
+    {
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "skillId": "9b205bfd-9e16-4b88-824b-a303d20a4c50"
+    },
+    {
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "skillId": "b23ecab0-28a1-446e-a24c-38f0fe6c2e3b"
+    },
+    {
+      "projectId": "760612fb-406e-4538-9af7-8d5febd5eca8",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "7808a48f-0e40-412c-99f7-dc33c2721a5b",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "7808a48f-0e40-412c-99f7-dc33c2721a5b",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "7808a48f-0e40-412c-99f7-dc33c2721a5b",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "7808a48f-0e40-412c-99f7-dc33c2721a5b",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "7808a48f-0e40-412c-99f7-dc33c2721a5b",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "7808a48f-0e40-412c-99f7-dc33c2721a5b",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "skillId": "14854d89-5348-46bb-a6a4-4924072a79c9"
+    },
+    {
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "8adc43d7-a009-4964-9832-03c7c798f100",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "8b141e9e-e834-48f0-9582-07795cdc6646",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1",
+      "skillId": "ebd9bb9f-204f-47de-b1b8-7671f2fdfafe"
+    },
+    {
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180",
+      "skillId": "ebd9bb9f-204f-47de-b1b8-7671f2fdfafe"
+    },
+    {
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "skillId": "61794c15-0cec-4df2-9b85-93c1f4a93e70"
+    },
+    {
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "cf86cd90-3e91-40c0-8bce-6612a0d02b5e",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "cf86cd90-3e91-40c0-8bce-6612a0d02b5e",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "cf86cd90-3e91-40c0-8bce-6612a0d02b5e",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "cf86cd90-3e91-40c0-8bce-6612a0d02b5e",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "skillId": "14854d89-5348-46bb-a6a4-4924072a79c9"
+    },
+    {
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "d2f8fd0c-2206-496c-b680-beb38170f842",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "d2f8fd0c-2206-496c-b680-beb38170f842",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "d30f50fc-ca1c-474c-8ba2-d733e1c65b24",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "projectId": "d30f50fc-ca1c-474c-8ba2-d733e1c65b24",
+      "skillId": "9b205bfd-9e16-4b88-824b-a303d20a4c50"
+    },
+    {
+      "projectId": "d30f50fc-ca1c-474c-8ba2-d733e1c65b24",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "projectId": "d30f50fc-ca1c-474c-8ba2-d733e1c65b24",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "d526065e-4691-49ab-a993-7ee3f75274c9",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "d526065e-4691-49ab-a993-7ee3f75274c9",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "d526065e-4691-49ab-a993-7ee3f75274c9",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "d526065e-4691-49ab-a993-7ee3f75274c9",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca",
+      "skillId": "ebd9bb9f-204f-47de-b1b8-7671f2fdfafe"
+    },
+    {
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "skillId": "63a9e264-87ef-4b8f-9978-2a5005dac318"
+    },
+    {
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    }
+  ],
+  "experienceProjects": [
+    {
+      "experienceId": "2fc14ec3-becc-45da-a01d-5978222fabed",
+      "projectId": "09de603d-accd-495e-a2ef-9c1c9d44e1d2"
+    },
+    {
+      "experienceId": "2fc14ec3-becc-45da-a01d-5978222fabed",
+      "projectId": "162a2862-54d0-43f6-b031-33cfad233062"
+    },
+    {
+      "experienceId": "2fc14ec3-becc-45da-a01d-5978222fabed",
+      "projectId": "87e6c1c8-4c11-406a-b2b8-33f716ce403f"
+    },
+    {
+      "experienceId": "2fc14ec3-becc-45da-a01d-5978222fabed",
+      "projectId": "92ca4735-0e28-44c5-a3ae-0ef08f7cfdf1"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "projectId": "18e842bc-7f42-4702-b1e7-745990a77753"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "projectId": "374aae9a-02d6-4155-a1ae-37da95b567a3"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "projectId": "8ec39c0c-53ef-411f-8294-1df5a88ff6d3"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "projectId": "a904c9b4-afc1-4607-9a4c-20e6f0cde180"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "projectId": "bb36fbfa-aba9-4d92-a5c3-5bef35da15ae"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "projectId": "c209addd-9a76-4753-aedb-4771c7779672"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "projectId": "cf9ed235-bed5-4f96-a69d-316089d98705"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "projectId": "d66b12b5-5665-4c78-b4ca-e009fcd1f3ad"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "projectId": "e4cab7ef-ebe4-4f55-a5da-f2837abf9eca"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "projectId": "e8584611-83d0-406f-a4f5-79eb0876c76a"
+    },
+    {
+      "experienceId": "d9efcf4c-a999-4baf-b04f-5026f17ba157",
+      "projectId": "9046ef22-c125-4637-a97c-88ac4591eb33"
+    },
+    {
+      "experienceId": "d9efcf4c-a999-4baf-b04f-5026f17ba157",
+      "projectId": "cf86cd90-3e91-40c0-8bce-6612a0d02b5e"
+    }
+  ],
+  "imageAssets": [
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/003a1280-778c-4df6-8452-fc4bdd1dea48-coffee-delivery.png",
+      "file": "fda85298d36ced3d54b6.png",
+      "key": "seed-images/fda85298d36ced3d54b6.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/006f9ada-68b4-4f21-a3ae-d2e8788690b7-avatar.png",
+      "file": "1e8a5b4de338dc358ae0.png",
+      "key": "seed-images/1e8a5b4de338dc358ae0.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/13e91442-a959-4af6-99dd-e1f1ddc06036-converttext-tradutor-binario.png",
+      "file": "a61b5f0ebf5e736e004f.png",
+      "key": "seed-images/a61b5f0ebf5e736e004f.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/15053915-50ac-4f6e-9e53-11e767c90cd3-ramenGo-catalog.jpg",
+      "file": "7af354c8f23b2d093c8e.jpeg",
+      "key": "seed-images/7af354c8f23b2d093c8e.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/1b36ec8a-dc35-4a6a-b7eb-3d2d48e67dbb-microplant.jpg",
+      "file": "38bfb546075cc7b08f5b.jpeg",
+      "key": "seed-images/38bfb546075cc7b08f5b.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/1cbb8a5f-a75b-48f5-bc47-5c3b0088aa73-ramenGo.jpg",
+      "file": "6931006c5588f113dbb8.jpeg",
+      "key": "seed-images/6931006c5588f113dbb8.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/1fa2527b-28d6-408b-81d2-966de851013e-coffee-delivery-checkout.png",
+      "file": "f25cf7a415755b68c9c5.png",
+      "key": "seed-images/f25cf7a415755b68c9c5.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/1ff4c533-6ccc-4f93-ad7d-74c337628d70-ignite-timer-history.png",
+      "file": "9280c6bf81ebd7782690.png",
+      "key": "seed-images/9280c6bf81ebd7782690.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/28ba99ef-fefc-49ab-b913-bd18ad015c6d-ramenGo-admin-broths-edit.jpg",
+      "file": "34cac58412419eeeb626.jpeg",
+      "key": "seed-images/34cac58412419eeeb626.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/2a27c48d-6c97-49c0-99df-0cb1d66020f7-my-next-quiz-reports.png",
+      "file": "9b755d9d3c541d403b81.png",
+      "key": "seed-images/9b755d9d3c541d403b81.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/2df1553b-d95c-494d-ae9b-3433a59c350c-higimulher.jpg",
+      "file": "f71962d7a04295ae09b8.jpeg",
+      "key": "seed-images/f71962d7a04295ae09b8.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/2fc7caca-eecf-40e2-9515-33eec560630a-coffee-delivery-catalog.png",
+      "file": "92889dd8138ae72e7dd1.png",
+      "key": "seed-images/92889dd8138ae72e7dd1.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/302cdd8f-94a4-4302-8f79-538a6b31920f-ignite-feed.png",
+      "file": "e3c90f915709522a17b2.png",
+      "key": "seed-images/e3c90f915709522a17b2.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/40a07168-1c6f-4b8b-bd11-944dba79bbab-rock-paper-scissors-x99.png",
+      "file": "9ee65abd16f7b855af72.png",
+      "key": "seed-images/9ee65abd16f7b855af72.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/5204d857-9f09-420a-a07c-efa5cfa1c967-brasilagosto-sobre.jpg",
+      "file": "679efc11ed8118c07d4b.jpeg",
+      "key": "seed-images/679efc11ed8118c07d4b.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/55a64b19-28fa-433b-ae56-baaf43822778-florabellabairroplanejado.jpg",
+      "file": "89494a81f6cadabcc684.jpeg",
+      "key": "seed-images/89494a81f6cadabcc684.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/56180f98-4d46-4209-8f51-85701b0e6d62-converttext.app.br.png",
+      "file": "f34fe52a0a4e4b2bffc7.png",
+      "key": "seed-images/f34fe52a0a4e4b2bffc7.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/5643c0f8-b544-4d36-adfe-38bde5162a8d-ramenGo-admin-orders.jpg",
+      "file": "00239b46f7b08d840046.jpeg",
+      "key": "seed-images/00239b46f7b08d840046.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/577df9b4-a326-4a58-9b51-eeb5d61f8080-ramenGo-making-order.jpg",
+      "file": "37faa3440ad76b18b911.jpeg",
+      "key": "seed-images/37faa3440ad76b18b911.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/58261e48-b1d7-4ea1-8537-53129cd5d896-dfchecker.jpg",
+      "file": "f07b6042cf4fedd618c1.jpeg",
+      "key": "seed-images/f07b6042cf4fedd618c1.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/64ee4e0a-11d7-4f4c-af9b-02f8ee5dab10-my-next-quiz.png",
+      "file": "895e7f6659d0a9767c7c.png",
+      "key": "seed-images/895e7f6659d0a9767c7c.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/665fb5b6-59d5-4a5a-bbe8-e74aa4896c02-triar.jpg",
+      "file": "37bbfb844918d034e597.jpeg",
+      "key": "seed-images/37bbfb844918d034e597.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/6b7ba5a5-1f3b-41d8-b817-1a88d9eaf87c-film-finder.png",
+      "file": "f942ae46271fdcabeccd.png",
+      "key": "seed-images/f942ae46271fdcabeccd.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/72a4f04e-9f2a-41b6-aaf9-244226a7f20e-babydufy.jpg",
+      "file": "76bbe2c7e7c3edcc91b6.jpeg",
+      "key": "seed-images/76bbe2c7e7c3edcc91b6.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/72f0094d-7748-445c-b763-2da23f07d77d-rock-paper-scissors-x99-winner.png",
+      "file": "45583ffbec674eec0351.png",
+      "key": "seed-images/45583ffbec674eec0351.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/742b9f50-7848-4a78-b0cb-01d8cea89521-dt-money-new-entry.png",
+      "file": "9b84f90af50741c39189.png",
+      "key": "seed-images/9b84f90af50741c39189.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/758839a1-7f83-43d8-8f8c-3c6c4e46d325-menuplanta.jpg",
+      "file": "9bea2c610c0810b50b71.jpeg",
+      "key": "seed-images/9bea2c610c0810b50b71.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/77b6e4b1-eb58-4fd2-82c9-6d10fecb02ba-bmgseguros.jpg",
+      "file": "914267b7057165f6f31e.jpeg",
+      "key": "seed-images/914267b7057165f6f31e.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/7b08ec46-99e0-477c-ba6a-db9790392a97-my-next-quiz-questions.png",
+      "file": "01c1df19aaf10c547b6c.png",
+      "key": "seed-images/01c1df19aaf10c547b6c.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/8226646c-138e-437e-a208-1232d6c757e1-rock-paper-scissors-x99-select.png",
+      "file": "5f3ba7c1b8b2dc89b607.png",
+      "key": "seed-images/5f3ba7c1b8b2dc89b607.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/82ea78ee-ba46-44bf-85f6-9ec4c1323e1a-pizza-shop-orders.png",
+      "file": "80a44a0d80ab3312b684.png",
+      "key": "seed-images/80a44a0d80ab3312b684.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/84cb73cd-da7f-4ffa-9b2a-fd7ebc539b1d-tucantravel.jpg",
+      "file": "664f3091e15d6c9b7197.jpeg",
+      "key": "seed-images/664f3091e15d6c9b7197.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/8970df86-d54e-4a03-b140-517e41618983-nlw14-notes.png",
+      "file": "2ba056eb7f8f3293bfb2.png",
+      "key": "seed-images/2ba056eb7f8f3293bfb2.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/8a1fd1a0-6632-4461-9100-8582987996d1-converttext.app.br-light.png",
+      "file": "c5a5f45e66aece6f214a.png",
+      "key": "seed-images/c5a5f45e66aece6f214a.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/94d5f966-2c34-4bb7-97d4-2c88935168f7-ramenGo-admin-proteins.jpg",
+      "file": "26a5b586ef206a98aff3.jpeg",
+      "key": "seed-images/26a5b586ef206a98aff3.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/991cefce-5141-41ee-8b59-f86836974ffd-dt-money.png",
+      "file": "2a5cbf4c25f14f13840b.png",
+      "key": "seed-images/2a5cbf4c25f14f13840b.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/9b63e850-01d6-44bb-b806-d37772ff787d-agenciabeb.jpg",
+      "file": "d38b855b0bd21468c7e3.jpeg",
+      "key": "seed-images/d38b855b0bd21468c7e3.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/9c57c7fc-7c45-4047-aa22-b51fcc0d3866-ramenGo-success.jpg",
+      "file": "1ca3c04c97f161a61802.jpeg",
+      "key": "seed-images/1ca3c04c97f161a61802.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/9ead9424-f505-4973-ac20-5296c6afd94d-ignite-timer.png",
+      "file": "4b2d090211f27d79e26a.png",
+      "key": "seed-images/4b2d090211f27d79e26a.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/a0413fb5-3b20-44cd-9998-1b53af3296b8-pizza-shop-web.png",
+      "file": "14c990a112e75793d47b.png",
+      "key": "seed-images/14c990a112e75793d47b.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/a6a2d733-9b09-440a-9c71-a42e84f04679-beryl-ui.png",
+      "file": "2d68a4975a0509dfd80c.png",
+      "key": "seed-images/2d68a4975a0509dfd80c.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/a81bd442-ecff-42af-86e8-2b19c9cfc50c-luxenergia.jpg",
+      "file": "e5809bd4e67b9fe64ae4.jpeg",
+      "key": "seed-images/e5809bd4e67b9fe64ae4.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/ac42c531-3dd4-4ae5-a79f-badd82f8967b-deluiggi.jpg",
+      "file": "a5161d61f64ef77f4e7e.jpeg",
+      "key": "seed-images/a5161d61f64ef77f4e7e.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/b1d16f47-51f8-44ab-9c06-bdbe37c0e6ac-brasilagosto.jpg",
+      "file": "4be36476e65d6147341b.jpeg",
+      "key": "seed-images/4be36476e65d6147341b.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/b241e046-e97f-4975-a261-fbb278b65e04-ramenGo-orders.jpg",
+      "file": "76fab59b47e0db52b4f4.jpeg",
+      "key": "seed-images/76fab59b47e0db52b4f4.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/b65eb57e-bd3d-4beb-beea-d8280de6257c-smilelovers.jpg",
+      "file": "ec52b4f21341551f5d28.jpeg",
+      "key": "seed-images/ec52b4f21341551f5d28.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/c6772c9c-0737-4cd0-b124-51aa9b88bbd1-castelloruspoli.jpg",
+      "file": "a11c17be4d9da92ef704.jpeg",
+      "key": "seed-images/a11c17be4d9da92ef704.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/c928ef85-91e1-4df6-931a-e88d83fa4835-rock-paper-scissors-x99-round.png",
+      "file": "afea1755e5bbfed43173.png",
+      "key": "seed-images/afea1755e5bbfed43173.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/d11599da-068f-4d90-8a28-e05537004ef9-ramenGo-admin-media.jpg",
+      "file": "ccf65bc8b0b18e19a943.jpeg",
+      "key": "seed-images/ccf65bc8b0b18e19a943.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/d290b6d8-2e46-43a7-bf86-02f64a46c3a8-brasilagosto-noticias.jpg",
+      "file": "3183a4e50aaf0b1120ec.jpeg",
+      "key": "seed-images/3183a4e50aaf0b1120ec.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/d9bc2575-6ce1-4021-910f-baeaea669986-novahorda.jpg",
+      "file": "8e1be08c90d1de310f5c.jpeg",
+      "key": "seed-images/8e1be08c90d1de310f5c.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/dc16c0e5-90bb-42b3-88af-2d8bd4ac9410-spinetbank.jpg",
+      "file": "869d24141e2bec0e2816.jpeg",
+      "key": "seed-images/869d24141e2bec0e2816.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/de91621a-3358-4df6-b642-42e4717a4eee-dynamic-chess.png",
+      "file": "d25a2317d167e84810f0.png",
+      "key": "seed-images/d25a2317d167e84810f0.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/e31ad0bb-d34c-4bc7-b3ad-0d7041106cc3-proseftur.jpg",
+      "file": "029aff4766cdb7edee96.jpeg",
+      "key": "seed-images/029aff4766cdb7edee96.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/e6465984-fdca-4dad-ab1e-2fcbcdd51620-ramenGo-admin-broths.jpg",
+      "file": "3929ff1838a875088779.jpeg",
+      "key": "seed-images/3929ff1838a875088779.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/ea1ced04-c639-4792-8d3c-6cb2f741e739-ignite-todo.png",
+      "file": "5773380c2492b97ba7f7.png",
+      "key": "seed-images/5773380c2492b97ba7f7.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/eaa62be6-9090-4b5a-a300-888cff7c7e66-pizza-shop-web-profile.png",
+      "file": "526bddfe1095324f29aa.png",
+      "key": "seed-images/526bddfe1095324f29aa.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/eb1f3758-f790-4a75-afd3-2df2308edd57-ramenGo-admin-media-details.jpg",
+      "file": "f50be88f527fe58c9656.jpeg",
+      "key": "seed-images/f50be88f527fe58c9656.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/f6a56507-3735-4bcc-9796-a4d6bf938230-coffee-delivery-order-placed.png",
+      "file": "6b0d8692515188e2423c.png",
+      "key": "seed-images/6b0d8692515188e2423c.png",
+      "contentType": "image/png"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/f713a7a6-2cbf-4016-8d6c-4ca9158d278f-grupoplanta.jpg",
+      "file": "047176782eba85745b10.jpeg",
+      "key": "seed-images/047176782eba85745b10.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/fa35dd5d-24f0-4c6b-b11b-7b4e21eec2f9-clinicaespacoaberto.jpg",
+      "file": "fa1405bcdf67708d022c.jpeg",
+      "key": "seed-images/fa1405bcdf67708d022c.jpeg",
+      "contentType": "image/jpeg"
+    },
+    {
+      "sourceUrl": "http://localhost:4566/meu-bucket-portfolio/fc26e24e-de4a-4e35-8bf6-74974ee2c19d-ignite-call.png",
+      "file": "fb6ab268e60d141bb301.png",
+      "key": "seed-images/fb6ab268e60d141bb301.png",
+      "contentType": "image/png"
+    }
+  ]
+}
