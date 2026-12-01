@@ -15,7 +15,8 @@ interface PortfolioThumbProps {
 
 export default function PortfolioThumb({ project }: PortfolioThumbProps) {
   const locale = useLocale()
-  const featuredImage = project.gallery?.[0]?.url || '/images/placeholder.jpg'
+  const featuredImage =
+    project.gallery?.[0]?.url || '/images/project-placeholder.jpeg'
   const translation = project.translations[0]
 
   if (!translation) return null

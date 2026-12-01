@@ -116,14 +116,16 @@ export default async function HeroSection({
               </div>
             </div>
             <div className="flex flex-1 flex-col items-center xl:items-end">
-              <figure className="rounded-full border-20 border-zinc-950">
+              <figure className="w-fit rounded-full border-20 border-zinc-950">
                 <Image
-                  src={profileData.avatarUrl ?? '/images/default-avatar.jpg'} // Fallback se for null
+                  src={
+                    profileData.avatarUrl || '/images/profile-placeholder.jpeg'
+                  }
                   priority={true}
                   alt={`Photo of ${profileData.name}`}
                   width={240}
                   height={240}
-                  className="mx-auto max-w-60 rounded-full border-20 border-zinc-900 xl:max-w-none"
+                  className="mx-auto aspect-square size-60 rounded-full border-20 border-zinc-900 object-cover"
                 />
               </figure>
             </div>

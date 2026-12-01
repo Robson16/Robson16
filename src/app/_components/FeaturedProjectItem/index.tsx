@@ -18,7 +18,8 @@ export default async function FeaturedProjectItem({
     getTranslations({ locale, namespace: 'Portfolio' }),
     getTranslations({ locale, namespace: 'ProjectDetails' }),
   ])
-  const featuredImage = project.gallery?.[0]?.url || '/images/placeholder.jpg'
+  const featuredImage =
+    project.gallery?.[0]?.url || '/images/project-placeholder.jpeg'
 
   const translation = project.translations[0]
 

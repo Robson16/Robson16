@@ -22,7 +22,8 @@ export default function PortfolioThumbModal({
   const isMobile = useMediaQuery({ maxWidth: 768 })
   const tPortfolio = useTranslations('Portfolio')
 
-  const featuredImage = project.gallery?.[0]?.url || '/images/placeholder.jpg'
+  const featuredImage =
+    project.gallery?.[0]?.url || '/images/project-placeholder.jpeg'
   const translation =
     project.translations.find((t) => t.locale === locale) ||
     project.translations[0]
@@ -83,7 +84,8 @@ export default function PortfolioThumbModal({
 function ModalContentBody({ locale, project }: PortfolioThumbProps) {
   const tPortfolio = useTranslations('Portfolio')
   const tProject = useTranslations('ProjectDetails')
-  const featuredImage = project.gallery?.[0]?.url || '/images/placeholder.jpg'
+  const featuredImage =
+    project.gallery?.[0]?.url || '/images/project-placeholder.jpeg'
   const translation =
     project.translations.find((t) => t.locale === locale) ||
     project.translations[0]

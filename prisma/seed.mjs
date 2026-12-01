@@ -46,7 +46,7 @@ async function main() {
       email: 'contato@robsonhrodrigues.com.br',
       phone: '+55 11 98214-5920',
       locationUrl: 'https://maps.google.com/?q=Jundiai,SP,Brazil',
-      avatarUrl: '/images/about-image.png',
+      avatarUrl: '/images/profile-placeholder.jpeg',
       translations: {
         create: [
           {
@@ -264,7 +264,7 @@ async function main() {
       slug: 'robson16-portfolio',
       tier: 1,
       developedAt: new Date(2026, 10, 1),
-      image: '/images/code.jpg',
+      image: '/images/project-placeholder.jpeg',
       skills: ['TypeScript', 'Next.js', 'React.js', 'PostgreSQL', 'Docker'],
       links: [
         { type: 'GITHUB', url: 'https://github.com/Robson16/Robson16' },
@@ -294,7 +294,7 @@ async function main() {
       slug: 'fast-feet-api',
       tier: 1,
       developedAt: new Date(2026, 9, 1),
-      image: '/images/computer.jpg',
+      image: '/images/project-placeholder.jpeg',
       skills: ['TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Docker'],
       links: [
         { type: 'GITHUB', url: 'https://github.com/Robson16/fast-feet-api' },
