@@ -1,10 +1,9 @@
 'use server'
 
-import { getServerSession } from 'next-auth'
 import { z } from 'zod'
 
+import { isAdminSession } from '@/app/_lib/admin-auth'
 import { StorageService } from '@/app/_lib/storage/r2-storage'
-import { authOptions } from '@/auth'
 
 interface UploadResponse {
   success: boolean
@@ -25,9 +24,7 @@ export async function uploadImageAction(
   formData: FormData,
 ): Promise<UploadResponse> {
   try {
-    const session = await getServerSession(authOptions)
-
-    if (!session) {
+    if (!(await isAdminSession())) {
       return { success: false, error: 'Unauthorized.' }
     }
 

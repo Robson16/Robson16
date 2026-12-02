@@ -3,6 +3,7 @@
 import { ProjectLinkType } from '@prisma/client'
 import { z } from 'zod'
 
+import { isAdminSession } from '@/app/_lib/admin-auth'
 import { db } from '@/app/_lib/prisma'
 import { revalidatePortfolioCache } from '@/app/_lib/revalidate-portfolio'
 import { StorageService } from '@/app/_lib/storage/r2-storage'
@@ -50,6 +51,10 @@ export async function updateProjectAction(
   inputData: UpdateProjectInput,
 ) {
   try {
+    if (!(await isAdminSession())) {
+      return { success: false, error: 'Unauthorized.' }
+    }
+
     const validatedProjectId = z.string().trim().min(1).parse(projectId)
     const data = updateProjectSchema.parse(inputData)
     const translationError = await validateTranslations(data.translations, [

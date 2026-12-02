@@ -8,11 +8,16 @@ import { getAuthSession } from '@/auth'
 
 import { LoginButton } from './_components/LoginButton'
 
-export default async function LoginPage() {
+interface LoginPageProps {
+  params: Promise<{ locale: string }>
+}
+
+export default async function LoginPage({ params }: LoginPageProps) {
+  const { locale } = await params
   const session = await getAuthSession()
 
   if (session?.user?.email === env.ALLOWED_EMAIL) {
-    redirect('/admin')
+    redirect(`/${locale}/admin`)
   }
 
   const t = await getTranslations('Login')

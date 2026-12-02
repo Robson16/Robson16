@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 
+import { isAdminSession } from '@/app/_lib/admin-auth'
 import { db } from '@/app/_lib/prisma'
 import { revalidatePortfolioCache } from '@/app/_lib/revalidate-portfolio'
 
@@ -9,6 +10,10 @@ const languageCodeSchema = z.string().trim().min(2).max(5)
 
 export async function deleteLanguageAction(code: string) {
   try {
+    if (!(await isAdminSession())) {
+      return { success: false, error: 'Unauthorized.' }
+    }
+
     const validatedCode = languageCodeSchema.parse(code)
     const language = await db.language.findUnique({
       where: { code: validatedCode },

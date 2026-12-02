@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 
+import { isAdminSession } from '@/app/_lib/admin-auth'
 import { db } from '@/app/_lib/prisma'
 import { revalidatePortfolioCache } from '@/app/_lib/revalidate-portfolio'
 import { validateTranslations } from '@/app/_utils/validate-translations'
@@ -21,6 +22,10 @@ export type CreateSkillInput = z.infer<typeof createSkillSchema>
 
 export async function createSkillAction(data: CreateSkillInput) {
   try {
+    if (!(await isAdminSession())) {
+      return { success: false, error: 'Unauthorized.' }
+    }
+
     const validatedData = createSkillSchema.parse(data)
     const translationError = await validateTranslations(
       validatedData.translations,

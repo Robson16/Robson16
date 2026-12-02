@@ -1,10 +1,29 @@
+import { redirect } from 'next/navigation'
 import { ReactNode } from 'react'
+
+import { env } from '@/app/env'
+import { getAuthSession } from '@/auth'
 
 import AdminSidebar from './_components/AdminSidebar'
 
 export const dynamic = 'force-dynamic'
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
+interface AdminLayoutProps {
+  children: ReactNode
+  params: Promise<{ locale: string }>
+}
+
+export default async function AdminLayout({
+  children,
+  params,
+}: AdminLayoutProps) {
+  const { locale } = await params
+  const session = await getAuthSession()
+
+  if (session?.user?.email !== env.ALLOWED_EMAIL) {
+    redirect(`/${locale}/login`)
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-zinc-900 text-zinc-100 md:flex-row">
       <AdminSidebar />

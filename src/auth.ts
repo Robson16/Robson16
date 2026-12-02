@@ -8,6 +8,9 @@ import { env } from '@/app/env'
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(db),
   secret: env.NEXTAUTH_SECRET,
+  session: {
+    strategy: 'jwt',
+  },
   providers: [
     GithubProvider({
       clientId: env.NEXTAUTH_GITHUB_ID,

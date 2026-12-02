@@ -3,6 +3,7 @@
 import { Prisma } from '@prisma/client'
 import { z } from 'zod'
 
+import { isAdminSession } from '@/app/_lib/admin-auth'
 import { db } from '@/app/_lib/prisma'
 import { revalidatePortfolioCache } from '@/app/_lib/revalidate-portfolio'
 
@@ -16,6 +17,10 @@ export type CreateLanguageInput = z.infer<typeof createLanguageSchema>
 
 export async function createLanguageAction(data: CreateLanguageInput) {
   try {
+    if (!(await isAdminSession())) {
+      return { success: false, error: 'Unauthorized.' }
+    }
+
     const validatedData = createLanguageSchema.parse(data)
 
     if (validatedData.isDefault) {

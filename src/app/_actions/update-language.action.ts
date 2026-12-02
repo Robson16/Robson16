@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 
+import { isAdminSession } from '@/app/_lib/admin-auth'
 import { db } from '@/app/_lib/prisma'
 import { revalidatePortfolioCache } from '@/app/_lib/revalidate-portfolio'
 
@@ -18,6 +19,10 @@ export async function updateLanguageAction(
   data: UpdateLanguageInput,
 ) {
   try {
+    if (!(await isAdminSession())) {
+      return { success: false, error: 'Unauthorized.' }
+    }
+
     const validatedCode = languageCodeSchema.parse(code)
     const validatedData = updateLanguageSchema.parse(data)
 

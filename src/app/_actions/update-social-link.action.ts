@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 
+import { isAdminSession } from '@/app/_lib/admin-auth'
 import { db } from '@/app/_lib/prisma'
 import { revalidatePortfolioCache } from '@/app/_lib/revalidate-portfolio'
 
@@ -19,6 +20,10 @@ export type SocialLinkInput = z.infer<typeof updateSocialLinksSchema>[number]
 
 export async function updateSocialLinkAction(links: SocialLinkInput[]) {
   try {
+    if (!(await isAdminSession())) {
+      return { success: false, error: 'Unauthorized.' }
+    }
+
     const validatedLinks = updateSocialLinksSchema.parse(links)
 
     await db.$transaction(async (tx) => {

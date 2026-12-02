@@ -3,6 +3,7 @@
 import { ProjectLinkType } from '@prisma/client'
 import { z } from 'zod'
 
+import { isAdminSession } from '@/app/_lib/admin-auth'
 import { db } from '@/app/_lib/prisma'
 import { revalidatePortfolioCache } from '@/app/_lib/revalidate-portfolio'
 import { generateSlug } from '@/app/_utils/generate-slug'
@@ -46,6 +47,10 @@ export type CreateProjectInput = z.infer<typeof createProjectSchema>
 
 export async function createProjectAction(inputData: CreateProjectInput) {
   try {
+    if (!(await isAdminSession())) {
+      return { success: false, error: 'Unauthorized.' }
+    }
+
     const data = createProjectSchema.parse(inputData)
 
     const translationError = await validateTranslations(data.translations, [

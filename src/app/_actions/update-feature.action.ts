@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 
+import { isAdminSession } from '@/app/_lib/admin-auth'
 import { db } from '@/app/_lib/prisma'
 import { revalidatePortfolioCache } from '@/app/_lib/revalidate-portfolio'
 import { validateTranslations } from '@/app/_utils/validate-translations'
@@ -25,6 +26,10 @@ export async function updateFeatureAction(
   data: UpdateFeatureInput,
 ) {
   try {
+    if (!(await isAdminSession())) {
+      return { success: false, error: 'Unauthorized.' }
+    }
+
     const validatedId = z.string().trim().min(1).parse(id)
     const validatedData = updateFeatureSchema.parse(data)
     const translationError = await validateTranslations(
