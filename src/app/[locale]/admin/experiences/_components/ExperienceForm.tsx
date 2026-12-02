@@ -6,6 +6,9 @@ import { useState, useTransition } from 'react'
 import { createExperienceAction } from '@/app/_actions/create-experience.action'
 import { updateExperienceAction } from '@/app/_actions/update-experience.action'
 import { Link, useRouter } from '@/app/_i18n/navigation'
+import AdminFeedback, {
+  type AdminFeedbackState,
+} from '@/app/[locale]/admin/_components/AdminFeedback'
 
 interface Language {
   code: string
@@ -22,14 +25,16 @@ export type ExperienceWithRelations = Prisma.ExperienceGetPayload<{
 interface ExperienceFormProps {
   languages: Language[]
   initialData?: ExperienceWithRelations
+  initialFeedback?: AdminFeedbackState
 }
 
 export default function ExperienceForm({
   languages,
   initialData,
+  initialFeedback = { status: 'idle', message: '' },
 }: ExperienceFormProps) {
   const [isPending, startTransition] = useTransition()
-  const [message, setMessage] = useState('')
+  const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const router = useRouter()
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
 
@@ -71,7 +76,10 @@ export default function ExperienceForm({
 
   async function handleFormSubmit(formData: FormData) {
     startTransition(async () => {
-      setMessage(isEditing ? 'Updating experience...' : 'Saving experience...')
+      setFeedback({
+        status: 'loading',
+        message: isEditing ? 'Updating experience...' : 'Saving experience...',
+      })
 
       const formattedTranslations = languages.map((lang) => ({
         locale: lang.code,
@@ -96,17 +104,23 @@ export default function ExperienceForm({
 
       if (result.success) {
         if (!isEditing && 'experienceId' in result) {
-          router.push(`/admin/experiences/${result.experienceId}/edit`)
+          router.push(
+            `/admin/experiences/${result.experienceId}/edit?feedback=created`,
+          )
           return
         }
 
-        setMessage(
-          isEditing
+        setFeedback({
+          status: 'success',
+          message: isEditing
             ? 'Experience updated successfully!'
             : 'Experience created successfully!',
-        )
+        })
       } else {
-        setMessage(result.error || 'An error occurred.')
+        setFeedback({
+          status: 'error',
+          message: result.error || 'An error occurred.',
+        })
       }
     })
   }
@@ -246,11 +260,7 @@ export default function ExperienceForm({
             : 'Register Experience'}
       </button>
 
-      {message && (
-        <p className="text-center text-sm font-medium text-emerald-500">
-          {message}
-        </p>
-      )}
+      <AdminFeedback feedback={feedback} />
     </form>
   )
 }
