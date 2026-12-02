@@ -7,6 +7,9 @@ import { createFeatureAction } from '@/app/_actions/create-feature.action'
 import { deleteFeatureAction } from '@/app/_actions/delete-feature.action'
 import { updateFeatureAction } from '@/app/_actions/update-feature.action'
 import { useRouter } from '@/app/_i18n/navigation'
+import AdminFeedback, {
+  type AdminFeedbackState,
+} from '@/app/[locale]/admin/_components/AdminFeedback'
 
 interface Language {
   code: string
@@ -31,7 +34,10 @@ export default function FeatureForm({
 }: FeatureFormProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const [message, setMessage] = useState('')
+  const [feedback, setFeedback] = useState<AdminFeedbackState>({
+    status: 'idle',
+    message: '',
+  })
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
 
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -73,7 +79,7 @@ export default function FeatureForm({
     )
 
     setTranslations(featureTranslations)
-    setMessage('')
+    setFeedback({ status: 'idle', message: '' })
   }
 
   const handleCancelEdit = () => {
@@ -81,12 +87,12 @@ export default function FeatureForm({
     setIcon('')
     setOrder(0)
     setTranslations({})
-    setMessage('')
+    setFeedback({ status: 'idle', message: '' })
   }
 
   async function handleSave() {
     startTransition(async () => {
-      setMessage('Salvando...')
+      setFeedback({ status: 'loading', message: 'Saving...' })
 
       const formattedTranslations = languages.map((lang) => ({
         locale: lang.code,
@@ -114,14 +120,23 @@ export default function FeatureForm({
           typeof result.featureId === 'string'
         ) {
           setEditingId(result.featureId)
-          setMessage('Feature created. You can edit it now.')
+          setFeedback({
+            status: 'success',
+            message: 'Feature created successfully!',
+          })
         } else {
-          setMessage('Feature updated!')
           handleCancelEdit()
+          setFeedback({
+            status: 'success',
+            message: 'Feature updated successfully!',
+          })
         }
         router.refresh()
       } else {
-        setMessage(result?.error || 'Error saving feature.')
+        setFeedback({
+          status: 'error',
+          message: result?.error || 'Error saving feature.',
+        })
       }
     })
   }
@@ -133,9 +148,16 @@ export default function FeatureForm({
       const result = await deleteFeatureAction(id)
       if (result.success) {
         if (editingId === id) handleCancelEdit()
+        setFeedback({
+          status: 'success',
+          message: 'Feature deleted successfully!',
+        })
         router.refresh()
       } else {
-        setMessage(result.error || 'Error deleting feature.')
+        setFeedback({
+          status: 'error',
+          message: result.error || 'Error deleting feature.',
+        })
       }
     })
   }
@@ -148,15 +170,7 @@ export default function FeatureForm({
         </h2>
       </div>
 
-      {message && (
-        <p
-          className={`text-sm font-medium ${
-            message.includes('Erro') ? 'text-red-500' : 'text-emerald-500'
-          }`}
-        >
-          {message}
-        </p>
-      )}
+      <AdminFeedback feedback={feedback} className="text-left" />
 
       {/* Lista Existente */}
       <div className="flex flex-col gap-3">

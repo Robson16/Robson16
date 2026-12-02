@@ -10,6 +10,9 @@ import { updateProjectAction } from '@/app/_actions/update-project.action'
 import { uploadImageAction } from '@/app/_actions/upload-image.action'
 import { Link, useRouter } from '@/app/_i18n/navigation'
 import { getProjectLinkLabel } from '@/app/_utils/get-project-link-label'
+import AdminFeedback, {
+  type AdminFeedbackState,
+} from '@/app/[locale]/admin/_components/AdminFeedback'
 
 interface Language {
   code: string
@@ -38,6 +41,7 @@ interface ProjectFormProps {
   skills: Item[]
   experiences: Item[]
   initialData?: ProjectWithRelations
+  initialFeedback?: AdminFeedbackState
 }
 
 type TranslationData = {
@@ -53,9 +57,10 @@ export default function ProjectForm({
   skills,
   experiences,
   initialData,
+  initialFeedback = { status: 'idle', message: '' },
 }: ProjectFormProps) {
   const [isPending, startTransition] = useTransition()
-  const [message, setMessage] = useState('')
+  const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const router = useRouter()
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
 
@@ -154,7 +159,10 @@ export default function ProjectForm({
 
   async function handleFormSubmit(formData: FormData) {
     startTransition(async () => {
-      setMessage(isEditing ? 'Updating project...' : 'Uploading images...')
+      setFeedback({
+        status: 'loading',
+        message: isEditing ? 'Updating project...' : 'Uploading images...',
+      })
 
       const imageUrls: string[] = []
       const hasNewFiles = newFiles.length > 0
@@ -169,15 +177,19 @@ export default function ProjectForm({
           if (uploadResult.success && uploadResult.url) {
             imageUrls.push(uploadResult.url)
           } else {
-            setMessage(
-              `Error uploading ${item.file.name}: ${uploadResult.error}`,
-            )
+            setFeedback({
+              status: 'error',
+              message: `Error uploading ${item.file.name}: ${uploadResult.error || 'Unknown error'}`,
+            })
             return
           }
         }
       }
 
-      setMessage('Saving to the database...')
+      setFeedback({
+        status: 'loading',
+        message: 'Saving to the database...',
+      })
 
       const formattedTranslations = languages.map((lang) => ({
         locale: lang.code,
@@ -207,17 +219,23 @@ export default function ProjectForm({
 
       if (dbResult.success) {
         if (!isEditing && 'projectId' in dbResult) {
-          router.push(`/admin/projects/${dbResult.projectId}/edit`)
+          router.push(
+            `/admin/projects/${dbResult.projectId}/edit?feedback=created`,
+          )
           return
         }
 
-        setMessage(
-          isEditing
+        setFeedback({
+          status: 'success',
+          message: isEditing
             ? 'Project successfully updated!'
             : 'Project successfully created!',
-        )
+        })
       } else {
-        setMessage(dbResult.error || 'Error saving project')
+        setFeedback({
+          status: 'error',
+          message: dbResult.error || 'Error saving project',
+        })
       }
     })
   }
@@ -638,11 +656,7 @@ export default function ProjectForm({
             : 'Register Project'}
       </button>
 
-      {message && (
-        <p className="mt-2 text-center text-sm font-medium text-emerald-500">
-          {message}
-        </p>
-      )}
+      <AdminFeedback feedback={feedback} className="mt-2" />
     </form>
   )
 }

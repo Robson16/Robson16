@@ -8,12 +8,17 @@ interface EditProjectPageProps {
   params: Promise<{
     projectId: string
   }>
+  searchParams: Promise<{
+    feedback?: string
+  }>
 }
 
 export default async function EditProjectPage({
   params,
+  searchParams,
 }: EditProjectPageProps) {
   const { projectId } = await params
+  const { feedback } = await searchParams
 
   const project = await db.project.findUnique({
     where: {
@@ -64,6 +69,11 @@ export default async function EditProjectPage({
         languages={languages}
         skills={skills}
         experiences={experiences}
+        initialFeedback={
+          feedback === 'created'
+            ? { status: 'success', message: 'Project created successfully!' }
+            : undefined
+        }
       />
     </div>
   )

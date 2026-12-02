@@ -203,9 +203,9 @@
 
 ### Story 9.1: Feedback Visual e de Ações na Administração
 
-- [ ] Adicionar indicador de carregamento (feedback visual) no botão de download do currículo, informando o usuário durante o processo de geração do PDF.
-- [ ] Implementar mensagens e alertas de feedback claro ao salvar uma nova experiência profissional no painel administrativo.
-- [ ] Revisar e padronizar o comportamento de feedback de sucesso/erro ao adicionar e editar registros nos demais recursos do painel (Perfil, Educação, Projetos).
+- [x] Adicionar indicador de carregamento (feedback visual) no botão de download do currículo, informando o usuário durante o processo de geração do PDF.
+- [x] Implementar mensagens e alertas de feedback claro ao salvar uma nova experiência profissional no painel administrativo.
+- [x] Revisar e padronizar o comportamento de feedback de sucesso/erro ao adicionar e editar registros nos demais recursos do painel (Perfil, Educação, Projetos).
 
 ### Story 9.2: Aprimoramento da Descrição de Experiência
 
@@ -213,7 +213,7 @@
 
 ### Story 9.3: Otimização do Resumo Profissional e Bio
 
-- [ ] Estudar a viabilidade técnica e arquitetural de mesclar os campos de competências do perfil com a descrição da `bio` para alimentar automaticamente o resumo profissional consolidado do PDF e do site.
+- [x] Estudar a viabilidade técnica e arquitetural de mesclar os campos de competências do perfil com a descrição da `bio` para alimentar automaticamente o resumo profissional consolidado do PDF e do site.
 
 ### Story 9.4: Competências Técnicas e Idiomas no Perfil e PDF
 

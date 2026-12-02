@@ -7,6 +7,9 @@ import { useRef, useState, useTransition } from 'react'
 import { updateProfileAction } from '@/app/_actions/update-profile.action'
 import { uploadImageAction } from '@/app/_actions/upload-image.action'
 import { useRouter } from '@/app/_i18n/navigation'
+import AdminFeedback, {
+  type AdminFeedbackState,
+} from '@/app/[locale]/admin/_components/AdminFeedback'
 
 interface Language {
   code: string
@@ -31,7 +34,10 @@ export default function ProfileForm({
 }: ProfileFormProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const [message, setMessage] = useState('')
+  const [feedback, setFeedback] = useState<AdminFeedbackState>({
+    status: 'idle',
+    message: '',
+  })
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
 
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -95,7 +101,7 @@ export default function ProfileForm({
 
   async function handleProfileSubmit(formData: FormData) {
     startTransition(async () => {
-      setMessage('Saving...')
+      setFeedback({ status: 'loading', message: 'Saving...' })
 
       const avatarFile = formData.get('avatarFile') as File
       let finalAvatarUrl = initialData?.avatarUrl || ''
@@ -108,7 +114,10 @@ export default function ProfileForm({
         if (uploadResult.success && uploadResult.url) {
           finalAvatarUrl = uploadResult.url
         } else {
-          setMessage('Error uploading image.')
+          setFeedback({
+            status: 'error',
+            message: uploadResult.error || 'Error uploading image.',
+          })
           return
         }
       }
@@ -135,10 +144,16 @@ export default function ProfileForm({
       const result = await updateProfileAction(profileId, data)
 
       if (result.success) {
-        setMessage('Profile updated successfully!')
+        setFeedback({
+          status: 'success',
+          message: 'Profile updated successfully!',
+        })
         router.refresh()
       } else {
-        setMessage(result.error || 'Error updating profile.')
+        setFeedback({
+          status: 'error',
+          message: result.error || 'Error updating profile.',
+        })
       }
     })
   }
@@ -345,11 +360,7 @@ export default function ProfileForm({
         {isPending ? 'Saving...' : 'Save Changes'}
       </button>
 
-      {message && (
-        <p className="text-center text-sm font-medium text-emerald-500">
-          {message}
-        </p>
-      )}
+      <AdminFeedback feedback={feedback} />
     </form>
   )
 }

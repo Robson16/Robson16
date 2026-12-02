@@ -7,6 +7,9 @@ import { createSocialLinkAction } from '@/app/_actions/create-social-link.action
 import { deleteSocialLinkAction } from '@/app/_actions/delete-social-link.action'
 import { updateSocialLinkAction } from '@/app/_actions/update-social-link.action'
 import { useRouter } from '@/app/_i18n/navigation'
+import AdminFeedback, {
+  type AdminFeedbackState,
+} from '@/app/[locale]/admin/_components/AdminFeedback'
 
 interface SocialLinkFormProps {
   initialSocialLinks: SocialLink[]
@@ -22,7 +25,10 @@ export default function SocialLinkForm({
 }: SocialLinkFormProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const [message, setMessage] = useState('')
+  const [feedback, setFeedback] = useState<AdminFeedbackState>({
+    status: 'idle',
+    message: '',
+  })
 
   const [socialLinks, setSocialLinks] =
     useState<SocialLinkEntry[]>(initialSocialLinks)
@@ -37,7 +43,7 @@ export default function SocialLinkForm({
     setNewSocialName(link.name)
     setNewSocialUrl(link.url)
     setNewSocialIcon(link.icon)
-    setMessage('')
+    setFeedback({ status: 'idle', message: '' })
   }
 
   const handleCleanForm = () => {
@@ -45,13 +51,14 @@ export default function SocialLinkForm({
     setNewSocialName('')
     setNewSocialUrl('')
     setNewSocialIcon('')
-    setMessage('')
+    setFeedback({ status: 'idle', message: '' })
   }
 
   async function handleSaveSocial() {
     if (!newSocialName || !newSocialUrl) return
 
     startTransition(async () => {
+      setFeedback({ status: 'loading', message: 'Saving...' })
       let result
 
       if (editingId) {
@@ -95,7 +102,10 @@ export default function SocialLinkForm({
 
           setSocialLinks((currentLinks) => [...currentLinks, createdLink])
           setEditingId(createdLink.id)
-          setMessage('Social link created. You can edit it now.')
+          setFeedback({
+            status: 'success',
+            message: 'Social link created successfully!',
+          })
         } else {
           if ('socialLinks' in result && Array.isArray(result.socialLinks)) {
             setSocialLinks(
@@ -109,10 +119,17 @@ export default function SocialLinkForm({
             )
           }
           handleCleanForm()
+          setFeedback({
+            status: 'success',
+            message: 'Social link updated successfully!',
+          })
         }
         router.refresh()
       } else {
-        setMessage(result.error || 'Error saving social network.')
+        setFeedback({
+          status: 'error',
+          message: result.error || 'Error saving social network.',
+        })
       }
     })
   }
@@ -127,9 +144,16 @@ export default function SocialLinkForm({
           currentLinks.filter((link) => link.id !== id),
         )
         if (editingId === id) handleCleanForm()
+        setFeedback({
+          status: 'success',
+          message: 'Social link deleted successfully!',
+        })
         router.refresh()
       } else {
-        setMessage(result.error || 'Error deleting social media account.')
+        setFeedback({
+          status: 'error',
+          message: result.error || 'Error deleting social media account.',
+        })
       }
     })
   }
@@ -140,13 +164,7 @@ export default function SocialLinkForm({
         <h2 className="text-2xl font-medium text-zinc-100">Social media</h2>
       </div>
 
-      {message && (
-        <p
-          className={`text-sm font-medium ${message.includes('Error') ? 'text-red-500' : 'text-emerald-500'}`}
-        >
-          {message}
-        </p>
-      )}
+      <AdminFeedback feedback={feedback} className="text-left" />
 
       {/* Lista Existente */}
       <div className="flex flex-col gap-3">
