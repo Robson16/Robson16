@@ -1,9 +1,9 @@
-import clsx from 'clsx'
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
-import { FaDownload } from 'react-icons/fa'
 
 import type { ProfileWithTranslations } from '@/app/_types/profile'
+
+import { DownloadResumeButton } from './DownloadResumeButton'
 
 interface TopSkill {
   id: string
@@ -57,19 +57,11 @@ export default async function AboutSection({
               ))}
             </ul>
 
-            <a
-              href={`/api/curriculum?locale=${locale}`}
-              download={`Robson-H-Rodrigues-CV-${locale.toUpperCase()}.pdf`}
-              aria-label={t('downloadResumeButton')}
-              className={clsx(
-                'inline-flex items-center gap-2 rounded-full px-8 py-3 text-lg',
-                'bg-emerald-800 font-bold text-white transition-all',
-                'hover:bg-emerald-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none',
-              )}
-            >
-              {t('downloadResumeButton')}
-              <FaDownload size={16} />
-            </a>
+            <DownloadResumeButton
+              locale={locale}
+              label={t('downloadResumeButton')}
+              loadingLabel={t('downloadingResumeButton')}
+            />
           </div>
         </div>
       </div>

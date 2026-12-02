@@ -6,8 +6,8 @@ All notable changes to this project will be documented in this file. See [commit
 
 ### Bug Fixes
 
-* **gitlab:** fall back to public API requests when token returns 401 ([5f9f100](https://github.com/Robson16/Robson16/commit/5f9f100cc5c27962e40964a714de66ba4208701d))
-* **portfolio:** update project placeholder image fallback ([852c343](https://github.com/Robson16/Robson16/commit/852c3434314ffa72d4b531ee686868f4c6da826d))
+- **gitlab:** fall back to public API requests when token returns 401 ([5f9f100](https://github.com/Robson16/Robson16/commit/5f9f100cc5c27962e40964a714de66ba4208701d))
+- **portfolio:** update project placeholder image fallback ([852c343](https://github.com/Robson16/Robson16/commit/852c3434314ffa72d4b531ee686868f4c6da826d))
 
 ## [2.8.0](https://github.com/Robson16/Robson16/compare/v2.6.0...v2.8.0) (2026-11-23)
 

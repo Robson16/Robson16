@@ -47,7 +47,8 @@
   "About": {
     "title": "About me",
     "imageAlt": "Image from the About section",
-    "downloadResumeButton": "Download Resume"
+    "downloadResumeButton": "Download Resume",
+    "downloadingResumeButton": "Generating PDF..."
   },
   "Resume": {
     "objectiveTitle": "Professional Objective",
