@@ -22,6 +22,7 @@ export async function GET(request: NextRequest) {
       summaryTitle: t('summaryTitle'),
       experienceTitle: t('experienceTitle'),
       educationTitle: t('educationTitle'),
+      skillsTitle: t('skillsTitle'),
     }
 
     // Renderiza o componente <ResumePDF /> transformando-o num Stream de dados (Node.js)

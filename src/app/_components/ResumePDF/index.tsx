@@ -1,9 +1,11 @@
-import { Document, Link, Page, Text, View } from '@react-pdf/renderer'
+import { Document, Font, Link, Page, Text, View } from '@react-pdf/renderer'
 
 import { getCurriculumData } from '@/app/_actions/get-curriculum-data.action'
 import { formatMonthYear } from '@/app/_utils/format-date'
 
 import { styles } from './styles'
+
+Font.registerHyphenationCallback((word) => [word])
 
 type CurriculumDataType = Awaited<ReturnType<typeof getCurriculumData>>
 
@@ -15,7 +17,14 @@ interface ResumePDFProps {
     summaryTitle: string
     experienceTitle: string
     educationTitle: string
+    skillsTitle: string
   }
+}
+
+const companyTranslations: Record<string, string> = {
+  'Atuação Autônoma / Projetos': 'Independent Contractor / Freelance Projects',
+  'Capgemini, GZ Sistemas, MEQSO Group e outras':
+    'Capgemini, GZ Sistemas, MEQSO Group, and others',
 }
 
 export default function ResumePDF({
@@ -23,8 +32,12 @@ export default function ResumePDF({
   data,
   dictionary,
 }: ResumePDFProps) {
-  const { profile, socialLinks, experiences, educations } = data
+  const { profile, features, socialLinks, experiences, educations, skills } =
+    data
   const profileTranslation = profile.translations[0]
+  const technicalSkills = skills.filter(
+    (skill) => skill.category !== 'Professional',
+  )
 
   return (
     <Document>
@@ -32,6 +45,7 @@ export default function ResumePDF({
         {/* CABEÇALHO */}
         <View style={styles.header}>
           <Text style={styles.name}>{profile.name}</Text>
+          <Text style={styles.title}>{profileTranslation.title}</Text>
           <View style={styles.contactRow}>
             <Text>{profileTranslation.locationName} |</Text>
             <Link
@@ -66,28 +80,73 @@ export default function ResumePDF({
         <View style={styles.section} wrap={false}>
           <Text style={styles.sectionTitle}>{dictionary.summaryTitle}</Text>
           <Text style={styles.text}>{profileTranslation.bio}</Text>
+
+          {features.length > 0 && (
+            <View style={styles.summaryList}>
+              {features.map((feature) => {
+                const featureTrans = feature.translations[0]
+                if (!featureTrans) return null
+
+                return (
+                  <View key={feature.id} style={styles.bulletPoint}>
+                    <Text style={styles.bullet}>•</Text>
+                    <Text style={styles.bulletText}>
+                      <Text style={styles.bulletTitle}>
+                        {featureTrans.title}:{' '}
+                      </Text>
+                      {featureTrans.description}
+                    </Text>
+                  </View>
+                )
+              })}
+            </View>
+          )}
         </View>
+
+        {technicalSkills.length > 0 && (
+          <View style={styles.section} wrap={false}>
+            <Text style={styles.sectionTitle}>{dictionary.skillsTitle}</Text>
+            <Text style={styles.text}>
+              {technicalSkills
+                .map((skill) => skill.translations[0]?.name)
+                .filter(Boolean)
+                .join(' • ')}
+            </Text>
+          </View>
+        )}
 
         {/* EXPERIÊNCIA PROFISSIONAL */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{dictionary.experienceTitle}</Text>
-          {experiences.map((exp) => {
+          {experiences.length === 0 && (
+            <Text style={styles.sectionTitle}>
+              {dictionary.experienceTitle}
+            </Text>
+          )}
+          {experiences.map((exp, index) => {
             const expTrans = exp.translations[0]
+            const endDate = exp.endDate
+              ? formatMonthYear(exp.endDate, locale)
+              : locale === 'pt'
+                ? 'Presente'
+                : 'Present'
+            const dateRange = `${formatMonthYear(exp.startDate, locale)} - ${endDate}`
             return (
               <View key={exp.id} style={styles.itemBlock} wrap={false}>
+                {index === 0 && (
+                  <Text style={styles.sectionTitle}>
+                    {dictionary.experienceTitle}
+                  </Text>
+                )}
                 <View style={styles.itemHeader}>
                   <View style={styles.itemTitleContainer}>
                     <Text style={styles.roleTitle}>{expTrans.role}</Text>
-                    <Text style={styles.companyTitle}>{exp.company}</Text>
+                    <Text style={styles.companyTitle}>
+                      {locale === 'en'
+                        ? (companyTranslations[exp.company] ?? exp.company)
+                        : exp.company}
+                    </Text>
                   </View>
-                  <Text style={styles.itemDate}>
-                    {formatMonthYear(exp.startDate, locale)} -{' '}
-                    {exp.endDate
-                      ? formatMonthYear(exp.endDate, locale)
-                      : locale === 'pt'
-                        ? 'Presente'
-                        : 'Present'}
-                  </Text>
+                  <Text style={styles.itemDate}>{dateRange}</Text>
                 </View>
                 {expTrans.description
                   .split('\n')
@@ -110,6 +169,12 @@ export default function ResumePDF({
           <Text style={styles.sectionTitle}>{dictionary.educationTitle}</Text>
           {educations.map((edu) => {
             const eduTrans = edu.translations[0]
+            const endDate = edu.endDate
+              ? formatMonthYear(edu.endDate, locale)
+              : locale === 'pt'
+                ? 'Presente'
+                : 'Present'
+            const dateRange = `${formatMonthYear(edu.startDate, locale)} - ${endDate}`
             return (
               <View key={edu.id} style={styles.itemBlock} wrap={false}>
                 <View style={styles.itemHeader}>
@@ -120,14 +185,7 @@ export default function ResumePDF({
                     </Text>
                   </View>
 
-                  <Text style={styles.itemDate}>
-                    {formatMonthYear(edu.startDate, locale)} -{' '}
-                    {edu.endDate
-                      ? formatMonthYear(edu.endDate, locale)
-                      : locale === 'pt'
-                        ? 'Presente'
-                        : 'Present'}
-                  </Text>
+                  <Text style={styles.itemDate}>{dateRange}</Text>
                 </View>
                 {eduTrans.description && (
                   <Text style={styles.text}>{eduTrans.description}</Text>

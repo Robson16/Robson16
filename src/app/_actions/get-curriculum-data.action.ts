@@ -3,56 +3,66 @@
 import { db } from '@/app/_lib/prisma'
 
 export async function getCurriculumData(locale: string) {
-  const profile = await db.profile.findFirstOrThrow({
-    include: {
-      translations: {
-        where: {
-          locale,
+  const [profile, features, socialLinks, experiences, educations, skills] =
+    await Promise.all([
+      db.profile.findFirstOrThrow({
+        include: {
+          translations: {
+            where: {
+              locale,
+            },
+          },
         },
-      },
-    },
-  })
-
-  const socialLinks = await db.socialLink.findMany({
-    orderBy: {
-      order: 'asc',
-    },
-  })
-
-  const experiences = await db.experience.findMany({
-    include: {
-      translations: {
-        where: {
-          locale,
+      }),
+      db.feature.findMany({
+        orderBy: { order: 'asc' },
+        include: {
+          translations: {
+            where: { locale },
+          },
         },
-      },
-    },
-    orderBy: {
-      startDate: 'desc',
-    },
-  })
-
-  const educations = await db.education.findMany({
-    include: {
-      translations: {
-        where: {
-          locale,
+      }),
+      db.socialLink.findMany({
+        orderBy: {
+          order: 'asc',
         },
-      },
-    },
-    orderBy: {
-      startDate: 'desc',
-    },
-  })
-
-  const skills = await db.skill.findMany({
-    include: {
-      translations: {
-        where: {
-          locale,
+      }),
+      db.experience.findMany({
+        include: {
+          translations: {
+            where: {
+              locale,
+            },
+          },
         },
-      },
-    },
+      }),
+      db.education.findMany({
+        include: {
+          translations: {
+            where: {
+              locale,
+            },
+          },
+        },
+        orderBy: {
+          startDate: 'desc',
+        },
+      }),
+      db.skill.findMany({
+        include: {
+          translations: {
+            where: {
+              locale,
+            },
+          },
+        },
+      }),
+    ])
+
+  experiences.sort((a, b) => {
+    if (!a.endDate && b.endDate) return -1
+    if (a.endDate && !b.endDate) return 1
+    return new Date(b.startDate).getTime() - new Date(a.startDate).getTime()
   })
 
   const sortedSkills = skills.sort((a, b) => {
@@ -63,6 +73,7 @@ export async function getCurriculumData(locale: string) {
 
   return {
     profile,
+    features,
     socialLinks,
     experiences,
     educations,

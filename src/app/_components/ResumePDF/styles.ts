@@ -2,11 +2,11 @@ import { StyleSheet } from '@react-pdf/renderer'
 
 export const styles = StyleSheet.create({
   page: {
-    padding: '40 50',
+    padding: '32 45',
     fontFamily: 'Helvetica',
     fontSize: 10,
     color: '#333333',
-    lineHeight: 1.5,
+    lineHeight: 1.4,
   },
   header: {
     marginBottom: 20,
@@ -17,14 +17,21 @@ export const styles = StyleSheet.create({
     fontFamily: 'Helvetica-Bold',
     textTransform: 'uppercase',
     letterSpacing: 1,
-    marginBottom: 18,
+    marginBottom: 12,
     color: '#111827',
   },
   title: {
     fontSize: 12,
-    color: '#0284c7',
+    color: '#6b7280',
     fontFamily: 'Helvetica-Bold',
     marginBottom: 10,
+  },
+  summaryList: {
+    marginTop: 8,
+  },
+  bulletTitle: {
+    fontFamily: 'Helvetica-Bold',
+    color: '#111827',
   },
   contactRow: {
     flexDirection: 'row',
@@ -35,7 +42,7 @@ export const styles = StyleSheet.create({
     gap: 4,
   },
   section: {
-    marginTop: 18,
+    marginTop: 14,
   },
   sectionTitle: {
     fontSize: 14,
@@ -52,7 +59,7 @@ export const styles = StyleSheet.create({
     color: '#4b5563',
   },
   itemBlock: {
-    marginBottom: 12,
+    marginBottom: 9,
   },
   itemHeader: {
     flexDirection: 'row',
@@ -71,7 +78,7 @@ export const styles = StyleSheet.create({
   companyTitle: {
     fontFamily: 'Helvetica-Bold',
     fontSize: 10,
-    color: '#0284c7',
+    color: '#6b7280',
   },
   itemDate: {
     fontSize: 9,
@@ -86,7 +93,7 @@ export const styles = StyleSheet.create({
   bullet: {
     width: 12,
     fontSize: 10,
-    color: '#0284c7',
+    color: '#6b7280',
   },
   bulletText: {
     flex: 1,

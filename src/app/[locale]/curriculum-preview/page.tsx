@@ -12,13 +12,14 @@ export default async function CVPreviewPage({ params }: PageProps) {
 
   const data = await getCurriculumData(locale)
 
-  const t = await getTranslations('Resume')
+  const t = await getTranslations({ locale, namespace: 'Resume' })
 
   const dictionary = {
     objectiveTitle: t('objectiveTitle'),
     summaryTitle: t('summaryTitle'),
     experienceTitle: t('experienceTitle'),
     educationTitle: t('educationTitle'),
+    skillsTitle: t('skillsTitle'),
   }
 
   return (

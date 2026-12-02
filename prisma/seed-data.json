@@ -128,7 +128,7 @@
       "educationId": "8dd9eee7-8f37-4677-8bf9-3920636d6270",
       "locale": "en",
       "title": "Information Management",
-      "institution": "Fatec Jundiaí - Faculty of Technology - Deputy Ary Fossen",
+      "institution": "Fatec Jundiaí - Faculty of Technology - Deputado Ary Fossen",
       "description": "Management of infrastructure resources and computerized systems, with an emphasis on database administration, service levels, and the strategic use of information systems in organizations."
     },
     {
@@ -144,7 +144,7 @@
       "educationId": "f69fa8b1-7d5c-45e3-b67d-2c169c80a347",
       "locale": "en",
       "title": "Systems Analysis",
-      "institution": "Fatec Jundiaí - Faculty of Technology - Deputy Ary Fossen",
+      "institution": "Fatec Jundiaí - Faculty of Technology - Deputado Ary Fossen",
       "description": "Analysis, design, documentation, testing, implementation, and maintenance of computer systems, with a focus on programming languages, project methodologies, and ensuring the quality and security of systems."
     }
   ],
@@ -828,14 +828,14 @@
       "experienceId": "b3840f79-3780-4c0f-899c-c51bf1bd1456",
       "locale": "en",
       "role": "Web Designer (Temporary Project)",
-      "description": "I developed the visual concept focused on user experience and performed the semantic front-end coding (HTML5 and CSS3) of web solutions and content management systems for the Small and Medium Enterprises (SMEs) market."
+      "description": "Developed the visual concept focused on user experience and performed the semantic front-end coding (HTML5 and CSS3) of web solutions and content management systems for the Small and Medium Enterprises (SMEs) market."
     },
     {
       "id": "03a5554f-2392-4cd0-bf0e-9d10c98fdbd4",
       "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
       "locale": "en",
       "role": "Systems Analyst / Full Stack Developer (Contractor)",
-      "description": "Provision of freelance development and ongoing support services for direct clients and agencies; Maintenance, security, and evolution of WordPress websites and e-commerce platforms (clients such as Hiflex, Centro Studi, Itinerância Ruspoli, and Castello Ruspoli); Development of landing pages and maintenance of web projects, working as a freelance partner for the Vollup agency; Development of full-stack architecture and projects using Node.js, NestJS, React, and Next.js, applying SOLID and DDD principles."
+      "description": "Provision of freelance development and ongoing support services for direct clients and agencies\nMaintenance, security, and evolution of WordPress websites and e-commerce platforms (clients such as Hiflex, Centro Studi, Itinerância Ruspoli, and Castello Ruspoli)\nDevelopment of landing pages and maintenance of web projects, working as a freelance partner for the Vollup agency\nDevelopment of full-stack architecture and projects using Node.js, NestJS, React, and Next.js, applying SOLID and DDD principles."
     },
     {
       "id": "04c6d557-def1-4852-a436-b1cd976b4910",
@@ -856,14 +856,14 @@
       "experienceId": "12f0dc32-fd18-4114-8399-f4dda6033b04",
       "locale": "pt",
       "role": "Técnico de Suporte, Infraestrutura e TI",
-      "description": "Acumulei sólida base técnica em infraestrutura de TI e suporte N1/N2 em projetos corporativos, consultorias e empresas de software, incluindo atuação em projetos de rollout e sustentação pós implantação.\n\nExecução manutenção preventiva/corretiva de hardware e software, administração e monitoramento de redes, migração de dados e suporte direto à sustentação de sistemas comerciais e ERPs."
+      "description": "Acumulei sólida base técnica em infraestrutura de TI e suporte N1/N2 em projetos corporativos, consultorias e empresas de software, incluindo atuação em projetos de rollout e sustentação pós implantação.\n\nExecução de manutenção preventiva/corretiva de hardware e software, administração e monitoramento de redes, migração de dados e suporte direto à sustentação de sistemas comerciais e ERPs."
     },
     {
       "id": "125b06a6-5283-4859-9807-61e7f51b9ddd",
       "experienceId": "12f0dc32-fd18-4114-8399-f4dda6033b04",
       "locale": "en",
       "role": "IT Support, Infrastructure and Technician",
-      "description": "I have built a solid technical foundation in IT infrastructure and Level 1/Level 2 support in corporate projects, consulting firms, and software companies, including experience in rollout projects and post-implementation support.\n\nExperience includes preventive/corrective maintenance of hardware and software, network administration and monitoring, data migration, and direct support for commercial systems and ERPs."
+      "description": "Built a solid technical foundation in IT infrastructure and Level 1/Level 2 support in corporate projects, consulting firms, and software companies, including experience in rollout projects and post-implementation support.\n\nExperience includes preventive/corrective maintenance of hardware and software, network administration and monitoring, data migration, and direct support for commercial systems and ERPs."
     },
     {
       "id": "172429ba-a621-43d0-a1b6-e0f736fd5fd7",
@@ -877,7 +877,7 @@
       "experienceId": "d9efcf4c-a999-4baf-b04f-5026f17ba157",
       "locale": "en",
       "role": "Front-End Developer",
-      "description": "I developed and managed the lifecycle of web applications, portals, and landing pages focused on the real estate sector using PHP, SASS, and JavaScript, including integration with property management systems.\n\nI implemented build automation pipelines with Gulp.js and Webpack for asset minification and applied advanced technical SEO practices."
+      "description": "Developed and managed the lifecycle of web applications, portals, and landing pages focused on the real estate sector using PHP, SASS, and JavaScript, including integration with property management systems.\n\nImplemented build automation pipelines with Gulp.js and Webpack for asset minification and applied advanced technical SEO practices."
     },
     {
       "id": "265bbcdf-f524-42d9-af61-c486d3070393",
@@ -898,7 +898,7 @@
       "experienceId": "945fd10e-3f19-49c9-808a-f1c18afb8e71",
       "locale": "en",
       "role": "System Analyst (Temporary)",
-      "description": "I worked strategically on a temporary critical support project, performing maintenance, optimization, and technical support on PHP-based web systems and WordPress CMS for multiple clients."
+      "description": "Worked strategically on a temporary critical support project, performing maintenance, optimization, and technical support on PHP-based web systems and WordPress CMS for multiple clients."
     },
     {
       "id": "3fc001fa-a9d3-41bc-9ed6-566773dc7c3d",
@@ -912,7 +912,7 @@
       "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
       "locale": "en",
       "role": "Mid-level Front-End Developer",
-      "description": "I served as the main technical reference in the architecture, engineering, and delivery of e-commerce platforms, custom WordPress themes/plugins, and responsive web applications. I led the performance engineering of the applications, optimizing critical loading metrics (Core Web Vitals) and implementing structural technical SEO with Webpack and Babel."
+      "description": "Served as the main technical reference in the architecture, engineering, and delivery of e-commerce platforms, custom WordPress themes/plugins, and responsive web applications.\nLed the performance engineering of the applications, optimizing critical loading metrics (Core Web Vitals) and implementing structural technical SEO with Webpack and Babel."
     },
     {
       "id": "6211c785-cfff-4e3c-b209-cff7220487e3",
@@ -926,7 +926,7 @@
       "experienceId": "2fc14ec3-becc-45da-a01d-5978222fabed",
       "locale": "en",
       "role": "Junior Front-End Developer",
-      "description": "I provided ongoing support and evolution for corporate web applications and customized platforms in PHP and WordPress, creating intuitive and stable interfaces.\n\nI resolved critical system incidents through advanced debugging in PHP and JavaScript, applying security patches and implementing functional improvements."
+      "description": "Provided ongoing support and evolution for corporate web applications and customized platforms in PHP and WordPress, creating intuitive and stable interfaces.\n\nResolved critical system incidents through advanced debugging in PHP and JavaScript, applying security patches and implementing functional improvements."
     },
     {
       "id": "83a667b0-46bd-4cca-b934-5d6ff573d754",
@@ -940,21 +940,21 @@
       "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
       "locale": "pt",
       "role": "Analista de Sistemas / Desenvolvedor Full Stack (Contractor)",
-      "description": "Prestação de serviços autônomos de desenvolvimento e suporte contínuo para clientes diretos e agências; Sustentação, segurança e evolução de sites e e-commerces em WordPress (clientes como Hiflex, Centro Studi, Itinerância Ruspoli e Castello Ruspoli); Desenvolvimento de landing pages e manutenção de projetos web atuando como freelancer parceiro para a agência Vollup; Desenvolvimento de arquitetura e projetos full stack utilizando Node.js, NestJS, React e Next.js, aplicando princípios SOLID e DDD."
+      "description": "Prestação de serviços autônomos de desenvolvimento e suporte contínuo para clientes diretos e agências\nSustentação, segurança e evolução de sites e e-commerces em WordPress (clientes como Hiflex, Centro Studi, Itinerância Ruspoli e Castello Ruspoli)\nDesenvolvimento de landing pages e manutenção de projetos web atuando como freelancer parceiro para a agência Vollup\nDesenvolvimento de arquitetura e projetos full stack utilizando Node.js, NestJS, React e Next.js, aplicando princípios SOLID e DDD."
     },
     {
       "id": "c8459eb5-1882-4382-9f4b-32c5b7f0d6cb",
       "experienceId": "72a1d8ae-efb4-48dd-a08f-b0b24be0aec5",
       "locale": "en",
       "role": "Web Designer",
-      "description": "I designed user interfaces (UI/UX) and coded the front-end (HTML5 and CSS3) of functional institutional portals, applying on-page SEO guidelines to increase the organic visibility of clients."
+      "description": "Designed user interfaces (UI/UX) and coded the front-end (HTML5 and CSS3) of functional institutional portals, applying on-page SEO guidelines to increase the organic visibility of clients."
     },
     {
       "id": "c848de33-d0ca-4b6b-9a03-3b1b5f1fa500",
       "experienceId": "e03324dc-ccc2-4660-8992-d7389eed25f9",
       "locale": "en",
       "role": "Junior Front-End Developer",
-      "description": "I developed web interfaces focused on usability and high visual fidelity, converting complex Figma and Adobe XD prototypes into semantic and responsive (pixel-perfect) code using HTML5, SASS, and JavaScript.\n\nIntroduction and configuration of tools for automated builds (Webpack) in the team's workflow, eliminating manual compilation processes and reducing project delivery time."
+      "description": "Developed web interfaces focused on usability and high visual fidelity, converting complex Figma and Adobe XD prototypes into semantic and responsive (pixel-perfect) code using HTML5, SASS, and JavaScript.\n\nIntroduction and configuration of tools for automated builds (Webpack) in the team's workflow, eliminating manual compilation processes and reducing project delivery time."
     },
     {
       "id": "ca9af380-59b0-4699-9310-1c834750bb88",
@@ -968,7 +968,7 @@
       "experienceId": "5c88a485-e5c5-4f1c-a001-f1b1685ad531",
       "locale": "en",
       "role": "Systems Consultant",
-      "description": "I provided specialized technical consulting on the TOTVS Fluig BPM and ECM platform, conducting requirements gathering and customizing corporate systems.\n\nI developed reactive components in JavaScript and AngularJS and automated internal business processes through integrated scripts."
+      "description": "Provided specialized technical consulting on the TOTVS Fluig BPM and ECM platform, conducting requirements gathering and customizing corporate systems.\n\nDeveloped reactive components in JavaScript and AngularJS and automated internal business processes through integrated scripts."
     },
     {
       "id": "f908968f-c8a8-4010-bef5-3ecb8d299724",
@@ -1405,7 +1405,7 @@
       "id": "4627355e-411a-4b9a-bd76-991299546abb",
       "projectId": "d30f50fc-ca1c-474c-8ba2-d733e1c65b24",
       "locale": "en",
-      "title": "",
+      "title": "Dynamic Chess - Customizable Chess Board",
       "description": "A dynamic and responsive chess game built with Next.js. The project reimagines classic chess logic with a creative twist, replacing traditional pieces with tech roles (Developer, Designer, and Product Owner), each featuring unique movement rules and operating on a user-defined, custom-dimension board.",
       "challenge": "Implementing algorithmic validation for a variable-sized board (ranging from 6x6 to 12x12) and ensuring the matrix rendering adapted responsively to any screen. The primary logical hurdle was building the specific movement and capture engine for each \"piece,\" calculating axes (X and Y), diagonals, and dynamic initial positioning based on the generated board size.",
       "solution": "The game engine was built on the frontend utilizing complex React states to handle board reactivity and movement validation. The architecture leveraged Next.js for optimization and modular SCSS to ensure grid cells maintained their exact square aspect ratio and clean design across all mobile and desktop devices.",

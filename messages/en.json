@@ -53,7 +53,8 @@
     "objectiveTitle": "Professional Objective",
     "summaryTitle": "Professional Summary",
     "experienceTitle": "Professional Experience",
-    "educationTitle": "Academic Background and Courses"
+    "educationTitle": "Academic Background and Courses",
+    "skillsTitle": "Technical Skills"
   },
   "Features": {
     "title": "What I do"
