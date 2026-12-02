@@ -3,6 +3,7 @@ import { db } from '@/app/_lib/prisma'
 import FeatureForm from './_components/FeatureForm'
 import ProfileForm from './_components/ProfileForm'
 import SocialLinkForm from './_components/SocialLinkForm'
+import SpokenLanguageForm from './_components/SpokenLanguageForm'
 
 export default async function AdminProfilePage() {
   const languages = await db.language.findMany({
@@ -28,6 +29,11 @@ export default async function AdminProfilePage() {
     },
   })
 
+  const spokenLanguages = await db.spokenLanguage.findMany({
+    include: { translations: true },
+    orderBy: { order: 'asc' },
+  })
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
@@ -37,6 +43,10 @@ export default async function AdminProfilePage() {
       <div className="flex flex-col items-center gap-8">
         <ProfileForm languages={languages} initialData={profile} />
         <FeatureForm languages={languages} initialFeatures={features} />
+        <SpokenLanguageForm
+          languages={languages}
+          initialLanguages={spokenLanguages}
+        />
         <SocialLinkForm initialSocialLinks={socialLinks} />
       </div>
     </div>

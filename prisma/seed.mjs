@@ -116,6 +116,7 @@ async function main() {
     await tx.educationTranslation.deleteMany()
     await tx.featureTranslation.deleteMany()
     await tx.profileTranslation.deleteMany()
+    await tx.spokenLanguageTranslation.deleteMany()
 
     await tx.project.deleteMany()
     await tx.experience.deleteMany()
@@ -125,9 +126,15 @@ async function main() {
     await tx.socialLink.deleteMany()
     await tx.profile.deleteMany()
     await tx.language.deleteMany()
+    await tx.spokenLanguage.deleteMany()
 
     await createMany(tx.language, fixture.languages)
     await createMany(tx.profile, profiles)
+    await createMany(tx.spokenLanguage, fixture.spokenLanguages)
+    await createMany(
+      tx.spokenLanguageTranslation,
+      fixture.spokenLanguageTranslations,
+    )
     await createMany(tx.socialLink, fixture.socialLinks)
     await createMany(tx.education, fixture.educations)
     await createMany(tx.feature, fixture.features)

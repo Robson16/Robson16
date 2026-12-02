@@ -55,7 +55,8 @@
     "summaryTitle": "Professional Summary",
     "experienceTitle": "Professional Experience",
     "educationTitle": "Academic Background and Courses",
-    "skillsTitle": "Technical Skills"
+    "skillsTitle": "Technical Skills",
+    "languagesTitle": "Languages"
   },
   "Features": {
     "title": "What I do"

@@ -20,6 +20,7 @@ export default async function CVPreviewPage({ params }: PageProps) {
     experienceTitle: t('experienceTitle'),
     educationTitle: t('educationTitle'),
     skillsTitle: t('skillsTitle'),
+    languagesTitle: t('languagesTitle'),
   }
 
   return (

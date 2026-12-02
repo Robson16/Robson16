@@ -72,6 +72,67 @@
       "icon": "linkedin"
     }
   ],
+  "spokenLanguages": [
+    {
+      "id": "2a7c5f1d-31e8-4f52-aeca-6fb8f83ac9b1",
+      "level": "C2",
+      "order": 1,
+      "createdAt": "2026-12-02T20:00:00.000Z",
+      "updatedAt": "2026-12-02T20:00:00.000Z"
+    },
+    {
+      "id": "b3c6e4e1-9aa0-43c1-a32f-e7c8ec9d3475",
+      "level": "B2",
+      "order": 2,
+      "createdAt": "2026-12-02T20:00:00.000Z",
+      "updatedAt": "2026-12-02T20:00:00.000Z"
+    },
+    {
+      "id": "f4a92f8d-4cf3-45b8-8e2d-2d7db8e13c60",
+      "level": "A2",
+      "order": 3,
+      "createdAt": "2026-12-02T20:00:00.000Z",
+      "updatedAt": "2026-12-02T20:00:00.000Z"
+    }
+  ],
+  "spokenLanguageTranslations": [
+    {
+      "id": "34c7de5a-cc8b-4d3e-bb7c-2b5e6b3e1b90",
+      "spokenLanguageId": "2a7c5f1d-31e8-4f52-aeca-6fb8f83ac9b1",
+      "locale": "pt",
+      "name": "Português"
+    },
+    {
+      "id": "c9a14b62-1fdd-48b2-9db3-5e70a8bd8a44",
+      "spokenLanguageId": "2a7c5f1d-31e8-4f52-aeca-6fb8f83ac9b1",
+      "locale": "en",
+      "name": "Portuguese"
+    },
+    {
+      "id": "e5d7a9c1-7f35-4c20-a6f8-0d923cba6e55",
+      "spokenLanguageId": "b3c6e4e1-9aa0-43c1-a32f-e7c8ec9d3475",
+      "locale": "pt",
+      "name": "Inglês"
+    },
+    {
+      "id": "8fa5c41b-2e70-4ad9-b6c3-4d8f190ce8a2",
+      "spokenLanguageId": "b3c6e4e1-9aa0-43c1-a32f-e7c8ec9d3475",
+      "locale": "en",
+      "name": "English"
+    },
+    {
+      "id": "b6d203ec-98fe-4278-b7a1-1de28c8a4953",
+      "spokenLanguageId": "f4a92f8d-4cf3-45b8-8e2d-2d7db8e13c60",
+      "locale": "pt",
+      "name": "Italiano"
+    },
+    {
+      "id": "1c8e6b7a-3fd5-40a2-8b25-c47a5e9d6d10",
+      "spokenLanguageId": "f4a92f8d-4cf3-45b8-8e2d-2d7db8e13c60",
+      "locale": "en",
+      "name": "Italian"
+    }
+  ],
   "educations": [
     {
       "id": "f69fa8b1-7d5c-45e3-b67d-2c169c80a347",

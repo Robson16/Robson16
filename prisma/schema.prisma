@@ -58,9 +58,10 @@ model Language {
   name      String
   isDefault Boolean @default(false)
 
-  projectTranslations    ProjectTranslation[]
-  experienceTranslations ExperienceTranslation[]
-  skillTranslations      SkillTranslation[]
+  projectTranslations        ProjectTranslation[]
+  experienceTranslations     ExperienceTranslation[]
+  skillTranslations           SkillTranslation[]
+  spokenLanguageTranslations SpokenLanguageTranslation[]
 }
 
 model Profile {
@@ -280,4 +281,36 @@ model ExperienceProject {
   project    Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   @@id([experienceId, projectId])
+}
+
+
+enum SpokenLanguageLevel {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
+model SpokenLanguage {
+  id        String              @id @default(uuid())
+  level     SpokenLanguageLevel
+  order     Int                 @default(0)
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  translations SpokenLanguageTranslation[]
+}
+
+model SpokenLanguageTranslation {
+  id               String @id @default(uuid())
+  spokenLanguageId String
+  locale           String
+  name             String
+
+  language       Language       @relation(fields: [locale], references: [code], onDelete: Cascade)
+  spokenLanguage SpokenLanguage @relation(fields: [spokenLanguageId], references: [id], onDelete: Cascade)
+
+  @@unique([spokenLanguageId, locale])
 }

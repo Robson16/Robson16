@@ -2,6 +2,7 @@ import { Document, Font, Link, Page, Text, View } from '@react-pdf/renderer'
 
 import { getCurriculumData } from '@/app/_actions/get-curriculum-data.action'
 import { formatMonthYear } from '@/app/_utils/format-date'
+import { getLanguageLevelLabel } from '@/app/_utils/get-language-level-label'
 
 import { styles } from './styles'
 
@@ -18,6 +19,7 @@ interface ResumePDFProps {
     experienceTitle: string
     educationTitle: string
     skillsTitle: string
+    languagesTitle: string
   }
 }
 
@@ -32,8 +34,15 @@ export default function ResumePDF({
   data,
   dictionary,
 }: ResumePDFProps) {
-  const { profile, features, socialLinks, experiences, educations, skills } =
-    data
+  const {
+    profile,
+    features,
+    socialLinks,
+    experiences,
+    educations,
+    skills,
+    spokenLanguages,
+  } = data
   const profileTranslation = profile.translations[0]
   const technicalSkills = skills.filter(
     (skill) => skill.category !== 'Professional',
@@ -109,6 +118,22 @@ export default function ResumePDF({
             <Text style={styles.text}>
               {technicalSkills
                 .map((skill) => skill.translations[0]?.name)
+                .filter(Boolean)
+                .join(' • ')}
+            </Text>
+          </View>
+        )}
+
+        {spokenLanguages.length > 0 && (
+          <View style={styles.section} wrap={false}>
+            <Text style={styles.sectionTitle}>{dictionary.languagesTitle}</Text>
+            <Text style={styles.text}>
+              {spokenLanguages
+                .map((language) => {
+                  const name = language.translations[0]?.name
+                  if (!name) return null
+                  return `${name} (${getLanguageLevelLabel(language.level, locale)})`
+                })
                 .filter(Boolean)
                 .join(' • ')}
             </Text>
