@@ -16,6 +16,9 @@ export const authOptions: NextAuthOptions = {
       clientId: env.NEXTAUTH_GITHUB_ID,
       clientSecret: env.NEXTAUTH_GITHUB_SECRET,
       allowDangerousEmailAccountLinking: true,
+      httpOptions: {
+        timeout: 10_000,
+      },
     }),
   ],
   pages: {
