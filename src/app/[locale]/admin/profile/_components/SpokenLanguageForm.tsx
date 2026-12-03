@@ -22,6 +22,10 @@ interface Language {
   isDefault: boolean
 }
 
+type TranslationData = {
+  name: string
+}
+
 export type SpokenLanguageWithTranslations = Prisma.SpokenLanguageGetPayload<{
   include: { translations: true }
 }>
@@ -47,7 +51,7 @@ export default function SpokenLanguageForm({
   const [order, setOrder] = useState(0)
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
   const [translations, setTranslations] = useState<
-    Record<string, { name: string }>
+    Record<string, TranslationData>
   >({})
 
   const handleEdit = (language: SpokenLanguageWithTranslations) => {
@@ -56,11 +60,16 @@ export default function SpokenLanguageForm({
     setOrder(language.order)
     setTranslations(
       language.translations.reduce(
-        (acc, translation) => {
-          acc[translation.locale] = { name: translation.name }
-          return acc
+        (
+          translationsByLocale: Record<string, TranslationData>,
+          translation,
+        ) => {
+          translationsByLocale[translation.locale] = {
+            name: translation.name,
+          }
+          return translationsByLocale
         },
-        {} as Record<string, { name: string }>,
+        {},
       ),
     )
     setFeedback({ status: 'idle', message: '' })

@@ -6,14 +6,14 @@ All notable changes to this project will be documented in this file. See [commit
 
 ### Features
 
-* **admin:** add clear experience save feedback ([2ec8835](https://github.com/Robson16/Robson16/commit/2ec8835212e383a3c77f250471041e497b29e8ef))
-* **admin:** standardize profile education and project feedback ([924f042](https://github.com/Robson16/Robson16/commit/924f04233f44b7ac1038b2b93a7aa8cb45245ee7))
-* **curriculum:** enrich PDF resume with features, technical skills, and ATS formatting ([10deab0](https://github.com/Robson16/Robson16/commit/10deab0e82d0721aae42584e4292cba6488d40a7))
-* resume download visual feedback ([e8fe440](https://github.com/Robson16/Robson16/commit/e8fe4406920f09ce389482ed4cac64e923c20e2a))
+- **admin:** add clear experience save feedback ([2ec8835](https://github.com/Robson16/Robson16/commit/2ec8835212e383a3c77f250471041e497b29e8ef))
+- **admin:** standardize profile education and project feedback ([924f042](https://github.com/Robson16/Robson16/commit/924f04233f44b7ac1038b2b93a7aa8cb45245ee7))
+- **curriculum:** enrich PDF resume with features, technical skills, and ATS formatting ([10deab0](https://github.com/Robson16/Robson16/commit/10deab0e82d0721aae42584e4292cba6488d40a7))
+- resume download visual feedback ([e8fe440](https://github.com/Robson16/Robson16/commit/e8fe4406920f09ce389482ed4cac64e923c20e2a))
 
 ### Bug Fixes
 
-* **auth:** protect admin routes and mutations ([cc99a60](https://github.com/Robson16/Robson16/commit/cc99a6025ee7bf44e1c62cfb416a9726caae92d0))
+- **auth:** protect admin routes and mutations ([cc99a60](https://github.com/Robson16/Robson16/commit/cc99a6025ee7bf44e1c62cfb416a9726caae92d0))
 
 ## [2.8.1](https://github.com/Robson16/Robson16/compare/v2.8.0...v2.8.1) (2026-12-01)
 

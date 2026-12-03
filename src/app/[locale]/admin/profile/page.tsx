@@ -1,9 +1,8 @@
 import { db } from '@/app/_lib/prisma'
-
-import FeatureForm from './_components/FeatureForm'
-import ProfileForm from './_components/ProfileForm'
-import SocialLinkForm from './_components/SocialLinkForm'
-import SpokenLanguageForm from './_components/SpokenLanguageForm'
+import FeatureForm from '@/app/[locale]/admin/profile/_components/FeatureForm'
+import ProfileForm from '@/app/[locale]/admin/profile/_components/ProfileForm'
+import SocialLinkForm from '@/app/[locale]/admin/profile/_components/SocialLinkForm'
+import SpokenLanguageForm from '@/app/[locale]/admin/profile/_components/SpokenLanguageForm'
 
 export default async function AdminProfilePage() {
   const languages = await db.language.findMany({

@@ -18,6 +18,7 @@ const updateExperienceSchema = z.object({
       description: z.string(),
     }),
   ),
+  skillIds: z.array(z.string().trim().min(1)),
 })
 
 export type UpdateExperienceInput = z.infer<typeof updateExperienceSchema>
@@ -49,12 +50,24 @@ export async function updateExperienceAction(
         startDate: new Date(validatedData.startDate),
         endDate: validatedData.endDate ? new Date(validatedData.endDate) : null,
         translations: {
-          deleteMany: { experienceId: validatedId },
+          deleteMany: {
+            experienceId: validatedId,
+          },
           create: validatedData.translations.map((translation) => ({
             locale: translation.locale,
             role: translation.role,
             description: translation.description,
           })),
+        },
+        experienceSkills: {
+          deleteMany: {
+            experienceId: validatedId,
+          },
+          create: Array.from(new Set(validatedData.skillIds)).map(
+            (skillId) => ({
+              skillId,
+            }),
+          ),
         },
       },
     })

@@ -1,7 +1,6 @@
 import { Link } from '@/app/_i18n/navigation'
 import { db } from '@/app/_lib/prisma'
-
-import ExperiencesTable from './_components/ExperiencesTable'
+import ExperiencesTable from '@/app/[locale]/admin/experiences/_components/ExperiencesTable'
 
 interface ExperiencesPageProps {
   params: Promise<{

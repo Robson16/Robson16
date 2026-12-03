@@ -209,7 +209,7 @@
 
 ### Story 9.2: Aprimoramento da Descrição de Experiência
 
-- [ ] Ajustar o campo de texto/editor da descrição de experiências profissionais para suportar marcações ou blocos que reflitam fielmente quebras de linha e listas com marcadores, aproximando a visualização em tela do formato renderizado no PDF.
+- [x] Ajustar o campo de texto/editor da descrição de experiências profissionais para suportar marcações ou blocos que reflitam fielmente quebras de linha e listas com marcadores, aproximando a visualização em tela do formato renderizado no PDF.
 
 ### Story 9.3: Otimização do Resumo Profissional e Bio
 
@@ -217,9 +217,10 @@
 
 ### Story 9.4: Competências Técnicas e Idiomas no Perfil e PDF
 
-- [ ] Modelar e implementar a gestão de Idiomas conhecidos no banco de dados e adicioná-los à tela de perfil no Admin.
-- [ ] Estabelecer o relacionamento entre as tecnologias (Skills) e as Experiências Profissionais no painel administrativo.
-- [ ] Integrar os dados de Idiomas e o relacionamento Experiência/Skills no gerador de currículo (@react-pdf/renderer) para exibir essas novas camadas de informação no documento gerado.
+- [x] Modelar e implementar a gestão de Idiomas conhecidos no banco de dados e adicioná-los à tela de perfil no Admin.
+- [x] Estabelecer o relacionamento entre as tecnologias (Skills) e as Experiências Profissionais no painel administrativo.
+- [x] Integrar os dados de Idiomas no gerador de currículo (@react-pdf/renderer).
+- [x] Exibir no currículo as Skills relacionadas a cada Experiência.
 
 ### Story 9.5: Tradução Opcional de Empresa nas Experiências
 

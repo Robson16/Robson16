@@ -17,6 +17,11 @@ interface Language {
   isDefault: boolean
 }
 
+type TranslationData = {
+  title: string
+  description: string
+}
+
 export type FeatureWithTranslations = Prisma.FeatureGetPayload<{
   include: {
     translations: true
@@ -45,7 +50,7 @@ export default function FeatureForm({
   const [icon, setIcon] = useState('')
   const [order, setOrder] = useState<number>(0)
   const [translations, setTranslations] = useState<
-    Record<string, { title: string; description: string }>
+    Record<string, TranslationData>
   >({})
 
   const handleTranslationChange = (
@@ -53,10 +58,10 @@ export default function FeatureForm({
     field: 'title' | 'description',
     value: string,
   ) => {
-    setTranslations((prev) => ({
-      ...prev,
+    setTranslations((previousTranslations) => ({
+      ...previousTranslations,
       [locale]: {
-        ...prev[locale],
+        ...previousTranslations[locale],
         [field]: value,
       },
     }))
@@ -68,14 +73,14 @@ export default function FeatureForm({
     setOrder(feature.order)
 
     const featureTranslations = feature.translations.reduce(
-      (acc, translation) => {
-        acc[translation.locale] = {
+      (translationsByLocale: Record<string, TranslationData>, translation) => {
+        translationsByLocale[translation.locale] = {
           title: translation.title,
           description: translation.description,
         }
-        return acc
+        return translationsByLocale
       },
-      {} as Record<string, { title: string; description: string }>,
+      {},
     )
 
     setTranslations(featureTranslations)
@@ -94,10 +99,10 @@ export default function FeatureForm({
     startTransition(async () => {
       setFeedback({ status: 'loading', message: 'Saving...' })
 
-      const formattedTranslations = languages.map((lang) => ({
-        locale: lang.code,
-        title: translations[lang.code]?.title || '',
-        description: translations[lang.code]?.description || '',
+      const formattedTranslations = languages.map((language) => ({
+        locale: language.code,
+        title: translations[language.code]?.title || '',
+        description: translations[language.code]?.description || '',
       }))
 
       const data = {
@@ -234,7 +239,7 @@ export default function FeatureForm({
             <input
               type="text"
               value={icon}
-              onChange={(e) => setIcon(e.target.value)}
+              onChange={(event) => setIcon(event.target.value)}
               disabled={isPending}
               className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
             />
@@ -244,7 +249,7 @@ export default function FeatureForm({
             <input
               type="number"
               value={order}
-              onChange={(e) => setOrder(Number(e.target.value))}
+              onChange={(event) => setOrder(Number(event.target.value))}
               disabled={isPending}
               className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
             />
@@ -253,39 +258,39 @@ export default function FeatureForm({
 
         {/* Abas de Idioma */}
         <div className="mt-2 flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((lang) => (
+          {languages.map((language) => (
             <button
-              key={lang.code}
+              key={language.code}
               type="button"
-              onClick={() => setActiveTab(lang.code)}
+              onClick={() => setActiveTab(language.code)}
               className={`rounded px-4 py-2 text-sm transition-colors ${
-                activeTab === lang.code
+                activeTab === language.code
                   ? 'bg-emerald-800 text-white'
                   : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
               }`}
             >
-              {lang.name}
+              {language.name}
             </button>
           ))}
         </div>
 
-        {languages.map((lang) => (
+        {languages.map((language) => (
           <div
-            key={lang.code}
+            key={language.code}
             className={`flex flex-col gap-4 py-2 ${
-              activeTab === lang.code ? 'block' : 'hidden'
+              activeTab === language.code ? 'block' : 'hidden'
             }`}
           >
             <div className="flex flex-col gap-2">
               <label className="text-sm text-zinc-300">
-                Title ({lang.code.toUpperCase()})
+                Title ({language.code.toUpperCase()})
               </label>
               <input
                 type="text"
-                value={translations[lang.code]?.title || ''}
+                value={translations[language.code]?.title || ''}
                 onChange={(event) =>
                   handleTranslationChange(
-                    lang.code,
+                    language.code,
                     'title',
                     event.target.value,
                   )
@@ -296,14 +301,14 @@ export default function FeatureForm({
             </div>
             <div className="flex flex-col gap-2">
               <label className="text-sm text-zinc-300">
-                Description ({lang.code.toUpperCase()})
+                Description ({language.code.toUpperCase()})
               </label>
               <textarea
                 rows={3}
-                value={translations[lang.code]?.description || ''}
+                value={translations[language.code]?.description || ''}
                 onChange={(event) =>
                   handleTranslationChange(
-                    lang.code,
+                    language.code,
                     'description',
                     event.target.value,
                   )

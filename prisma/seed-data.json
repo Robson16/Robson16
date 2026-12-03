@@ -3695,6 +3695,124 @@
       "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
     }
   ],
+  "experienceSkills": [
+    {
+      "experienceId": "12f0dc32-fd18-4114-8399-f4dda6033b04",
+      "skillId": "b330af02-34fc-434f-99d2-2639a7bf2fc0"
+    },
+    {
+      "experienceId": "5c88a485-e5c5-4f1c-a001-f1b1685ad531",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "experienceId": "5c88a485-e5c5-4f1c-a001-f1b1685ad531",
+      "skillId": "b330af02-34fc-434f-99d2-2639a7bf2fc0"
+    },
+    {
+      "experienceId": "d9efcf4c-a999-4baf-b04f-5026f17ba157",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "experienceId": "d9efcf4c-a999-4baf-b04f-5026f17ba157",
+      "skillId": "14854d89-5348-46bb-a6a4-4924072a79c9"
+    },
+    {
+      "experienceId": "d9efcf4c-a999-4baf-b04f-5026f17ba157",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "experienceId": "d9efcf4c-a999-4baf-b04f-5026f17ba157",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "experienceId": "d9efcf4c-a999-4baf-b04f-5026f17ba157",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "experienceId": "945fd10e-3f19-49c9-808a-f1c18afb8e71",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "experienceId": "945fd10e-3f19-49c9-808a-f1c18afb8e71",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "experienceId": "2fc14ec3-becc-45da-a01d-5978222fabed",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "experienceId": "2fc14ec3-becc-45da-a01d-5978222fabed",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "experienceId": "2fc14ec3-becc-45da-a01d-5978222fabed",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "experienceId": "e03324dc-ccc2-4660-8992-d7389eed25f9",
+      "skillId": "14854d89-5348-46bb-a6a4-4924072a79c9"
+    },
+    {
+      "experienceId": "e03324dc-ccc2-4660-8992-d7389eed25f9",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "experienceId": "e03324dc-ccc2-4660-8992-d7389eed25f9",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "skillId": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "experienceId": "9aa644ce-4d85-4d34-b3ce-0c7a52227f2e",
+      "skillId": "b4d57fdf-cf7f-4a04-84cf-9795f6528126"
+    },
+    {
+      "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
+      "skillId": "9b205bfd-9e16-4b88-824b-a303d20a4c50"
+    },
+    {
+      "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
+      "skillId": "dd947804-5408-4077-b379-28cb6d694ed5"
+    },
+    {
+      "experienceId": "9b76cc38-26d5-4e1e-8640-37929d15885f",
+      "skillId": "ebd9bb9f-204f-47de-b1b8-7671f2fdfafe"
+    },
+    {
+      "experienceId": "752c92b1-89f9-41ef-9621-d2b0d3e7d7c4",
+      "skillId": "b330af02-34fc-434f-99d2-2639a7bf2fc0"
+    }
+  ],
   "experienceProjects": [
     {
       "experienceId": "2fc14ec3-becc-45da-a01d-5978222fabed",

@@ -1,8 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { db } from '@/app/_lib/prisma'
-
-import ExperienceForm from '../../_components/ExperienceForm'
+import ExperienceForm from '@/app/[locale]/admin/experiences/_components/ExperienceForm'
 
 interface EditExperiencePageProps {
   params: Promise<{
@@ -26,6 +25,7 @@ export default async function EditExperiencePage({
     },
     include: {
       translations: true,
+      experienceSkills: true,
     },
   })
 
@@ -39,11 +39,25 @@ export default async function EditExperiencePage({
     },
   })
 
+  const rawSkills = await db.skill.findMany({
+    include: {
+      translations: {
+        where: { locale: 'pt' },
+      },
+    },
+  })
+
+  const skills = rawSkills.map((skill) => ({
+    id: skill.id,
+    name: skill.translations[0]?.name || 'Unknown',
+  }))
+
   return (
     <div className="container mx-auto flex min-h-screen flex-col items-center p-4 py-10">
       <ExperienceForm
         languages={languages}
         initialData={experience}
+        experienceSkills={skills}
         initialFeedback={
           feedback === 'created'
             ? { status: 'success', message: 'Experience created successfully!' }

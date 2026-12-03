@@ -17,6 +17,7 @@ interface ResumePDFProps {
     objectiveTitle: string
     summaryTitle: string
     experienceTitle: string
+    technologiesLabel: string
     educationTitle: string
     skillsTitle: string
     languagesTitle: string
@@ -44,9 +45,6 @@ export default function ResumePDF({
     spokenLanguages,
   } = data
   const profileTranslation = profile.translations[0]
-  const technicalSkills = skills.filter(
-    (skill) => skill.category !== 'Professional',
-  )
 
   return (
     <Document>
@@ -112,11 +110,11 @@ export default function ResumePDF({
           )}
         </View>
 
-        {technicalSkills.length > 0 && (
+        {skills.length > 0 && (
           <View style={styles.section} wrap={false}>
             <Text style={styles.sectionTitle}>{dictionary.skillsTitle}</Text>
             <Text style={styles.text}>
-              {technicalSkills
+              {skills
                 .map((skill) => skill.translations[0]?.name)
                 .filter(Boolean)
                 .join(' • ')}
@@ -184,6 +182,17 @@ export default function ResumePDF({
                       </Text>
                     </View>
                   ))}
+                {exp.experienceSkills.length > 0 && (
+                  <Text style={styles.expTechLine}>
+                    <Text style={styles.expTechLabel}>
+                      {dictionary.technologiesLabel}:{' '}
+                    </Text>
+                    {exp.experienceSkills
+                      .map((expSkill) => expSkill.skill.translations[0].name)
+                      .filter(Boolean)
+                      .join(', ')}
+                  </Text>
+                )}
               </View>
             )
           })}

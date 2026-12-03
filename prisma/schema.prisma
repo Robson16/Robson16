@@ -60,7 +60,7 @@ model Language {
 
   projectTranslations        ProjectTranslation[]
   experienceTranslations     ExperienceTranslation[]
-  skillTranslations           SkillTranslation[]
+  skillTranslations          SkillTranslation[]
   spokenLanguageTranslations SpokenLanguageTranslation[]
 }
 
@@ -220,7 +220,8 @@ model Skill {
 
   translations SkillTranslation[]
 
-  projects ProjectSkill[]
+  projects         ProjectSkill[]
+  experienceSkills ExperienceSkill[]
 }
 
 model SkillTranslation {
@@ -246,7 +247,8 @@ model Experience {
 
   translations ExperienceTranslation[]
 
-  projects ExperienceProject[]
+  projects         ExperienceProject[]
+  experienceSkills ExperienceSkill[]
 }
 
 model ExperienceTranslation {
@@ -261,6 +263,16 @@ model ExperienceTranslation {
   experience Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
 
   @@unique([experienceId, locale])
+}
+
+model ExperienceSkill {
+  experienceId String
+  skillId      String
+
+  experience Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  skill      Skill      @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([experienceId, skillId])
 }
 
 model ProjectSkill {
@@ -282,7 +294,6 @@ model ExperienceProject {
 
   @@id([experienceId, projectId])
 }
-
 
 enum SpokenLanguageLevel {
   A1

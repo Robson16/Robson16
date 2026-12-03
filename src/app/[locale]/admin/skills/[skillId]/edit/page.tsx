@@ -1,8 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { db } from '@/app/_lib/prisma'
-
-import SkillForm from '../../_components/SkillForm'
+import SkillForm from '@/app/[locale]/admin/skills/_components/SkillForm'
 
 interface EditSkillPageProps {
   params: Promise<{

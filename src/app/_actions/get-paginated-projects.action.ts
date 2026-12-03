@@ -36,7 +36,14 @@ export async function getPaginatedProjects(
       },
       links: true,
     },
-    orderBy: [{ developedAt: 'desc' }, { id: 'asc' }],
+    orderBy: [
+      {
+        developedAt: 'desc',
+      },
+      {
+        id: 'asc',
+      },
+    ],
   })
 
   return projects

@@ -41,18 +41,18 @@ export default function EducationForm({
   const initialTranslations =
     initialData?.translations?.reduce(
       (
-        acc: Record<
+        translationsByLocale: Record<
           string,
           { title: string; institution: string; description: string }
         >,
         translation,
       ) => {
-        acc[translation.locale] = {
+        translationsByLocale[translation.locale] = {
           title: translation.title,
           institution: translation.institution,
           description: translation.description,
         }
-        return acc
+        return translationsByLocale
       },
       {},
     ) || {}
@@ -70,10 +70,10 @@ export default function EducationForm({
     field: 'title' | 'institution' | 'description',
     value: string,
   ) => {
-    setTranslations((prev) => ({
-      ...prev,
+    setTranslations((previousTranslations) => ({
+      ...previousTranslations,
       [locale]: {
-        ...prev[locale],
+        ...previousTranslations[locale],
         [field]: value,
       },
     }))
@@ -88,11 +88,11 @@ export default function EducationForm({
         message: isEditing ? 'Updating education...' : 'Saving education...',
       })
 
-      const formattedTranslations = languages.map((lang) => ({
-        locale: lang.code,
-        title: translations[lang.code]?.title || '',
-        institution: translations[lang.code]?.institution || '',
-        description: translations[lang.code]?.description || '',
+      const formattedTranslations = languages.map((language) => ({
+        locale: language.code,
+        title: translations[language.code]?.title || '',
+        institution: translations[language.code]?.institution || '',
+        description: translations[language.code]?.description || '',
       }))
 
       const data = {
@@ -196,40 +196,40 @@ export default function EducationForm({
 
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((lang) => (
+          {languages.map((language) => (
             <button
-              key={lang.code}
+              key={language.code}
               type="button"
-              onClick={() => setActiveTab(lang.code)}
+              onClick={() => setActiveTab(language.code)}
               className={`rounded px-4 py-2 transition-colors ${
-                activeTab === lang.code
+                activeTab === language.code
                   ? 'bg-emerald-800 text-white'
                   : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
               }`}
             >
-              {lang.name}
+              {language.name}
             </button>
           ))}
         </div>
 
-        {languages.map((lang) => (
+        {languages.map((language) => (
           <div
-            key={lang.code}
-            className={`flex flex-col gap-4 ${activeTab === lang.code ? 'block' : 'hidden'}`}
+            key={language.code}
+            className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
           >
             <div className="flex flex-col gap-2">
               <label className="text-zinc-300">
-                Institution Name ({lang.code.toUpperCase()})
+                Institution Name ({language.code.toUpperCase()})
               </label>
               <input
                 type="text"
-                required={lang.isDefault}
-                value={translations[lang.code]?.institution || ''}
-                onChange={(e) =>
+                required={language.isDefault}
+                value={translations[language.code]?.institution || ''}
+                onChange={(event) =>
                   handleTranslationChange(
-                    lang.code,
+                    language.code,
                     'institution',
-                    e.target.value,
+                    event.target.value,
                   )
                 }
                 disabled={isPending}
@@ -239,14 +239,18 @@ export default function EducationForm({
 
             <div className="flex flex-col gap-2">
               <label className="text-zinc-300">
-                Title / Degree ({lang.code.toUpperCase()})
+                Title / Degree ({language.code.toUpperCase()})
               </label>
               <input
                 type="text"
-                required={lang.isDefault}
-                value={translations[lang.code]?.title || ''}
-                onChange={(e) =>
-                  handleTranslationChange(lang.code, 'title', e.target.value)
+                required={language.isDefault}
+                value={translations[language.code]?.title || ''}
+                onChange={(event) =>
+                  handleTranslationChange(
+                    language.code,
+                    'title',
+                    event.target.value,
+                  )
                 }
                 disabled={isPending}
                 className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
@@ -255,16 +259,16 @@ export default function EducationForm({
 
             <div className="flex flex-col gap-2">
               <label className="text-zinc-300">
-                Description ({lang.code.toUpperCase()})
+                Description ({language.code.toUpperCase()})
               </label>
               <textarea
                 rows={4}
-                value={translations[lang.code]?.description || ''}
-                onChange={(e) =>
+                value={translations[language.code]?.description || ''}
+                onChange={(event) =>
                   handleTranslationChange(
-                    lang.code,
+                    language.code,
                     'description',
-                    e.target.value,
+                    event.target.value,
                   )
                 }
                 disabled={isPending}

@@ -22,10 +22,14 @@ export async function getCurriculumData(locale: string) {
       },
     }),
     db.feature.findMany({
-      orderBy: { order: 'asc' },
+      orderBy: {
+        order: 'asc',
+      },
       include: {
         translations: {
-          where: { locale },
+          where: {
+            locale,
+          },
         },
       },
     }),
@@ -39,6 +43,26 @@ export async function getCurriculumData(locale: string) {
         translations: {
           where: {
             locale,
+          },
+        },
+        experienceSkills: {
+          where: {
+            skill: {
+              NOT: {
+                category: 'Professional',
+              },
+            },
+          },
+          include: {
+            skill: {
+              include: {
+                translations: {
+                  where: {
+                    locale,
+                  },
+                },
+              },
+            },
           },
         },
       },
@@ -56,6 +80,11 @@ export async function getCurriculumData(locale: string) {
       },
     }),
     db.skill.findMany({
+      where: {
+        NOT: {
+          category: 'Professional',
+        },
+      },
       include: {
         translations: {
           where: {
@@ -67,10 +96,14 @@ export async function getCurriculumData(locale: string) {
     db.spokenLanguage.findMany({
       include: {
         translations: {
-          where: { locale },
+          where: {
+            locale,
+          },
         },
       },
-      orderBy: { order: 'asc' },
+      orderBy: {
+        order: 'asc',
+      },
     }),
   ])
 
@@ -79,6 +112,15 @@ export async function getCurriculumData(locale: string) {
     if (a.endDate && !b.endDate) return 1
     return new Date(b.startDate).getTime() - new Date(a.startDate).getTime()
   })
+
+  const formattedExperiences = experiences.map((exp) => ({
+    ...exp,
+    experienceSkills: [...exp.experienceSkills].sort((a, b) => {
+      const nameA = a.skill.translations[0]?.name || ''
+      const nameB = b.skill.translations[0]?.name || ''
+      return nameA.localeCompare(nameB, locale)
+    }),
+  }))
 
   const sortedSkills = skills.sort((a, b) => {
     const nameA = a.translations[0]?.name || ''
@@ -90,7 +132,7 @@ export async function getCurriculumData(locale: string) {
     profile,
     features,
     socialLinks,
-    experiences,
+    experiences: formattedExperiences,
     educations,
     skills: sortedSkills,
     spokenLanguages,

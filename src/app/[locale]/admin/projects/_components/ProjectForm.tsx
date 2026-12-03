@@ -13,6 +13,7 @@ import { getProjectLinkLabel } from '@/app/_utils/get-project-link-label'
 import AdminFeedback, {
   type AdminFeedbackState,
 } from '@/app/[locale]/admin/_components/AdminFeedback'
+import SkillsSelector from '@/app/[locale]/admin/_components/SkillsSelector'
 
 interface Language {
   code: string
@@ -81,7 +82,7 @@ export default function ProjectForm({
   }
 
   const handleRemoveLink = (index: number) => {
-    setLinks(links.filter((_, i) => i !== index))
+    setLinks(links.filter((_, linkIndex) => linkIndex !== index))
   }
 
   const handleLinkChange = (
@@ -94,9 +95,9 @@ export default function ProjectForm({
     setLinks(newLinks)
   }
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const filesArray = Array.from(e.target.files).map((file) => ({
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files) {
+      const filesArray = Array.from(event.target.files).map((file) => ({
         file,
         previewUrl: URL.createObjectURL(file),
       }))
@@ -120,15 +121,15 @@ export default function ProjectForm({
 
   const initialTranslations =
     initialData?.translations?.reduce(
-      (acc: Record<string, TranslationData>, translation) => {
-        acc[translation.locale] = {
+      (translationsByLocale: Record<string, TranslationData>, translation) => {
+        translationsByLocale[translation.locale] = {
           title: translation.title,
           description: translation.description,
           challenge: translation.challenge || '',
           solution: translation.solution || '',
           impact: translation.impact || '',
         }
-        return acc
+        return translationsByLocale
       },
       {},
     ) || {}
@@ -148,10 +149,10 @@ export default function ProjectForm({
     field: 'title' | 'description' | 'challenge' | 'solution' | 'impact',
     value: string,
   ) => {
-    setTranslations((prev) => ({
-      ...prev,
+    setTranslations((previousTranslations) => ({
+      ...previousTranslations,
       [locale]: {
-        ...prev[locale],
+        ...previousTranslations[locale],
         [field]: value,
       },
     }))
@@ -191,13 +192,13 @@ export default function ProjectForm({
         message: 'Saving to the database...',
       })
 
-      const formattedTranslations = languages.map((lang) => ({
-        locale: lang.code,
-        title: translations[lang.code]?.title || '',
-        description: translations[lang.code]?.description || '',
-        challenge: translations[lang.code]?.challenge || undefined,
-        solution: translations[lang.code]?.solution || undefined,
-        impact: translations[lang.code]?.impact || undefined,
+      const formattedTranslations = languages.map((language) => ({
+        locale: language.code,
+        title: translations[language.code]?.title || '',
+        description: translations[language.code]?.description || '',
+        challenge: translations[language.code]?.challenge || undefined,
+        solution: translations[language.code]?.solution || undefined,
+        impact: translations[language.code]?.impact || undefined,
       }))
 
       const data = {
@@ -205,7 +206,7 @@ export default function ProjectForm({
         developedAt: new Date(formData.get('developedAt') as string),
         gallery: hasNewFiles ? imageUrls : undefined,
         existingGalleryOrder: !hasNewFiles
-          ? existingImages.map((img) => img.id)
+          ? existingImages.map((image) => image.id)
           : undefined,
         translations: formattedTranslations,
         skillIds: formData.getAll('skills') as string[],
@@ -379,39 +380,43 @@ export default function ProjectForm({
       {/* TABS DE IDIOMAS */}
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((lang) => (
+          {languages.map((language) => (
             <button
-              key={lang.code}
+              key={language.code}
               type="button"
-              onClick={() => setActiveTab(lang.code)}
+              onClick={() => setActiveTab(language.code)}
               className={`rounded px-4 py-2 transition-colors ${
-                activeTab === lang.code
+                activeTab === language.code
                   ? 'bg-emerald-800 text-white'
                   : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
               }`}
             >
-              {lang.name}
+              {language.name}
             </button>
           ))}
         </div>
 
-        {languages.map((lang) => (
+        {languages.map((language) => (
           <div
-            key={lang.code}
+            key={language.code}
             className={`flex flex-col gap-6 ${
-              activeTab === lang.code ? 'block' : 'hidden'
+              activeTab === language.code ? 'block' : 'hidden'
             }`}
           >
             <div className="flex flex-col gap-2">
               <label className="text-zinc-300">
-                Title ({lang.code.toUpperCase()})
+                Title ({language.code.toUpperCase()})
               </label>
               <input
                 type="text"
-                required={lang.isDefault}
-                value={translations[lang.code]?.title || ''}
-                onChange={(e) =>
-                  handleTranslationChange(lang.code, 'title', e.target.value)
+                required={language.isDefault}
+                value={translations[language.code]?.title || ''}
+                onChange={(event) =>
+                  handleTranslationChange(
+                    language.code,
+                    'title',
+                    event.target.value,
+                  )
                 }
                 disabled={isPending}
                 className="w-full rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
@@ -420,17 +425,17 @@ export default function ProjectForm({
 
             <div className="flex flex-col gap-2">
               <label className="text-zinc-300">
-                Brief Description ({lang.code.toUpperCase()})
+                Brief Description ({language.code.toUpperCase()})
               </label>
               <textarea
-                required={lang.isDefault}
+                required={language.isDefault}
                 rows={3}
-                value={translations[lang.code]?.description || ''}
-                onChange={(e) =>
+                value={translations[language.code]?.description || ''}
+                onChange={(event) =>
                   handleTranslationChange(
-                    lang.code,
+                    language.code,
                     'description',
-                    e.target.value,
+                    event.target.value,
                   )
                 }
                 disabled={isPending}
@@ -445,16 +450,16 @@ export default function ProjectForm({
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-2">
                   <label className="text-zinc-300">
-                    The Challenge ({lang.code.toUpperCase()})
+                    The Challenge ({language.code.toUpperCase()})
                   </label>
                   <textarea
                     rows={4}
-                    value={translations[lang.code]?.challenge || ''}
-                    onChange={(e) =>
+                    value={translations[language.code]?.challenge || ''}
+                    onChange={(event) =>
                       handleTranslationChange(
-                        lang.code,
+                        language.code,
                         'challenge',
-                        e.target.value,
+                        event.target.value,
                       )
                     }
                     disabled={isPending}
@@ -464,16 +469,16 @@ export default function ProjectForm({
 
                 <div className="flex flex-col gap-2">
                   <label className="text-zinc-300">
-                    The Solution ({lang.code.toUpperCase()})
+                    The Solution ({language.code.toUpperCase()})
                   </label>
                   <textarea
                     rows={4}
-                    value={translations[lang.code]?.solution || ''}
-                    onChange={(e) =>
+                    value={translations[language.code]?.solution || ''}
+                    onChange={(event) =>
                       handleTranslationChange(
-                        lang.code,
+                        language.code,
                         'solution',
-                        e.target.value,
+                        event.target.value,
                       )
                     }
                     disabled={isPending}
@@ -483,16 +488,16 @@ export default function ProjectForm({
 
                 <div className="flex flex-col gap-2">
                   <label className="text-zinc-300">
-                    Impact / Results ({lang.code.toUpperCase()})
+                    Impact / Results ({language.code.toUpperCase()})
                   </label>
                   <textarea
                     rows={3}
-                    value={translations[lang.code]?.impact || ''}
-                    onChange={(e) =>
+                    value={translations[language.code]?.impact || ''}
+                    onChange={(event) =>
                       handleTranslationChange(
-                        lang.code,
+                        language.code,
                         'impact',
-                        e.target.value,
+                        event.target.value,
                       )
                     }
                     disabled={isPending}
@@ -515,9 +520,9 @@ export default function ProjectForm({
             className="w-full rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
           >
             <option value="">Personal / Freelance (None)</option>
-            {experiences.map((exp) => (
-              <option key={exp.id} value={exp.id}>
-                {exp.company}
+            {experiences.map((experience) => (
+              <option key={experience.id} value={experience.id}>
+                {experience.company}
               </option>
             ))}
           </select>
@@ -550,33 +555,13 @@ export default function ProjectForm({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <label className="text-zinc-300">Skills & Technologies</label>
-        <div className="grid max-h-48 grid-cols-2 gap-2 overflow-y-auto rounded border border-zinc-700 bg-zinc-900 p-4 md:grid-cols-3">
-          {skills.map((skill) => {
-            // Verifica se a skill já estava associada ao projeto
-            const isChecked = initialData?.skills?.some(
-              (s) => s.skillId === skill.id,
-            )
-            return (
-              <label
-                key={skill.id}
-                className="flex items-center gap-2 text-sm text-zinc-300"
-              >
-                <input
-                  type="checkbox"
-                  name="skills"
-                  value={skill.id}
-                  defaultChecked={isChecked}
-                  disabled={isPending}
-                  className="accent-emerald-600"
-                />
-                {skill.name}
-              </label>
-            )
-          })}
-        </div>
-      </div>
+      <SkillsSelector
+        skills={skills}
+        defaultSelectedIds={
+          initialData?.skills.map((skill) => skill.skillId) ?? []
+        }
+        disabled={isPending}
+      />
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
@@ -625,7 +610,9 @@ export default function ProjectForm({
               type="url"
               placeholder="https://..."
               value={link.url}
-              onChange={(e) => handleLinkChange(index, 'url', e.target.value)}
+              onChange={(event) =>
+                handleLinkChange(index, 'url', event.target.value)
+              }
               disabled={isPending}
               required
               className="w-full rounded border border-zinc-700 bg-zinc-900 p-2 text-sm text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:w-2/3"

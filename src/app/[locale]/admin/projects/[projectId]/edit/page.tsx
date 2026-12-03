@@ -1,8 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { db } from '@/app/_lib/prisma'
-
-import ProjectForm from '../../_components/ProjectForm'
+import ProjectForm from '@/app/[locale]/admin/projects/_components/ProjectForm'
 
 interface EditProjectPageProps {
   params: Promise<{
@@ -65,8 +64,8 @@ export default async function EditProjectPage({
   return (
     <div className="container mx-auto flex min-h-screen flex-col items-center p-4 py-10">
       <ProjectForm
-        initialData={project}
         languages={languages}
+        initialData={project}
         skills={skills}
         experiences={experiences}
         initialFeedback={

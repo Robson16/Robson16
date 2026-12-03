@@ -18,6 +18,7 @@ export default async function CVPreviewPage({ params }: PageProps) {
     objectiveTitle: t('objectiveTitle'),
     summaryTitle: t('summaryTitle'),
     experienceTitle: t('experienceTitle'),
+    technologiesLabel: t('technologiesLabel'),
     educationTitle: t('educationTitle'),
     skillsTitle: t('skillsTitle'),
     languagesTitle: t('languagesTitle'),

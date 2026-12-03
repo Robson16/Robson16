@@ -108,6 +108,7 @@ async function main() {
   await prisma.$transaction(async (tx) => {
     await tx.experienceProject.deleteMany()
     await tx.projectSkill.deleteMany()
+    await tx.experienceSkill.deleteMany()
     await tx.projectLink.deleteMany()
     await tx.projectImage.deleteMany()
     await tx.projectTranslation.deleteMany()
@@ -151,6 +152,7 @@ async function main() {
     await createMany(tx.projectImage, projectImages)
     await createMany(tx.projectLink, fixture.projectLinks)
     await createMany(tx.projectSkill, fixture.projectSkills)
+    await createMany(tx.experienceSkill, fixture.experienceSkills)
     await createMany(tx.experienceProject, fixture.experienceProjects)
   })
 

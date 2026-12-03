@@ -1,8 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { db } from '@/app/_lib/prisma'
-
-import EducationForm from '../../_components/EducationForm'
+import EducationForm from '@/app/[locale]/admin/education/_components/EducationForm'
 
 interface EditEducationPageProps {
   params: Promise<{

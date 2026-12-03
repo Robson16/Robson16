@@ -13,6 +13,10 @@ interface Language {
   isDefault: boolean
 }
 
+type TranslationData = {
+  name: string
+}
+
 export type SkillWithRelations = Prisma.SkillGetPayload<{
   include: {
     translations: true
@@ -32,19 +36,19 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
 
   const initialTranslations =
     initialData?.translations?.reduce(
-      (acc: Record<string, { name: string }>, translation) => {
-        acc[translation.locale] = { name: translation.name }
-        return acc
+      (translationsByLocale: Record<string, TranslationData>, translation) => {
+        translationsByLocale[translation.locale] = { name: translation.name }
+        return translationsByLocale
       },
       {},
     ) || {}
 
   const [translations, setTranslations] =
-    useState<Record<string, { name: string }>>(initialTranslations)
+    useState<Record<string, TranslationData>>(initialTranslations)
 
   const handleTranslationChange = (locale: string, value: string) => {
-    setTranslations((prev) => ({
-      ...prev,
+    setTranslations((previousTranslations) => ({
+      ...previousTranslations,
       [locale]: { name: value },
     }))
   }
@@ -55,9 +59,9 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
     startTransition(async () => {
       setMessage(isEditing ? 'Updating skill...' : 'Saving skill...')
 
-      const formattedTranslations = languages.map((lang) => ({
-        locale: lang.code,
-        name: translations[lang.code]?.name || '',
+      const formattedTranslations = languages.map((language) => ({
+        locale: language.code,
+        name: translations[language.code]?.name || '',
       }))
 
       const data = {
@@ -145,36 +149,36 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
 
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((lang) => (
+          {languages.map((language) => (
             <button
-              key={lang.code}
+              key={language.code}
               type="button"
-              onClick={() => setActiveTab(lang.code)}
+              onClick={() => setActiveTab(language.code)}
               className={`rounded px-4 py-2 transition-colors ${
-                activeTab === lang.code
+                activeTab === language.code
                   ? 'bg-emerald-800 text-white'
                   : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
               }`}
             >
-              {lang.name}
+              {language.name}
             </button>
           ))}
         </div>
 
-        {languages.map((lang) => (
+        {languages.map((language) => (
           <div
-            key={lang.code}
-            className={`flex flex-col gap-2 ${activeTab === lang.code ? 'block' : 'hidden'}`}
+            key={language.code}
+            className={`flex flex-col gap-2 ${activeTab === language.code ? 'block' : 'hidden'}`}
           >
             <label className="text-zinc-300">
-              Skill Name ({lang.code.toUpperCase()})
+              Skill Name ({language.code.toUpperCase()})
             </label>
             <input
               type="text"
-              required={lang.isDefault}
-              value={translations[lang.code]?.name || ''}
-              onChange={(e) =>
-                handleTranslationChange(lang.code, e.target.value)
+              required={language.isDefault}
+              value={translations[language.code]?.name || ''}
+              onChange={(event) =>
+                handleTranslationChange(language.code, event.target.value)
               }
               disabled={isPending}
               placeholder="e.g., TypeScript"

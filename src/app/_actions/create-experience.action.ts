@@ -18,6 +18,7 @@ const createExperienceSchema = z.object({
       description: z.string(),
     }),
   ),
+  skillIds: z.array(z.string().trim().min(1)),
 })
 
 export type CreateExperienceInput = z.infer<typeof createExperienceSchema>
@@ -49,6 +50,13 @@ export async function createExperienceAction(data: CreateExperienceInput) {
             role: translation.role,
             description: translation.description,
           })),
+        },
+        experienceSkills: {
+          create: Array.from(new Set(validatedData.skillIds)).map(
+            (skillId) => ({
+              skillId,
+            }),
+          ),
         },
       },
     })

@@ -1,7 +1,6 @@
 import { Link } from '@/app/_i18n/navigation'
 import { db } from '@/app/_lib/prisma'
-
-import ProjectsTable from './_components/ProjectsTable'
+import ProjectsTable from '@/app/[locale]/admin/projects/_components/ProjectsTable'
 
 interface ProjectsListPageProps {
   params: Promise<{ locale: string }>

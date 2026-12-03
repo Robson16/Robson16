@@ -1,7 +1,6 @@
 import { Link } from '@/app/_i18n/navigation'
 import { db } from '@/app/_lib/prisma'
-
-import EducationTable from './_components/EducationTable'
+import EducationTable from '@/app/[locale]/admin/education/_components/EducationTable'
 
 interface EducationPageProps {
   params: Promise<{

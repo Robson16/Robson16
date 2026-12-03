@@ -1,6 +1,5 @@
 import { db } from '@/app/_lib/prisma'
-
-import EducationForm from '../_components/EducationForm'
+import EducationForm from '@/app/[locale]/admin/education/_components/EducationForm'
 
 export default async function NewEducationPage() {
   const languages = await db.language.findMany({

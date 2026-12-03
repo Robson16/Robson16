@@ -1,10 +1,9 @@
 import { redirect } from 'next/navigation'
 import { ReactNode } from 'react'
 
+import AdminSidebar from '@/app/[locale]/admin/_components/AdminSidebar'
 import { env } from '@/app/env'
 import { getAuthSession } from '@/auth'
-
-import AdminSidebar from './_components/AdminSidebar'
 
 export const dynamic = 'force-dynamic'
 

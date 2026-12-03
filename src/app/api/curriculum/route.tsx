@@ -21,6 +21,7 @@ export async function GET(request: NextRequest) {
       objectiveTitle: t('objectiveTitle'),
       summaryTitle: t('summaryTitle'),
       experienceTitle: t('experienceTitle'),
+      technologiesLabel: t('technologiesLabel'),
       educationTitle: t('educationTitle'),
       skillsTitle: t('skillsTitle'),
       languagesTitle: t('languagesTitle'),

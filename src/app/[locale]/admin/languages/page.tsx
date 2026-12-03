@@ -1,7 +1,6 @@
 import { Link } from '@/app/_i18n/navigation'
 import { db } from '@/app/_lib/prisma'
-
-import LanguagesTable from './_components/LanguagesTable'
+import LanguagesTable from '@/app/[locale]/admin/languages/_components/LanguagesTable'
 
 export default async function LanguagesPage() {
   const languages = await db.language.findMany({

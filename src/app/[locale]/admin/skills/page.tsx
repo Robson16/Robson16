@@ -1,7 +1,6 @@
 import { Link } from '@/app/_i18n/navigation'
 import { db } from '@/app/_lib/prisma'
-
-import SkillsTable from './_components/SkillsTable'
+import SkillsTable from '@/app/[locale]/admin/skills/_components/SkillsTable'
 
 interface SkillsPageProps {
   params: Promise<{

@@ -48,7 +48,7 @@ export default function ProfileForm({
   const initialTranslations =
     initialData?.translations?.reduce(
       (
-        acc: Record<
+        translationsByLocale: Record<
           string,
           {
             title: string
@@ -59,13 +59,13 @@ export default function ProfileForm({
         >,
         translation,
       ) => {
-        acc[translation.locale] = {
+        translationsByLocale[translation.locale] = {
           title: translation.title || '',
           locationName: translation.locationName,
           bio: translation.bio || '',
           objective: translation.objective || '',
         }
-        return acc
+        return translationsByLocale
       },
       {},
     ) || {}
@@ -83,10 +83,10 @@ export default function ProfileForm({
     field: 'title' | 'locationName' | 'bio' | 'objective',
     value: string,
   ) => {
-    setTranslations((prev) => ({
-      ...prev,
+    setTranslations((previousTranslations) => ({
+      ...previousTranslations,
       [locale]: {
-        ...prev[locale],
+        ...previousTranslations[locale],
         [field]: value,
       },
     }))
@@ -124,12 +124,12 @@ export default function ProfileForm({
 
       const profileId = initialData?.id || ''
 
-      const formattedTranslations = languages.map((lang) => ({
-        locale: lang.code,
-        title: translations[lang.code]?.title || '',
-        locationName: translations[lang.code]?.locationName || '',
-        bio: translations[lang.code]?.bio || '',
-        objective: translations[lang.code]?.objective || '',
+      const formattedTranslations = languages.map((language) => ({
+        locale: language.code,
+        title: translations[language.code]?.title || '',
+        locationName: translations[language.code]?.locationName || '',
+        bio: translations[language.code]?.bio || '',
+        objective: translations[language.code]?.objective || '',
       }))
 
       const data = {
@@ -257,38 +257,38 @@ export default function ProfileForm({
       {/* Traduções (Title, Localização e Bio) */}
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((lang) => (
+          {languages.map((language) => (
             <button
-              key={lang.code}
+              key={language.code}
               type="button"
-              onClick={() => setActiveTab(lang.code)}
+              onClick={() => setActiveTab(language.code)}
               className={`rounded px-4 py-2 transition-colors ${
-                activeTab === lang.code
+                activeTab === language.code
                   ? 'bg-emerald-800 text-white'
                   : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
               }`}
             >
-              {lang.name}
+              {language.name}
             </button>
           ))}
         </div>
 
-        {languages.map((lang) => (
+        {languages.map((language) => (
           <div
-            key={lang.code}
-            className={`flex flex-col gap-4 ${activeTab === lang.code ? 'block' : 'hidden'}`}
+            key={language.code}
+            className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
           >
             <div className="flex flex-col gap-2">
               <label className="text-zinc-300">
-                Title ({lang.code.toUpperCase()})
+                Title ({language.code.toUpperCase()})
               </label>
               <input
                 type="text"
-                required={lang.isDefault}
-                value={translations[lang.code]?.title || ''}
+                required={language.isDefault}
+                value={translations[language.code]?.title || ''}
                 onChange={(event) =>
                   handleTranslationChange(
-                    lang.code,
+                    language.code,
                     'title',
                     event.target.value,
                   )
@@ -299,15 +299,15 @@ export default function ProfileForm({
             </div>
             <div className="flex flex-col gap-2">
               <label className="text-zinc-300">
-                Location ({lang.code.toUpperCase()})
+                Location ({language.code.toUpperCase()})
               </label>
               <input
                 type="text"
-                required={lang.isDefault}
-                value={translations[lang.code]?.locationName || ''}
+                required={language.isDefault}
+                value={translations[language.code]?.locationName || ''}
                 onChange={(event) =>
                   handleTranslationChange(
-                    lang.code,
+                    language.code,
                     'locationName',
                     event.target.value,
                   )
@@ -318,13 +318,17 @@ export default function ProfileForm({
             </div>
             <div className="flex flex-col gap-2">
               <label className="text-zinc-300">
-                Bio ({lang.code.toUpperCase()})
+                Bio ({language.code.toUpperCase()})
               </label>
               <textarea
                 rows={4}
-                value={translations[lang.code]?.bio || ''}
+                value={translations[language.code]?.bio || ''}
                 onChange={(event) =>
-                  handleTranslationChange(lang.code, 'bio', event.target.value)
+                  handleTranslationChange(
+                    language.code,
+                    'bio',
+                    event.target.value,
+                  )
                 }
                 disabled={isPending}
                 className="resize-none rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
@@ -332,14 +336,14 @@ export default function ProfileForm({
             </div>
             <div className="flex flex-col gap-2">
               <label className="text-zinc-300">
-                Objective ({lang.code.toUpperCase()})
+                Objective ({language.code.toUpperCase()})
               </label>
               <textarea
                 rows={3}
-                value={translations[lang.code]?.objective || ''}
+                value={translations[language.code]?.objective || ''}
                 onChange={(event) =>
                   handleTranslationChange(
-                    lang.code,
+                    language.code,
                     'objective',
                     event.target.value,
                   )

@@ -1,6 +1,5 @@
 import { db } from '@/app/_lib/prisma'
-
-import ProjectForm from '../_components/ProjectForm'
+import ProjectForm from '@/app/[locale]/admin/projects/_components/ProjectForm'
 
 export default async function NewProjectPage() {
   const languages = await db.language.findMany({

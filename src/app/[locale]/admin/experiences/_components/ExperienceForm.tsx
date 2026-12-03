@@ -9,6 +9,7 @@ import { Link, useRouter } from '@/app/_i18n/navigation'
 import AdminFeedback, {
   type AdminFeedbackState,
 } from '@/app/[locale]/admin/_components/AdminFeedback'
+import SkillsSelector from '@/app/[locale]/admin/_components/SkillsSelector'
 
 interface Language {
   code: string
@@ -16,20 +17,34 @@ interface Language {
   isDefault: boolean
 }
 
+interface Item {
+  id: string
+  name?: string
+  company?: string
+}
+
 export type ExperienceWithRelations = Prisma.ExperienceGetPayload<{
   include: {
     translations: true
+    experienceSkills: true
   }
 }>
 
 interface ExperienceFormProps {
   languages: Language[]
+  experienceSkills: Item[]
   initialData?: ExperienceWithRelations
   initialFeedback?: AdminFeedbackState
 }
 
+type TranslationData = {
+  role: string
+  description: string
+}
+
 export default function ExperienceForm({
   languages,
+  experienceSkills,
   initialData,
   initialFeedback = { status: 'idle', message: '' },
 }: ExperienceFormProps) {
@@ -40,33 +55,28 @@ export default function ExperienceForm({
 
   const initialTranslations =
     initialData?.translations?.reduce(
-      (
-        acc: Record<string, { role: string; description: string }>,
-        translation,
-      ) => {
-        acc[translation.locale] = {
+      (translationsByLocale: Record<string, TranslationData>, translation) => {
+        translationsByLocale[translation.locale] = {
           role: translation.role,
           description: translation.description,
         }
-        return acc
+        return translationsByLocale
       },
       {},
     ) || {}
 
   const [translations, setTranslations] =
-    useState<Record<string, { role: string; description: string }>>(
-      initialTranslations,
-    )
+    useState<Record<string, TranslationData>>(initialTranslations)
 
   const handleTranslationChange = (
     locale: string,
     field: 'role' | 'description',
     value: string,
   ) => {
-    setTranslations((prev) => ({
-      ...prev,
+    setTranslations((previousTranslations) => ({
+      ...previousTranslations,
       [locale]: {
-        ...prev[locale],
+        ...previousTranslations[locale],
         [field]: value,
       },
     }))
@@ -81,10 +91,10 @@ export default function ExperienceForm({
         message: isEditing ? 'Updating experience...' : 'Saving experience...',
       })
 
-      const formattedTranslations = languages.map((lang) => ({
-        locale: lang.code,
-        role: translations[lang.code]?.role || '',
-        description: translations[lang.code]?.description || '',
+      const formattedTranslations = languages.map((language) => ({
+        locale: language.code,
+        role: translations[language.code]?.role || '',
+        description: translations[language.code]?.description || '',
       }))
 
       const data = {
@@ -92,6 +102,7 @@ export default function ExperienceForm({
         startDate: formData.get('startDate') as string,
         endDate: (formData.get('endDate') as string) || null,
         translations: formattedTranslations,
+        skillIds: formData.getAll('skills') as string[],
       }
 
       let result
@@ -190,37 +201,41 @@ export default function ExperienceForm({
 
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((lang) => (
+          {languages.map((language) => (
             <button
-              key={lang.code}
+              key={language.code}
               type="button"
-              onClick={() => setActiveTab(lang.code)}
+              onClick={() => setActiveTab(language.code)}
               className={`rounded px-4 py-2 transition-colors ${
-                activeTab === lang.code
+                activeTab === language.code
                   ? 'bg-emerald-800 text-white'
                   : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
               }`}
             >
-              {lang.name}
+              {language.name}
             </button>
           ))}
         </div>
 
-        {languages.map((lang) => (
+        {languages.map((language) => (
           <div
-            key={lang.code}
-            className={`flex flex-col gap-4 ${activeTab === lang.code ? 'block' : 'hidden'}`}
+            key={language.code}
+            className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
           >
             <div className="flex flex-col gap-2">
               <label className="text-zinc-300">
-                Role / Job Title ({lang.code.toUpperCase()})
+                Role / Job Title ({language.code.toUpperCase()})
               </label>
               <input
                 type="text"
-                required={lang.isDefault}
-                value={translations[lang.code]?.role || ''}
-                onChange={(e) =>
-                  handleTranslationChange(lang.code, 'role', e.target.value)
+                required={language.isDefault}
+                value={translations[language.code]?.role || ''}
+                onChange={(event) =>
+                  handleTranslationChange(
+                    language.code,
+                    'role',
+                    event.target.value,
+                  )
                 }
                 disabled={isPending}
                 className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
@@ -228,16 +243,16 @@ export default function ExperienceForm({
             </div>
             <div className="flex flex-col gap-2">
               <label className="text-zinc-300">
-                Description & Responsibilities ({lang.code.toUpperCase()})
+                Description & Responsibilities ({language.code.toUpperCase()})
               </label>
               <textarea
                 rows={4}
-                value={translations[lang.code]?.description || ''}
-                onChange={(e) =>
+                value={translations[language.code]?.description || ''}
+                onChange={(event) =>
                   handleTranslationChange(
-                    lang.code,
+                    language.code,
                     'description',
-                    e.target.value,
+                    event.target.value,
                   )
                 }
                 disabled={isPending}
@@ -247,6 +262,16 @@ export default function ExperienceForm({
           </div>
         ))}
       </div>
+
+      <SkillsSelector
+        skills={experienceSkills}
+        defaultSelectedIds={
+          initialData?.experienceSkills.map(
+            (experienceSkill) => experienceSkill.skillId,
+          ) ?? []
+        }
+        disabled={isPending}
+      />
 
       <button
         type="submit"

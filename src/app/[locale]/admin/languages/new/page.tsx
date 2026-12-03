@@ -1,4 +1,4 @@
-import LanguageForm from '../_components/LanguageForm'
+import LanguageForm from '@/app/[locale]/admin/languages/_components/LanguageForm'
 
 export default function NewLanguagePage() {
   return (
