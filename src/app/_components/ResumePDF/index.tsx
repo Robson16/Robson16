@@ -2,6 +2,7 @@ import { Document, Font, Link, Page, Text, View } from '@react-pdf/renderer'
 
 import { getCurriculumData } from '@/app/_actions/get-curriculum-data.action'
 import { formatMonthYear } from '@/app/_utils/format-date'
+import { formatPhone } from '@/app/_utils/format-phone'
 import { getLanguageLevelLabel } from '@/app/_utils/get-language-level-label'
 
 import { styles } from './styles'
@@ -12,6 +13,7 @@ type CurriculumDataType = Awaited<ReturnType<typeof getCurriculumData>>
 
 interface ResumePDFProps {
   locale: string
+  siteUrl: string
   data: CurriculumDataType
   dictionary: {
     objectiveTitle: string
@@ -32,6 +34,7 @@ const companyTranslations: Record<string, string> = {
 
 export default function ResumePDF({
   locale,
+  siteUrl,
   data,
   dictionary,
 }: ResumePDFProps) {
@@ -61,7 +64,13 @@ export default function ResumePDF({
             >
               <Text>{profile.email} |</Text>
             </Link>
-            <Text>{profile.phone} |</Text>
+            <Link
+              src={siteUrl}
+              style={{ color: '#111827', textDecoration: 'none' }}
+            >
+              <Text>{siteUrl.replace(/^https?:\/\//, '')} |</Text>
+            </Link>
+            <Text>{formatPhone(profile.phone)} |</Text>
             {socialLinks.map((link, index) => (
               <Link
                 key={link.id}
@@ -130,7 +139,12 @@ export default function ResumePDF({
                 .map((language) => {
                   const name = language.translations[0]?.name
                   if (!name) return null
-                  return `${name} (${getLanguageLevelLabel(language.level, locale)})`
+                  const levelLabel = getLanguageLevelLabel(
+                    language.level,
+                    locale,
+                    language.isNative,
+                  )
+                  return `${name} (${levelLabel})`
                 })
                 .filter(Boolean)
                 .join(' • ')}

@@ -7,6 +7,7 @@ import { createElement, ReactElement } from 'react'
 
 import { getCurriculumData } from '@/app/_actions/get-curriculum-data.action'
 import ResumePDF from '@/app/_components/ResumePDF'
+import { env } from '@/app/env'
 
 export async function GET(request: NextRequest) {
   try {
@@ -31,6 +32,7 @@ export async function GET(request: NextRequest) {
     const pdfStream = await renderToStream(
       createElement(ResumePDF, {
         locale,
+        siteUrl: env.SITE_URL ?? 'http://localhost:3000',
         data,
         dictionary,
       }) as unknown as ReactElement<DocumentProps>,

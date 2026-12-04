@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 
 import { getCurriculumData } from '@/app/_actions/get-curriculum-data.action'
 import ResumePDFPreview from '@/app/_components/ResumePDF/Preview'
+import { env } from '@/app/env'
 
 interface PageProps {
   params: Promise<{ locale: string }>
@@ -25,6 +26,11 @@ export default async function CVPreviewPage({ params }: PageProps) {
   }
 
   return (
-    <ResumePDFPreview locale={locale} data={data} dictionary={dictionary} />
+    <ResumePDFPreview
+      locale={locale}
+      siteUrl={env.SITE_URL ?? 'http://localhost:3000'}
+      data={data}
+      dictionary={dictionary}
+    />
   )
 }
