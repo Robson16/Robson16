@@ -48,6 +48,7 @@ export default function SpokenLanguageForm({
   })
   const [editingId, setEditingId] = useState<string | null>(null)
   const [level, setLevel] = useState<SpokenLanguageLevel>('B1')
+  const [isNative, setIsNative] = useState(false)
   const [order, setOrder] = useState(0)
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
   const [translations, setTranslations] = useState<
@@ -57,6 +58,7 @@ export default function SpokenLanguageForm({
   const handleEdit = (language: SpokenLanguageWithTranslations) => {
     setEditingId(language.id)
     setLevel(language.level)
+    setIsNative(language.isNative)
     setOrder(language.order)
     setTranslations(
       language.translations.reduce(
@@ -78,6 +80,7 @@ export default function SpokenLanguageForm({
   const handleCleanForm = () => {
     setEditingId(null)
     setLevel('B1')
+    setIsNative(false)
     setOrder(0)
     setTranslations({})
     setFeedback({ status: 'idle', message: '' })
@@ -89,6 +92,7 @@ export default function SpokenLanguageForm({
 
       const data = {
         level,
+        isNative,
         order,
         translations: languages.map((language) => ({
           locale: language.code,
@@ -162,7 +166,11 @@ export default function SpokenLanguageForm({
                   {translation?.name || 'Untitled'}
                 </p>
                 <p className="text-sm text-zinc-400">
-                  {getLanguageLevelLabel(language.level, locale)}
+                  {getLanguageLevelLabel(
+                    language.level,
+                    locale,
+                    language.isNative,
+                  )}
                 </p>
               </div>
               <div className="flex gap-2">
@@ -221,6 +229,17 @@ export default function SpokenLanguageForm({
           />
         </div>
       </div>
+
+      <label className="flex items-center gap-2 text-zinc-300">
+        <input
+          type="checkbox"
+          checked={isNative}
+          onChange={(event) => setIsNative(event.target.checked)}
+          disabled={isPending}
+          className="size-4 accent-emerald-600"
+        />
+        Native language
+      </label>
 
       <div className="flex gap-2 border-b border-zinc-700 pb-2">
         {languages.map((language) => (

@@ -307,6 +307,7 @@ enum SpokenLanguageLevel {
 model SpokenLanguage {
   id        String              @id @default(uuid())
   level     SpokenLanguageLevel
+  isNative  Boolean             @default(false)
   order     Int                 @default(0)
   createdAt DateTime            @default(now())
   updatedAt DateTime            @updatedAt

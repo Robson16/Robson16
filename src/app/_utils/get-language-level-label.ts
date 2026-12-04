@@ -33,7 +33,9 @@ export const LANGUAGE_LEVEL_LABELS: Record<
 export function getLanguageLevelLabel(
   level: SpokenLanguageLevel,
   locale: string,
+  isNative = false,
 ): string {
   const lang = locale === 'pt' ? 'pt' : 'en'
+  if (isNative) return lang === 'pt' ? 'Nativo' : 'Native'
   return LANGUAGE_LEVEL_LABELS[level][lang]
 }
