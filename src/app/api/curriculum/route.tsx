@@ -7,6 +7,7 @@ import { createElement, ReactElement } from 'react'
 
 import { getCurriculumData } from '@/app/_actions/get-curriculum-data.action'
 import ResumePDF from '@/app/_components/ResumePDF'
+import { getPublicSiteUrl } from '@/app/_utils/get-public-site-url'
 import { env } from '@/app/env'
 
 export async function GET(request: NextRequest) {
@@ -26,13 +27,28 @@ export async function GET(request: NextRequest) {
       educationTitle: t('educationTitle'),
       skillsTitle: t('skillsTitle'),
       languagesTitle: t('languagesTitle'),
+      projectsTitle: t('projectsTitle'),
+      certificationsTitle: t('certificationsTitle'),
+      previousExperienceTitle: t('previousExperienceTitle'),
+      portfolioLabel: t('portfolioLabel'),
+      workloadHoursSuffix: t('workloadHoursSuffix'),
+      compactExperienceDescriptions: {
+        web_2017_2020: t('compactExperienceDescriptions.web_2017_2020'),
+        it_2009_2017: t('compactExperienceDescriptions.it_2009_2017'),
+      },
+      skillCategories: {
+        frontend: t('skillCategories.frontend'),
+        backend: t('skillCategories.backend'),
+        data: t('skillCategories.data'),
+        devops: t('skillCategories.devops'),
+      },
     }
 
     // Renderiza o componente <ResumePDF /> transformando-o num Stream de dados (Node.js)
     const pdfStream = await renderToStream(
       createElement(ResumePDF, {
         locale,
-        siteUrl: env.SITE_URL ?? 'http://localhost:3000',
+        siteUrl: getPublicSiteUrl(env.SITE_URL),
         data,
         dictionary,
       }) as unknown as ReactElement<DocumentProps>,

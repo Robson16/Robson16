@@ -2,29 +2,20 @@
 
 import { db } from '@/app/_lib/prisma'
 
+const skillCategoryOrder = ['frontend', 'backend', 'data', 'devops'] as const
+
 export async function getCurriculumData(locale: string) {
   const [
     profile,
-    features,
     socialLinks,
     experiences,
     educations,
     skills,
     spokenLanguages,
+    projects,
+    certifications,
   ] = await Promise.all([
     db.profile.findFirstOrThrow({
-      include: {
-        translations: {
-          where: {
-            locale,
-          },
-        },
-      },
-    }),
-    db.feature.findMany({
-      orderBy: {
-        order: 'asc',
-      },
       include: {
         translations: {
           where: {
@@ -39,30 +30,24 @@ export async function getCurriculumData(locale: string) {
       },
     }),
     db.experience.findMany({
+      where: {
+        resumeVisibility: {
+          in: ['FULL', 'COMPACT'],
+        },
+      },
+      orderBy: [
+        {
+          endDate: {
+            sort: 'desc',
+            nulls: 'first',
+          },
+        },
+        { startDate: 'desc' },
+      ],
       include: {
         translations: {
           where: {
-            locale,
-          },
-        },
-        experienceSkills: {
-          where: {
-            skill: {
-              NOT: {
-                category: 'Professional',
-              },
-            },
-          },
-          include: {
-            skill: {
-              include: {
-                translations: {
-                  where: {
-                    locale,
-                  },
-                },
-              },
-            },
+            OR: [{ locale }, { language: { isDefault: true } }],
           },
         },
       },
@@ -81,8 +66,9 @@ export async function getCurriculumData(locale: string) {
     }),
     db.skill.findMany({
       where: {
-        NOT: {
-          category: 'Professional',
+        showInResume: true,
+        category: {
+          in: [...skillCategoryOrder],
         },
       },
       include: {
@@ -91,6 +77,9 @@ export async function getCurriculumData(locale: string) {
             locale,
           },
         },
+      },
+      orderBy: {
+        category: 'asc',
       },
     }),
     db.spokenLanguage.findMany({
@@ -105,36 +94,59 @@ export async function getCurriculumData(locale: string) {
         order: 'asc',
       },
     }),
+    db.project.findMany({
+      where: {
+        showInResume: true,
+      },
+      orderBy: {
+        resumeOrder: 'asc',
+      },
+      include: {
+        translations: {
+          where: {
+            locale,
+          },
+        },
+        links: true,
+      },
+    }),
+    db.certification.findMany({
+      where: {
+        showInResume: true,
+      },
+      orderBy: {
+        order: 'asc',
+      },
+      include: {
+        translations: {
+          where: {
+            locale,
+          },
+        },
+      },
+    }),
   ])
 
-  experiences.sort((a, b) => {
-    if (!a.endDate && b.endDate) return -1
-    if (a.endDate && !b.endDate) return 1
-    return new Date(b.startDate).getTime() - new Date(a.startDate).getTime()
-  })
-
-  const formattedExperiences = experiences.map((exp) => ({
-    ...exp,
-    experienceSkills: [...exp.experienceSkills].sort((a, b) => {
-      const nameA = a.skill.translations[0]?.name || ''
-      const nameB = b.skill.translations[0]?.name || ''
-      return nameA.localeCompare(nameB, locale)
-    }),
+  const skillGroups = skillCategoryOrder.map((category) => ({
+    category,
+    skills: skills
+      .filter((skill) => skill.category === category)
+      .sort((a, b) =>
+        (a.translations[0]?.name || '').localeCompare(
+          b.translations[0]?.name || '',
+          locale,
+        ),
+      ),
   }))
-
-  const sortedSkills = skills.sort((a, b) => {
-    const nameA = a.translations[0]?.name || ''
-    const nameB = b.translations[0]?.name || ''
-    return nameA.localeCompare(nameB, locale)
-  })
 
   return {
     profile,
-    features,
     socialLinks,
-    experiences: formattedExperiences,
+    experiences,
     educations,
-    skills: sortedSkills,
+    skillGroups,
     spokenLanguages,
+    projects,
+    certifications,
   }
 }

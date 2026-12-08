@@ -55,9 +55,24 @@
     "summaryTitle": "Resumo Profissional",
     "experienceTitle": "Experiência Profissional",
     "technologiesLabel": "Tecnologias",
-    "educationTitle": "Formação Acadêmica e Cursos",
+    "educationTitle": "Formação Acadêmica",
     "skillsTitle": "Competências Técnicas",
-    "languagesTitle": "Idiomas"
+    "languagesTitle": "Idiomas",
+    "projectsTitle": "Projetos Técnicos em Destaque",
+    "certificationsTitle": "Certificações e Cursos Relevantes",
+    "previousExperienceTitle": "Experiências Anteriores em Desenvolvimento Web, Sistemas e TI",
+    "portfolioLabel": "Portfólio",
+    "workloadHoursSuffix": "h",
+    "compactExperienceDescriptions": {
+      "web_2017_2020": "Desenvolvimento web e de sistemas com PHP, HTML5, CSS3/SASS e JavaScript; automação de build com Gulp/Webpack, SEO e levantamento de requisitos.",
+      "it_2009_2017": "Suporte N1/N2, administração de redes, projetos de rollout, migração de dados e sustentação de sistemas comerciais e ERPs."
+    },
+    "skillCategories": {
+      "frontend": "Front-End",
+      "backend": "Back-End & APIs",
+      "data": "Dados & Arquitetura",
+      "devops": "DevOps & Testes"
+    }
   },
   "Features": {
     "title": "O que faço"
@@ -85,6 +100,7 @@
     "commitTimelineTitle": "Últimos Commits no",
     "technologies": "Tecnologias Utilizadas",
     "relatedExperience": "Experiência Relacionada",
+    "companyNotSpecified": "Empresa não informada",
     "developedAt": "Data de Desenvolvimento",
     "present": "Atual",
     "links": {

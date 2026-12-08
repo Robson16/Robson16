@@ -55,12 +55,13 @@ const getProject = cache(async (slug: string, locale: string) => {
           experience: {
             select: {
               id: true,
-              company: true,
               startDate: true,
               endDate: true,
               translations: {
-                where: { locale },
-                select: { role: true },
+                where: {
+                  OR: [{ locale }, { language: { isDefault: true } }],
+                },
+                select: { locale: true, companyName: true, role: true },
               },
             },
           },
@@ -273,16 +274,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         month: 'short',
                         year: 'numeric',
                       })
+                      const experienceTranslation =
+                        experience.translations.find(
+                          (translation) => translation.locale === locale,
+                        ) || experience.translations[0]
+                      const companyName =
+                        experienceTranslation?.companyName ||
+                        experience.translations.find(
+                          (translation) => translation.companyName,
+                        )?.companyName
 
                       return (
                         <li key={experience.id}>
-                          {experience.translations[0] && (
+                          {experienceTranslation && (
                             <p className="font-medium text-white">
-                              {experience.translations[0].role}
+                              {experienceTranslation.role}
                             </p>
                           )}
                           <p className="text-sm text-zinc-300">
-                            {experience.company}
+                            {companyName || t('companyNotSpecified')}
                           </p>
                           <p className="mt-1 text-xs text-zinc-500">
                             {dateFormatter.format(experience.startDate)}

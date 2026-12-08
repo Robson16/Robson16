@@ -55,9 +55,24 @@
     "summaryTitle": "Professional Summary",
     "experienceTitle": "Professional Experience",
     "technologiesLabel": "Technologies",
-    "educationTitle": "Academic Background and Courses",
+    "educationTitle": "Academic Background",
     "skillsTitle": "Technical Skills",
-    "languagesTitle": "Languages"
+    "languagesTitle": "Languages",
+    "projectsTitle": "Featured Technical Projects",
+    "certificationsTitle": "Relevant Certifications & Courses",
+    "previousExperienceTitle": "Prior Experience in Web Development, Systems & IT",
+    "portfolioLabel": "Portfolio",
+    "workloadHoursSuffix": "hrs",
+    "compactExperienceDescriptions": {
+      "web_2017_2020": "Web and systems development with PHP, HTML5, CSS3/SASS and JavaScript; build automation with Gulp/Webpack, SEO, and requirements gathering.",
+      "it_2009_2017": "N1/N2 support, network administration, rollout projects, data migration, and support for business systems and ERPs."
+    },
+    "skillCategories": {
+      "frontend": "Front-End",
+      "backend": "Back-End & APIs",
+      "data": "Data & Architecture",
+      "devops": "DevOps & Testing"
+    }
   },
   "Features": {
     "title": "What I do"
@@ -85,6 +100,7 @@
     "commitTimelineTitle": "Latest Commits on",
     "technologies": "Technologies Used",
     "relatedExperience": "Related Experience",
+    "companyNotSpecified": "Company not specified",
     "developedAt": "Development Date",
     "present": "Present",
     "links": {
