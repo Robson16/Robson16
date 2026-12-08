@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react'
 
-import { deleteSkillAction } from '@/app/_actions/delete-skill.action'
+import { deleteSkillAction } from '@/app/_actions/skills/delete-skill.action'
 import { Link } from '@/app/_i18n/navigation'
 
 interface SkillData {

@@ -5,9 +5,9 @@ import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
-import { getPaginatedProjects } from '@/app/_actions/get-paginated-projects.action'
 import PortfolioThumb from '@/app/_components/PortfolioThumb'
 import useMasonry from '@/app/_hooks/useMasonry'
+import { getPaginatedProjects } from '@/app/_queries/get-paginated-projects.query'
 import type { ProjectWithRelations } from '@/app/_types/project'
 
 interface PortfolioSectionProps {

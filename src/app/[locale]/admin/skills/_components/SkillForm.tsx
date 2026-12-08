@@ -3,8 +3,8 @@
 import { Prisma } from '@prisma/client'
 import { useState, useTransition } from 'react'
 
-import { createSkillAction } from '@/app/_actions/create-skill.action'
-import { updateSkillAction } from '@/app/_actions/update-skill.action'
+import { createSkillAction } from '@/app/_actions/skills/create-skill.action'
+import { updateSkillAction } from '@/app/_actions/skills/update-skill.action'
 import { Link, useRouter } from '@/app/_i18n/navigation'
 
 interface Language {

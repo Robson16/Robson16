@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react'
 
-import { deleteLanguageAction } from '@/app/_actions/delete-language.action'
+import { deleteLanguageAction } from '@/app/_actions/languages/delete-language.action'
 import { Link } from '@/app/_i18n/navigation'
 
 interface LanguageData {

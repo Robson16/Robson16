@@ -1,6 +1,5 @@
 import { setRequestLocale } from 'next-intl/server'
 
-import { getHomeData } from '@/app/_actions/get-home-data.action'
 import AboutSection from '@/app/_components/AboutSection'
 import ContactSection from '@/app/_components/ContactSection'
 import FeaturedProjectsSection from '@/app/_components/FeaturedProjectsSection'
@@ -8,6 +7,7 @@ import FeaturesSection from '@/app/_components/FeaturesSection'
 import Header from '@/app/_components/Header'
 import HeroSection from '@/app/_components/HeroSection'
 import PortfolioSection from '@/app/_components/PortfolioSection'
+import { getHomeData } from '@/app/_queries/get-home-data.query'
 
 interface PageProps {
   params: Promise<{ locale: string }>

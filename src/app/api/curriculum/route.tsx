@@ -5,8 +5,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getTranslations } from 'next-intl/server'
 import { createElement, ReactElement } from 'react'
 
-import { getCurriculumData } from '@/app/_actions/get-curriculum-data.action'
 import ResumePDF from '@/app/_components/ResumePDF'
+import { getCurriculumData } from '@/app/_queries/get-curriculum-data.query'
 import { getPublicSiteUrl } from '@/app/_utils/get-public-site-url'
 import { env } from '@/app/env'
 

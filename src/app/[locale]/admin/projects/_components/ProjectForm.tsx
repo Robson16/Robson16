@@ -5,9 +5,9 @@ import Image from 'next/image'
 import { useState, useTransition } from 'react'
 import { FaArrowLeft, FaEye, FaStar } from 'react-icons/fa'
 
-import { createProjectAction } from '@/app/_actions/create-project.action'
-import { updateProjectAction } from '@/app/_actions/update-project.action'
-import { uploadImageAction } from '@/app/_actions/upload-image.action'
+import { createProjectAction } from '@/app/_actions/projects/create-project.action'
+import { updateProjectAction } from '@/app/_actions/projects/update-project.action'
+import { uploadImageAction } from '@/app/_actions/uploads/upload-image.action'
 import { Link, useRouter } from '@/app/_i18n/navigation'
 import { getProjectLinkLabel } from '@/app/_utils/get-project-link-label'
 import AdminFeedback, {

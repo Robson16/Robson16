@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react'
 
-import { deleteExperienceAction } from '@/app/_actions/delete-experience.action'
+import { deleteExperienceAction } from '@/app/_actions/experiences/delete-experience.action'
 import { Link } from '@/app/_i18n/navigation'
 import { formatDate } from '@/app/_utils/format-date'
 

@@ -4,9 +4,9 @@ import { Prisma, type SpokenLanguageLevel } from '@prisma/client'
 import { useLocale } from 'next-intl'
 import { useState, useTransition } from 'react'
 
-import { createSpokenLanguageAction } from '@/app/_actions/create-spoken-language.action'
-import { deleteSpokenLanguageAction } from '@/app/_actions/delete-spoken-language.action'
-import { updateSpokenLanguageAction } from '@/app/_actions/update-spoken-language.action'
+import { createSpokenLanguageAction } from '@/app/_actions/spoken-languages/create-spoken-language.action'
+import { deleteSpokenLanguageAction } from '@/app/_actions/spoken-languages/delete-spoken-language.action'
+import { updateSpokenLanguageAction } from '@/app/_actions/spoken-languages/update-spoken-language.action'
 import { useRouter } from '@/app/_i18n/navigation'
 import {
   getLanguageLevelLabel,

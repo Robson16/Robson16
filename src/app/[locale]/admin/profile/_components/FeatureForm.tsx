@@ -3,9 +3,9 @@
 import { Prisma } from '@prisma/client'
 import { useState, useTransition } from 'react'
 
-import { createFeatureAction } from '@/app/_actions/create-feature.action'
-import { deleteFeatureAction } from '@/app/_actions/delete-feature.action'
-import { updateFeatureAction } from '@/app/_actions/update-feature.action'
+import { createFeatureAction } from '@/app/_actions/features/create-feature.action'
+import { deleteFeatureAction } from '@/app/_actions/features/delete-feature.action'
+import { updateFeatureAction } from '@/app/_actions/features/update-feature.action'
 import { useRouter } from '@/app/_i18n/navigation'
 import AdminFeedback, {
   type AdminFeedbackState,

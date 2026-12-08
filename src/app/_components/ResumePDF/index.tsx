@@ -1,6 +1,6 @@
 import { Document, Font, Link, Page, Text, View } from '@react-pdf/renderer'
 
-import { getCurriculumData } from '@/app/_actions/get-curriculum-data.action'
+import { getCurriculumData } from '@/app/_queries/get-curriculum-data.query'
 import { formatPhone } from '@/app/_utils/format-phone'
 import { getLanguageLevelLabel } from '@/app/_utils/get-language-level-label'
 import { getPublicSiteUrl } from '@/app/_utils/get-public-site-url'
@@ -86,8 +86,9 @@ function getExperienceTranslation(
   locale: string,
 ) {
   return (
-    experience.translations.find((translation) => translation.locale === locale) ??
-    experience.translations[0]
+    experience.translations.find(
+      (translation) => translation.locale === locale,
+    ) ?? experience.translations[0]
   )
 }
 
@@ -387,9 +388,7 @@ export default function ResumePDF({
                 style={styles.experienceGroup}
               >
                 <View style={styles.itemHeader}>
-                  <Text style={styles.companyTitle}>
-                    {group.company}
-                  </Text>
+                  <Text style={styles.companyTitle}>{group.company}</Text>
                 </View>
                 {group.experiences.map((experience) => {
                   const translation = getExperienceTranslation(

@@ -3,8 +3,8 @@
 import { Prisma } from '@prisma/client'
 import { useState, useTransition } from 'react'
 
-import { createLanguageAction } from '@/app/_actions/create-language.action'
-import { updateLanguageAction } from '@/app/_actions/update-language.action'
+import { createLanguageAction } from '@/app/_actions/languages/create-language.action'
+import { updateLanguageAction } from '@/app/_actions/languages/update-language.action'
 import { Link, useRouter } from '@/app/_i18n/navigation'
 
 interface LanguageFormProps {

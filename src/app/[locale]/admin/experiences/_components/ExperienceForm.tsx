@@ -3,8 +3,8 @@
 import { Prisma } from '@prisma/client'
 import { useState, useTransition } from 'react'
 
-import { createExperienceAction } from '@/app/_actions/create-experience.action'
-import { updateExperienceAction } from '@/app/_actions/update-experience.action'
+import { createExperienceAction } from '@/app/_actions/experiences/create-experience.action'
+import { updateExperienceAction } from '@/app/_actions/experiences/update-experience.action'
 import { Link, useRouter } from '@/app/_i18n/navigation'
 import AdminFeedback, {
   type AdminFeedbackState,

@@ -3,8 +3,8 @@
 import { Prisma } from '@prisma/client'
 import { useState, useTransition } from 'react'
 
-import { createEducationAction } from '@/app/_actions/create-education.action'
-import { updateEducationAction } from '@/app/_actions/update-education.action'
+import { createEducationAction } from '@/app/_actions/educations/create-education.action'
+import { updateEducationAction } from '@/app/_actions/educations/update-education.action'
 import { Link, useRouter } from '@/app/_i18n/navigation'
 import AdminFeedback, {
   type AdminFeedbackState,

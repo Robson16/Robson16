@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 
-import { getCurriculumData } from '@/app/_actions/get-curriculum-data.action'
 import ResumePDFPreview from '@/app/_components/ResumePDF/Preview'
+import { getCurriculumData } from '@/app/_queries/get-curriculum-data.query'
 import { getPublicSiteUrl } from '@/app/_utils/get-public-site-url'
 import { env } from '@/app/env'
 

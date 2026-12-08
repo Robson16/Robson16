@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react'
 
-import { deleteEducationAction } from '@/app/_actions/delete-education.action'
+import { deleteEducationAction } from '@/app/_actions/educations/delete-education.action'
 import { Link } from '@/app/_i18n/navigation'
 import { formatDate } from '@/app/_utils/format-date'
 

@@ -4,8 +4,8 @@ import { Prisma } from '@prisma/client'
 import Image from 'next/image'
 import { useRef, useState, useTransition } from 'react'
 
-import { updateProfileAction } from '@/app/_actions/update-profile.action'
-import { uploadImageAction } from '@/app/_actions/upload-image.action'
+import { updateProfileAction } from '@/app/_actions/profile/update-profile.action'
+import { uploadImageAction } from '@/app/_actions/uploads/upload-image.action'
 import { useRouter } from '@/app/_i18n/navigation'
 import AdminFeedback, {
   type AdminFeedbackState,
