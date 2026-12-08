@@ -1,15 +1,18 @@
 'use client'
 
+import { SkillCategory } from '@prisma/client'
 import { useState, useTransition } from 'react'
 
 import { deleteSkillAction } from '@/app/_actions/skills/delete-skill.action'
 import { Link } from '@/app/_i18n/navigation'
+import { getSkillCategoryLabel } from '@/app/_utils/get-skill-category-label'
 
 interface SkillData {
   id: string
   name: string
-  category: string
-  icon: string
+  category: SkillCategory
+  icon: string | null
+  showInResume: boolean
   projectsCount: number
 }
 
@@ -57,6 +60,9 @@ export default function SkillsTable({ skills }: SkillsTableProps) {
             <th scope="col" className="px-6 py-4">
               Used In
             </th>
+            <th scope="col" className="px-6 py-4">
+              On ATS CV
+            </th>
             <th scope="col" className="px-6 py-4 text-right">
               Actions
             </th>
@@ -65,7 +71,7 @@ export default function SkillsTable({ skills }: SkillsTableProps) {
         <tbody className="divide-y divide-zinc-800">
           {skills.length === 0 ? (
             <tr>
-              <td colSpan={4} className="px-6 py-8 text-center text-zinc-500">
+              <td colSpan={5} className="px-6 py-8 text-center text-zinc-500">
                 No skills found. Create your first one!
               </td>
             </tr>
@@ -78,19 +84,29 @@ export default function SkillsTable({ skills }: SkillsTableProps) {
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="flex items-center gap-3">
                     <span className="flex size-8 items-center justify-center rounded bg-zinc-800 text-zinc-400">
-                      {/* Futuramente podemos renderizar o ícone real aqui, por enquanto mostramos o nome da classe/texto */}
-                      {skill.icon.slice(0, 2)}
+                      {(skill.icon || skill.name).slice(0, 2)}
                     </span>
                     <span className="font-medium text-zinc-100">
                       {skill.name}
                     </span>
                   </div>
                 </td>
-                <td className="px-6 py-4 text-zinc-400 capitalize">
-                  {skill.category}
+                <td className="px-6 py-4 text-zinc-400">
+                  {getSkillCategoryLabel(skill.category)}
                 </td>
                 <td className="px-6 py-4 text-zinc-400">
                   {skill.projectsCount} project(s)
+                </td>
+                <td className="px-6 py-4 text-sm">
+                  {skill.showInResume ? (
+                    <span className="rounded-full bg-emerald-900/50 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
+                      In Resume
+                    </span>
+                  ) : (
+                    <span className="rounded-full bg-zinc-700/50 px-2.5 py-0.5 text-xs font-medium text-zinc-400">
+                      Hidden
+                    </span>
+                  )}
                 </td>
                 <td className="px-6 py-4 text-right">
                   <div className="flex justify-end gap-3">

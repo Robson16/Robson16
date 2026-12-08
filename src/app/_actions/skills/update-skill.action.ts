@@ -1,5 +1,6 @@
 'use server'
 
+import { SkillCategory } from '@prisma/client'
 import { z } from 'zod'
 
 import { isAdminSession } from '@/app/_lib/admin-auth'
@@ -8,8 +9,9 @@ import { revalidatePortfolioCache } from '@/app/_lib/revalidate-portfolio'
 import { validateTranslations } from '@/app/_utils/validate-translations'
 
 const updateSkillSchema = z.object({
-  icon: z.string(),
-  category: z.string().trim().min(1),
+  icon: z.string().trim().nullable().optional(),
+  category: z.enum(SkillCategory).default(SkillCategory.FRONTEND),
+  showInResume: z.boolean().default(true),
   translations: z.array(
     z.object({
       locale: z.string().trim().min(1),
@@ -39,8 +41,9 @@ export async function updateSkillAction(id: string, data: UpdateSkillInput) {
     await db.skill.update({
       where: { id: validatedId },
       data: {
-        icon: validatedData.icon,
+        icon: validatedData.icon || null,
         category: validatedData.category,
+        showInResume: validatedData.showInResume,
         translations: {
           deleteMany: { skillId: validatedId },
           create: validatedData.translations.map((translation) => ({

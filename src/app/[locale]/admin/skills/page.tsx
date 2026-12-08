@@ -31,6 +31,7 @@ export default async function SkillsPage({ params }: SkillsPageProps) {
       name: translation?.name || 'No name',
       category: skill.category || 'Uncategorized',
       icon: skill.icon || '',
+      showInResume: skill.showInResume,
       projectsCount: skill.projects.length,
     }
   })

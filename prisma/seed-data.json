@@ -283,111 +283,111 @@
     {
       "id": "068024f2-1272-4b41-8d1a-bce8819a80c9",
       "icon": "SiVitest",
-      "category": "devops",
+      "category": "DEVOPS",
       "createdAt": "2026-10-08T18:57:10.772Z",
       "updatedAt": "2026-10-08T18:57:10.772Z",
       "showInResume": true
     },
     {
       "id": "0a4543eb-b6a7-484f-b344-e3bb5bfcdd61",
-      "icon": null,
-      "category": "devops",
+      "icon": "SiBabel",
+      "category": "DEVOPS",
       "createdAt": "2026-09-24T04:26:43.689Z",
       "updatedAt": "2026-09-24T04:26:43.689Z",
       "showInResume": true
     },
     {
       "id": "0d04a3ee-f73e-48ef-abbd-7c7527e6fe32",
-      "icon": null,
-      "category": "soft",
+      "icon": "FaDiagramProject",
+      "category": "SOFT",
       "createdAt": "2026-09-24T04:26:27.009Z",
       "updatedAt": "2026-09-24T04:26:27.009Z",
       "showInResume": false
     },
     {
       "id": "14854d89-5348-46bb-a6a4-4924072a79c9",
-      "icon": null,
-      "category": "devops",
+      "icon": "SiGulp",
+      "category": "DEVOPS",
       "createdAt": "2026-09-24T04:26:46.501Z",
       "updatedAt": "2026-09-24T04:26:46.501Z",
       "showInResume": true
     },
     {
       "id": "175a7504-cd96-4fc8-aed8-0a40c5892101",
-      "icon": null,
-      "category": "soft",
+      "icon": "FaPeopleGroup",
+      "category": "SOFT",
       "createdAt": "2026-09-24T04:26:26.350Z",
       "updatedAt": "2026-09-24T04:26:26.350Z",
       "showInResume": false
     },
     {
       "id": "18e55667-296c-4a84-9790-ee4e23d34696",
-      "icon": null,
-      "category": "frontend",
+      "icon": "FaMicrophone",
+      "category": "FRONTEND",
       "createdAt": "2026-09-24T04:27:19.424Z",
       "updatedAt": "2026-09-24T04:27:19.424Z",
       "showInResume": false
     },
     {
       "id": "2b562403-b51b-4e13-bfd7-ac0809d9e92d",
-      "icon": null,
-      "category": "backend",
+      "icon": "SiPhp",
+      "category": "BACKEND",
       "createdAt": "2026-09-24T04:26:22.967Z",
       "updatedAt": "2026-09-24T04:26:22.967Z",
       "showInResume": true
     },
     {
       "id": "340a4802-f4d3-4237-b577-fc370920d7a5",
-      "icon": null,
-      "category": "soft",
+      "icon": "FaBookOpen",
+      "category": "SOFT",
       "createdAt": "2026-09-24T04:26:27.672Z",
       "updatedAt": "2026-09-24T04:26:27.672Z",
       "showInResume": false
     },
     {
       "id": "3674b17b-0184-4fb6-8348-a86e199daaa5",
-      "icon": null,
-      "category": "backend",
+      "icon": "SiWordpress",
+      "category": "BACKEND",
       "createdAt": "2026-09-24T04:26:24.193Z",
       "updatedAt": "2026-09-24T04:26:24.193Z",
       "showInResume": true
     },
     {
       "id": "4b1868e1-b6a9-4d50-a897-fb797c72478e",
-      "icon": null,
-      "category": "frontend",
+      "icon": "SiTailwindcss",
+      "category": "FRONTEND",
       "createdAt": "2026-09-24T04:27:18.457Z",
       "updatedAt": "2026-09-24T04:27:18.457Z",
       "showInResume": true
     },
     {
       "id": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee",
-      "icon": null,
-      "category": "frontend",
+      "icon": "SiReact",
+      "category": "FRONTEND",
       "createdAt": "2026-09-24T04:26:54.629Z",
       "updatedAt": "2026-09-24T04:26:54.629Z",
       "showInResume": true
     },
     {
       "id": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d",
-      "icon": null,
-      "category": "frontend",
+      "icon": "SiJavascript",
+      "category": "FRONTEND",
       "createdAt": "2026-09-24T04:26:19.658Z",
       "updatedAt": "2026-09-24T04:26:19.658Z",
       "showInResume": true
     },
     {
       "id": "61794c15-0cec-4df2-9b85-93c1f4a93e70",
-      "icon": null,
-      "category": "frontend",
+      "icon": "SiStyledcomponents",
+      "category": "FRONTEND",
       "createdAt": "2026-09-24T04:26:55.547Z",
       "updatedAt": "2026-09-24T04:26:55.547Z",
       "showInResume": true
     },
     {
       "id": "63a9e264-87ef-4b8f-9978-2a5005dac318",
-      "icon": null,
-      "category": "frontend",
+      "icon": "SiWordpress",
+      "category": "FRONTEND",
       "createdAt": "2026-09-24T04:26:58.127Z",
       "updatedAt": "2026-09-24T04:26:58.127Z",
       "showInResume": false
@@ -395,15 +395,15 @@
     {
       "id": "7491f865-e5ef-4f61-9d2e-1de47334617e",
       "icon": "RiPlayLargeFill",
-      "category": "devops",
+      "category": "DEVOPS",
       "createdAt": "2026-10-08T18:58:27.252Z",
       "updatedAt": "2026-10-08T18:58:27.252Z",
       "showInResume": true
     },
     {
       "id": "823a28aa-a488-4a48-9d76-3bfee341eda9",
-      "icon": null,
-      "category": "backend",
+      "icon": "FaJava",
+      "category": "BACKEND",
       "createdAt": "2026-09-24T04:26:24.859Z",
       "updatedAt": "2026-09-24T04:26:24.859Z",
       "showInResume": true
@@ -411,7 +411,7 @@
     {
       "id": "9605f180-b4c4-4bfe-9213-9871b1576777",
       "icon": "SiPostgresql",
-      "category": "data",
+      "category": "DATA",
       "createdAt": "2026-10-08T18:56:00.213Z",
       "updatedAt": "2026-10-08T18:56:00.213Z",
       "showInResume": true
@@ -419,7 +419,7 @@
     {
       "id": "9b205bfd-9e16-4b88-824b-a303d20a4c50",
       "icon": "SiNextdotjs",
-      "category": "frontend",
+      "category": "FRONTEND",
       "createdAt": "2026-10-08T19:10:52.903Z",
       "updatedAt": "2026-10-08T19:10:52.903Z",
       "showInResume": true
@@ -427,39 +427,39 @@
     {
       "id": "b23ecab0-28a1-446e-a24c-38f0fe6c2e3b",
       "icon": "SiPrisma",
-      "category": "data",
+      "category": "DATA",
       "createdAt": "2026-10-08T18:55:29.707Z",
       "updatedAt": "2026-10-08T18:55:29.707Z",
       "showInResume": true
     },
     {
       "id": "b330af02-34fc-434f-99d2-2639a7bf2fc0",
-      "icon": null,
-      "category": "soft",
+      "icon": "FaLightbulb",
+      "category": "SOFT",
       "createdAt": "2026-09-24T04:26:25.521Z",
       "updatedAt": "2026-09-24T04:26:25.521Z",
       "showInResume": false
     },
     {
       "id": "b4d57fdf-cf7f-4a04-84cf-9795f6528126",
-      "icon": null,
-      "category": "devops",
+      "icon": "SiWebpack",
+      "category": "DEVOPS",
       "createdAt": "2026-09-24T04:26:42.897Z",
       "updatedAt": "2026-09-24T04:26:42.897Z",
       "showInResume": true
     },
     {
       "id": "be53910c-0ff9-401f-98fb-be15af8e5408",
-      "icon": null,
-      "category": "frontend",
+      "icon": "SiTypescript",
+      "category": "FRONTEND",
       "createdAt": "2026-09-24T04:26:20.329Z",
       "updatedAt": "2026-09-24T04:26:20.329Z",
       "showInResume": true
     },
     {
       "id": "d82bab25-e819-49dd-8b52-11b9e3a0e86c",
-      "icon": null,
-      "category": "backend",
+      "icon": "SiNodedotjs",
+      "category": "BACKEND",
       "createdAt": "2026-09-24T04:26:42.091Z",
       "updatedAt": "2026-09-24T04:26:42.091Z",
       "showInResume": true
@@ -467,23 +467,23 @@
     {
       "id": "dd947804-5408-4077-b379-28cb6d694ed5",
       "icon": "SiNestjs",
-      "category": "backend",
+      "category": "BACKEND",
       "createdAt": "2026-10-08T19:11:51.061Z",
       "updatedAt": "2026-10-08T19:11:51.061Z",
       "showInResume": true
     },
     {
       "id": "e63e3ca6-400a-49fb-bea2-8b1c1febf194",
-      "icon": null,
-      "category": "frontend",
+      "icon": "SiSass",
+      "category": "FRONTEND",
       "createdAt": "2026-09-24T04:26:41.282Z",
       "updatedAt": "2026-09-24T04:26:41.282Z",
       "showInResume": true
     },
     {
       "id": "ebd9bb9f-204f-47de-b1b8-7671f2fdfafe",
-      "icon": null,
-      "category": "backend",
+      "icon": "SiWoocommerce",
+      "category": "BACKEND",
       "createdAt": "2026-09-24T04:27:06.449Z",
       "updatedAt": "2026-09-24T04:27:06.449Z",
       "showInResume": true
@@ -491,343 +491,343 @@
     {
       "id": "ed73e569-2b32-4cd5-93ed-e2e499ece08a",
       "icon": "SiCloudflare",
-      "category": "data",
+      "category": "DATA",
       "createdAt": "2026-10-08T18:56:36.484Z",
       "updatedAt": "2026-10-08T18:56:36.484Z",
       "showInResume": true
     },
     {
       "id": "50e60b70-b218-4203-9206-53864a89c0e9",
-      "icon": null,
-      "category": "devops",
+      "icon": "SiDocker",
+      "category": "DEVOPS",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "2df6eee3-1233-476b-a7bf-1eb9a7a825da",
-      "icon": null,
-      "category": "devops",
+      "icon": "SiLinux",
+      "category": "DEVOPS",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "16134f6d-9adf-4ae5-82f8-6a957117e2d9",
-      "icon": null,
-      "category": "backend",
+      "icon": "FaNetworkWired",
+      "category": "BACKEND",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "0903ea19-c98f-490b-b7cf-95e2332b6f54",
-      "icon": null,
-      "category": "data",
+      "icon": "FaDiagramProject",
+      "category": "DATA",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "aecd7369-7a6d-40d4-9593-df6905097014",
-      "icon": null,
-      "category": "frontend",
+      "icon": "SiHtml5",
+      "category": "FRONTEND",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "6f457484-d81a-4c01-ad9c-e0cd51d477dd",
-      "icon": null,
-      "category": "frontend",
+      "icon": "FaCss3",
+      "category": "FRONTEND",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "c6152b18-aeb4-4680-a721-09b1f23cd011",
-      "icon": null,
-      "category": "legacy",
+      "icon": "FaAngular",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "85040cbf-ff8c-4091-b166-32888c1b0819",
-      "icon": null,
-      "category": "legacy",
+      "icon": "FaCubes",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "c890d4dc-7cb2-4054-8a7f-fd81e3646756",
-      "icon": null,
-      "category": "legacy",
+      "icon": "FaBriefcase",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "b88aac0a-db69-4a65-8981-ae561180ce25",
-      "icon": null,
-      "category": "frontend",
+      "icon": "SiFigma",
+      "category": "FRONTEND",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "b5221d0c-f04e-4ff7-b1df-6ddb33cfdabe",
-      "icon": null,
-      "category": "legacy",
+      "icon": "FaPenNib",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "9c8dac6c-8811-49a7-9db8-f6450669c4ff",
-      "icon": null,
-      "category": "frontend",
+      "icon": "FaPenRuler",
+      "category": "FRONTEND",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "5974920f-3dca-4c7e-b1f0-83cbec34f254",
-      "icon": null,
-      "category": "frontend",
+      "icon": "FaMagnifyingGlass",
+      "category": "FRONTEND",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "f850e28e-4aca-465a-9d6e-4cc1b8c7a534",
-      "icon": null,
-      "category": "frontend",
+      "icon": "FaGaugeHigh",
+      "category": "FRONTEND",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "9417e223-b090-45d3-904e-56f64dda6c2d",
-      "icon": null,
-      "category": "data",
+      "icon": "FaLayerGroup",
+      "category": "DATA",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "febd9387-71f1-4e5a-b2ae-94c0a90811e6",
-      "icon": null,
-      "category": "devops",
+      "icon": "FaFlask",
+      "category": "DEVOPS",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "8bb7e2f7-5643-48b5-98b0-c429d1308776",
-      "icon": null,
-      "category": "data",
+      "icon": "FaSitemap",
+      "category": "DATA",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "78dddead-aa3f-40a8-abd2-3dd3a7cd1a34",
-      "icon": null,
-      "category": "legacy",
+      "icon": "FaArrowsSpin",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "661479cd-0f18-4c77-b1a1-ef4d6100ac97",
-      "icon": null,
-      "category": "legacy",
+      "icon": "FaFileLines",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "0930bcb3-a1d6-4023-8dba-ccdf4891da85",
-      "icon": null,
-      "category": "legacy",
+      "icon": "SiJquery",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "2fa20059-7616-4d82-b610-f3ae320a2353",
-      "icon": null,
-      "category": "legacy",
+      "icon": "FaServer",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "fe1c7179-0f08-4ee7-8ce2-04991f7c7224",
-      "icon": null,
-      "category": "legacy",
+      "icon": "FaHeadset",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "0cd556f5-1ff2-4393-8739-5a9c72f92873",
-      "icon": null,
-      "category": "legacy",
+      "icon": "FaNetworkWired",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "5b6b7677-f320-4376-ac0a-cd161ae65d34",
-      "icon": null,
-      "category": "data",
+      "icon": "FaDatabase",
+      "category": "DATA",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "24c92b0b-8525-4b9a-9ab3-351fc85169af",
-      "icon": null,
-      "category": "legacy",
+      "icon": "FaBoxesStacked",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "726f6ee6-264b-4b46-bce8-3cc1f80300b2",
-      "icon": null,
-      "category": "soft",
+      "icon": "FaListCheck",
+      "category": "SOFT",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "55aef22e-e9bb-4ffc-b5df-38ae61280ad0",
-      "icon": null,
-      "category": "legacy",
+      "icon": "FaGear",
+      "category": "LEGACY",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "9466343a-cd8a-4390-9512-26087383a438",
-      "icon": null,
-      "category": "data",
+      "icon": "FaDiagramProject",
+      "category": "DATA",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": true
     },
     {
       "id": "ed706d0a-a146-49de-8374-e15ef16207e4",
-      "icon": null,
-      "category": "frontend",
+      "icon": "FaCode",
+      "category": "FRONTEND",
       "createdAt": "2026-12-04T18:16:00.000Z",
       "updatedAt": "2026-12-04T18:16:00.000Z",
       "showInResume": false
     },
     {
       "id": "b8625711-5273-5617-9590-adf85235b71d",
-      "icon": null,
-      "category": "backend",
+      "icon": "SiExpress",
+      "category": "BACKEND",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "d8801a3b-f0ae-5346-b870-fb736a91d6b2",
-      "icon": null,
-      "category": "backend",
+      "icon": "SiLaravel",
+      "category": "BACKEND",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "93567215-ffb5-58af-8a65-f1dae8917c97",
-      "icon": null,
-      "category": "backend",
+      "icon": "FaKey",
+      "category": "BACKEND",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "38211450-6005-5f92-8ab8-c0a8dd601f1b",
-      "icon": null,
-      "category": "backend",
+      "icon": "FaLink",
+      "category": "BACKEND",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "6f9f9108-dad2-554a-aecc-8cbfc430737b",
-      "icon": null,
-      "category": "data",
+      "icon": "FaDatabase",
+      "category": "DATA",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "1a6f58e8-9982-500e-bf7f-f788277a2ae9",
-      "icon": null,
-      "category": "data",
+      "icon": "FaLayerGroup",
+      "category": "DATA",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "2f2f8bb5-0a92-5433-866e-2b6cc5e82272",
-      "icon": null,
-      "category": "devops",
+      "icon": "SiGit",
+      "category": "DEVOPS",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "c0e62299-e317-5daa-9f50-89efce4330f3",
-      "icon": null,
-      "category": "devops",
+      "icon": "SiGithubactions",
+      "category": "DEVOPS",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "ecde3bd8-b8df-58b6-a553-7aed0e386817",
-      "icon": null,
-      "category": "devops",
+      "icon": "SiTurborepo",
+      "category": "DEVOPS",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "ff5c8378-c9cc-55f1-bdd3-bd058c4ad29f",
-      "icon": null,
-      "category": "frontend",
+      "icon": "SiStorybook",
+      "category": "FRONTEND",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "f5361cf9-8551-5ea3-b84d-7cf1a5b6ead4",
-      "icon": null,
-      "category": "frontend",
+      "icon": "FaSwatchbook",
+      "category": "FRONTEND",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "68997e1d-f47f-5fa4-ad23-b0474cd60283",
-      "icon": null,
-      "category": "frontend",
+      "icon": "SiExpo",
+      "category": "FRONTEND",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "4690a1f6-d644-5f1d-a2a9-c155a952b3d1",
-      "icon": null,
-      "category": "frontend",
+      "icon": "FaUniversalAccess",
+      "category": "FRONTEND",
       "showInResume": true,
       "createdAt": "2026-12-07T17:00:00.000Z",
       "updatedAt": "2026-12-07T17:00:00.000Z"

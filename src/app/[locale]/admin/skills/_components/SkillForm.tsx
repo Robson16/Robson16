@@ -1,11 +1,12 @@
 'use client'
 
-import { Prisma } from '@prisma/client'
+import { Prisma, SkillCategory } from '@prisma/client'
 import { useState, useTransition } from 'react'
 
 import { createSkillAction } from '@/app/_actions/skills/create-skill.action'
 import { updateSkillAction } from '@/app/_actions/skills/update-skill.action'
 import { Link, useRouter } from '@/app/_i18n/navigation'
+import { getSkillCategoryLabel } from '@/app/_utils/get-skill-category-label'
 
 interface Language {
   code: string
@@ -55,7 +56,21 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
 
   const isEditing = !!initialData
 
+  function isSkillCategory(value: unknown): value is SkillCategory {
+    return (
+      typeof value === 'string' &&
+      Object.values(SkillCategory).some((category) => category === value)
+    )
+  }
+
   async function handleFormSubmit(formData: FormData) {
+    const category = formData.get('category')
+
+    if (!isSkillCategory(category)) {
+      setMessage('Please select a valid category.')
+      return
+    }
+
     startTransition(async () => {
       setMessage(isEditing ? 'Updating skill...' : 'Saving skill...')
 
@@ -64,9 +79,13 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
         name: translations[language.code]?.name || '',
       }))
 
+      const iconValue = formData.get('icon')
+      const rawIcon = typeof iconValue === 'string' ? iconValue.trim() : ''
+
       const data = {
-        icon: formData.get('icon') as string,
-        category: formData.get('category') as string,
+        icon: rawIcon || null,
+        category,
+        showInResume: formData.get('showInResume') === 'on',
         translations: formattedTranslations,
       }
 
@@ -124,10 +143,11 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
             <option value="" disabled>
               Select a category
             </option>
-            <option value="frontend">Frontend</option>
-            <option value="backend">Backend</option>
-            <option value="database">Database</option>
-            <option value="tools">Tools & DevOps</option>
+            {Object.values(SkillCategory).map((category) => (
+              <option key={category} value={category}>
+                {getSkillCategoryLabel(category)}
+              </option>
+            ))}
           </select>
         </div>
 
@@ -146,6 +166,17 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
           />
         </div>
       </div>
+
+      <label className="flex cursor-pointer items-center gap-3 rounded border border-zinc-700/60 bg-zinc-900/50 p-3 text-sm text-zinc-200">
+        <input
+          type="checkbox"
+          name="showInResume"
+          defaultChecked={initialData?.showInResume ?? true}
+          disabled={isPending}
+          className="size-4 accent-emerald-600"
+        />
+        <span>Show this skill in the ATS Resume (PDF)</span>
+      </label>
 
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex gap-2 border-b border-zinc-700 pb-2">

@@ -217,13 +217,22 @@ model ProjectLink {
   @@index([projectId])
 }
 
+enum SkillCategory {
+  FRONTEND
+  BACKEND
+  DATA
+  DEVOPS
+  LEGACY
+  SOFT
+}
+
 model Skill {
-  id           String   @id @default(uuid())
+  id           String        @id @default(uuid())
   icon         String?
-  category     String? // padronizar: "frontend" | "backend" | "data" | "devops" | "legacy" | "soft"
-  showInResume Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  category     SkillCategory @default(FRONTEND)
+  showInResume Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 
   translations SkillTranslation[]
 

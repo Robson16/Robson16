@@ -235,9 +235,9 @@
 
 ### Story 9.6: Administração de Skills para Currículo ATS
 
-- [ ] Atualizar os formulários de criação e edição de skills para permitir definir categoria (`frontend`, `backend`, `data`, `devops`, `legacy` ou `soft`) e visibilidade no currículo.
-- [ ] Validar e persistir esses campos nas actions, mantendo valores padrão claros para novos registros.
-- [ ] Exibir categoria e visibilidade nas listas administrativas e permitir identificar rapidamente skills incluídas no currículo.
+- [x] Atualizar os formulários de criação e edição de skills para permitir definir categoria (`frontend`, `backend`, `data`, `devops`, `legacy` ou `soft`) e visibilidade no currículo.
+- [x] Validar e persistir esses campos nas actions, mantendo valores padrão claros para novos registros.
+- [x] Exibir categoria e visibilidade nas listas administrativas e permitir identificar rapidamente skills incluídas no currículo.
 
 ### Story 9.7: Administração de Projetos em Destaque no Currículo
 

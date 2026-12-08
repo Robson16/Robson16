@@ -1,4 +1,4 @@
-'use server'
+import { SkillCategory } from '@prisma/client'
 
 import { db } from '@/app/_lib/prisma'
 
@@ -68,7 +68,12 @@ export async function getCurriculumData(locale: string) {
       where: {
         showInResume: true,
         category: {
-          in: [...skillCategoryOrder],
+          in: [
+            SkillCategory.FRONTEND,
+            SkillCategory.BACKEND,
+            SkillCategory.DATA,
+            SkillCategory.DEVOPS,
+          ],
         },
       },
       include: {
@@ -130,7 +135,7 @@ export async function getCurriculumData(locale: string) {
   const skillGroups = skillCategoryOrder.map((category) => ({
     category,
     skills: skills
-      .filter((skill) => skill.category === category)
+      .filter((skill) => skill.category.toLowerCase() === category)
       .sort((a, b) =>
         (a.translations[0]?.name || '').localeCompare(
           b.translations[0]?.name || '',
