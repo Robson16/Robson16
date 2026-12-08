@@ -147,6 +147,11 @@
 
 - [ ] Exibir as imagens da galeria em um carrossel rotativo.
 
+### Story 6.4: Métricas do Dashboard Administrativo
+
+- [ ] Substituir os valores provisórios do dashboard por contagens reais de projetos, skills e idiomas.
+- [ ] Adicionar atalhos para as principais áreas de gerenciamento do painel.
+
 ---
 
 ## Epic 7: Analytics e Rastreamento de Eventos (GA4/GTM)
@@ -224,9 +229,34 @@
 
 ### Story 9.5: Tradução Opcional de Empresa nas Experiências
 
-- [ ] Adicionar o campo opcional `companyName` no schema da tabela de tradução de Experiências (ex: `ExperienceTranslation`) no Prisma.
-- [ ] Atualizar o formulário de Experiências no painel administrativo para incluir o campo de nome da empresa por idioma (com fallback visual para o nome original).
-- [ ] Ajustar a geração do PDF e a listagem no site para renderizarem o nome da empresa traduzido, mantendo o original caso a tradução esteja vazia.
+- [x] Adicionar o campo opcional `companyName` no schema da tabela de tradução de Experiências (ex: `ExperienceTranslation`) no Prisma e aplicar a migration.
+- [x] Atualizar o formulário de Experiências no painel administrativo para incluir o campo de nome da empresa por idioma (com fallback visual para o idioma padrão).
+- [x] Ajustar a geração do PDF e a listagem no site para renderizarem o nome da empresa traduzido, usando o idioma padrão caso a tradução esteja vazia.
+
+### Story 9.6: Administração de Skills para Currículo ATS
+
+- [ ] Atualizar os formulários de criação e edição de skills para permitir definir categoria (`frontend`, `backend`, `data`, `devops`, `legacy` ou `soft`) e visibilidade no currículo.
+- [ ] Validar e persistir esses campos nas actions, mantendo valores padrão claros para novos registros.
+- [ ] Exibir categoria e visibilidade nas listas administrativas e permitir identificar rapidamente skills incluídas no currículo.
+
+### Story 9.7: Administração de Projetos em Destaque no Currículo
+
+- [ ] Atualizar os formulários de projetos para controlar `showInResume` e `resumeOrder`.
+- [ ] Adicionar o resumo ATS `resumeSummary` por idioma, mantendo-o opcional e com fallback para a descrição do projeto.
+- [ ] Atualizar as actions e a lista administrativa para salvar, ordenar e identificar os projetos selecionados para o currículo.
+
+### Story 9.8: Controles ATS nas Experiências Profissionais
+
+- [ ] Atualizar o formulário de experiências para administrar `resumeVisibility` (`FULL`, `COMPACT` ou `HIDDEN`) e `resumeGroup`.
+- [ ] Validar e persistir os controles nas actions de criação e edição, incluindo valores padrão para novas experiências.
+- [ ] Exibir visibilidade e agrupamento na lista administrativa para facilitar a revisão do conteúdo do currículo.
+
+### Story 9.9: Administração de Certificações e Cursos
+
+- [ ] Criar uma área administrativa com listagem, criação, edição e exclusão de certificações e cursos.
+- [ ] Administrar emissor, tipo, data, carga horária, credenciais, ordem e visibilidade no currículo.
+- [ ] Gerenciar traduções por idioma, skills relacionadas e hierarquia opcional entre formações e módulos.
+- [ ] Validar os dados nas actions e apresentar feedback de sucesso e erro no painel.
 
 ---
 
