@@ -62,6 +62,7 @@ model Language {
   experienceTranslations     ExperienceTranslation[]
   skillTranslations          SkillTranslation[]
   spokenLanguageTranslations SpokenLanguageTranslation[]
+  certificationTranslations  CertificationTranslation[]
 }
 
 model Profile {
@@ -148,12 +149,14 @@ model FeatureTranslation {
 }
 
 model Project {
-  id          String   @id @default(uuid())
-  slug        String   @unique
-  tier        Int      @default(3)
-  developedAt DateTime @default(now())
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           String   @id @default(uuid())
+  slug         String   @unique
+  tier         Int      @default(3)
+  showInResume Boolean  @default(false)
+  resumeOrder  Int?
+  developedAt  DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   translations ProjectTranslation[]
 
@@ -161,6 +164,8 @@ model Project {
   skills      ProjectSkill[]
   experiences ExperienceProject[]
   links       ProjectLink[]
+
+  @@index([showInResume, resumeOrder])
 }
 
 model ProjectTranslation {
@@ -168,11 +173,12 @@ model ProjectTranslation {
   projectId String
   locale    String
 
-  title       String
-  description String  @db.Text
-  challenge   String? @db.Text
-  solution    String? @db.Text
-  impact      String? @db.Text
+  title         String
+  description   String  @db.Text
+  resumeSummary String? @db.Text // Resumo enxuto (bullets) para o currículo ATS
+  challenge     String? @db.Text
+  solution      String? @db.Text
+  impact        String? @db.Text
 
   language Language @relation(fields: [locale], references: [code], onDelete: Cascade)
   project  Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
@@ -212,16 +218,18 @@ model ProjectLink {
 }
 
 model Skill {
-  id        String   @id @default(uuid())
-  icon      String?
-  category  String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           String   @id @default(uuid())
+  icon         String?
+  category     String? // padronizar: "frontend" | "backend" | "data" | "devops" | "legacy" | "soft"
+  showInResume Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   translations SkillTranslation[]
 
-  projects         ProjectSkill[]
-  experienceSkills ExperienceSkill[]
+  projects            ProjectSkill[]
+  experienceSkills    ExperienceSkill[]
+  certificationSkills CertificationSkill[]
 }
 
 model SkillTranslation {
@@ -237,13 +245,20 @@ model SkillTranslation {
   @@unique([skillId, locale])
 }
 
+enum ResumeVisibility {
+  FULL // Aparece como bloco completo no currículo
+  COMPACT // Vai condensado no bloco "Experiências Anteriores"
+  HIDDEN // Fica só no portfólio/projetos, oculto no currículo
+}
+
 model Experience {
-  id        String    @id @default(uuid())
-  company   String
-  startDate DateTime
-  endDate   DateTime?
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  id               String           @id @default(uuid())
+  startDate        DateTime
+  endDate          DateTime?
+  resumeVisibility ResumeVisibility @default(FULL)
+  resumeGroup      String? // ex.: "web_2017_2020" ou "it_2009_2017"
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
 
   translations ExperienceTranslation[]
 
@@ -256,8 +271,9 @@ model ExperienceTranslation {
   experienceId String
   locale       String
 
+  companyName String? // Tradução opcional do nome da empresa (fallback para o idioma padrão)
   role        String
-  description String @db.Text
+  description String  @db.Text
 
   language   Language   @relation(fields: [locale], references: [code], onDelete: Cascade)
   experience Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
@@ -293,6 +309,63 @@ model ExperienceProject {
   project    Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   @@id([experienceId, projectId])
+}
+
+enum CertificationType {
+  CERTIFICATION // Ex.: Mendix Rapid Developer, AWS
+  TRACK // Ex.: Formação ReactJS, Formação Node.js, Codecademy Skill Paths
+  COURSE // Ex.: Udemy Laravel & Livewire, NestJS, DDD no Node.js
+  MODULE // Ex.: Micro-certificados vinculados a uma TRACK
+  EVENT // Ex.: NLW, WordPress Super Meetup
+}
+
+model Certification {
+  id            String            @id @default(uuid())
+  issuer        String // Ex.: "Rocketseat", "Codecademy", "Udemy"
+  type          CertificationType @default(COURSE)
+  issuedAt      DateTime
+  workloadHours Int?
+  credentialId  String?
+  credentialUrl String?           @db.Text
+  showInResume  Boolean           @default(false)
+  order         Int               @default(0)
+
+  // Agrupamento opcional (ex.: micro-certificados dentro de uma Formação/Skill Path)
+  parentId String?
+  parent   Certification?  @relation("CertificationHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children Certification[] @relation("CertificationHierarchy")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  translations CertificationTranslation[]
+  skills       CertificationSkill[]
+
+  @@index([parentId])
+  @@index([showInResume, order])
+}
+
+model CertificationTranslation {
+  id              String  @id @default(uuid())
+  certificationId String
+  locale          String
+  title           String
+  description     String? @db.Text // Resumo dos conteúdos / ementa
+
+  language      Language      @relation(fields: [locale], references: [code], onDelete: Cascade)
+  certification Certification @relation(fields: [certificationId], references: [id], onDelete: Cascade)
+
+  @@unique([certificationId, locale])
+}
+
+model CertificationSkill {
+  certificationId String
+  skillId         String
+
+  certification Certification @relation(fields: [certificationId], references: [id], onDelete: Cascade)
+  skill         Skill         @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([certificationId, skillId])
 }
 
 enum SpokenLanguageLevel {

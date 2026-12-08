@@ -23,6 +23,7 @@ const dateFields = new Set([
   'createdAt',
   'developedAt',
   'endDate',
+  'issuedAt',
   'startDate',
   'updatedAt',
 ])
@@ -118,9 +119,12 @@ async function main() {
     await tx.featureTranslation.deleteMany()
     await tx.profileTranslation.deleteMany()
     await tx.spokenLanguageTranslation.deleteMany()
+    await tx.certificationSkill.deleteMany()
+    await tx.certificationTranslation.deleteMany()
 
     await tx.project.deleteMany()
     await tx.experience.deleteMany()
+    await tx.certification.deleteMany()
     await tx.skill.deleteMany()
     await tx.education.deleteMany()
     await tx.feature.deleteMany()
@@ -142,6 +146,7 @@ async function main() {
     await createMany(tx.skill, fixture.skills)
     await createMany(tx.experience, fixture.experiences)
     await createMany(tx.project, fixture.projects)
+    await createMany(tx.certification, fixture.certifications)
 
     await createMany(tx.profileTranslation, fixture.profileTranslations)
     await createMany(tx.educationTranslation, fixture.educationTranslations)
@@ -154,6 +159,11 @@ async function main() {
     await createMany(tx.projectSkill, fixture.projectSkills)
     await createMany(tx.experienceSkill, fixture.experienceSkills)
     await createMany(tx.experienceProject, fixture.experienceProjects)
+    await createMany(
+      tx.certificationTranslation,
+      fixture.certificationTranslations,
+    )
+    await createMany(tx.certificationSkill, fixture.certificationSkills)
   })
 
   console.log('✅ Seeding dos dados do portfólio concluído.')
