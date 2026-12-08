@@ -80,7 +80,7 @@ export default async function HeroSection({
               <h1 className="mb-4 text-center text-5xl font-bold xl:text-left">
                 {profileData.name}
               </h1>
-              <h2 className="text-2xl font-medium">
+              <h2 className="text-center text-2xl font-medium xl:text-left">
                 {profileData.translations[0].title}
               </h2>
               <ul className="my-10">
