@@ -38,6 +38,7 @@ interface ExperienceFormProps {
 }
 
 type TranslationData = {
+  companyName: string | null
   role: string
   description: string
 }
@@ -57,6 +58,7 @@ export default function ExperienceForm({
     initialData?.translations?.reduce(
       (translationsByLocale: Record<string, TranslationData>, translation) => {
         translationsByLocale[translation.locale] = {
+          companyName: translation.companyName,
           role: translation.role,
           description: translation.description,
         }
@@ -70,7 +72,7 @@ export default function ExperienceForm({
 
   const handleTranslationChange = (
     locale: string,
-    field: 'role' | 'description',
+    field: 'companyName' | 'role' | 'description',
     value: string,
   ) => {
     setTranslations((previousTranslations) => ({
@@ -93,12 +95,12 @@ export default function ExperienceForm({
 
       const formattedTranslations = languages.map((language) => ({
         locale: language.code,
+        companyName: translations[language.code]?.companyName?.trim() || null,
         role: translations[language.code]?.role || '',
         description: translations[language.code]?.description || '',
       }))
 
       const data = {
-        company: formData.get('company') as string,
         startDate: formData.get('startDate') as string,
         endDate: (formData.get('endDate') as string) || null,
         translations: formattedTranslations,
@@ -151,18 +153,6 @@ export default function ExperienceForm({
         >
           ← Back to List
         </Link>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <label className="text-zinc-300">Company Name</label>
-        <input
-          type="text"
-          name="company"
-          required
-          defaultValue={initialData?.company || ''}
-          disabled={isPending}
-          className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-        />
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -223,6 +213,24 @@ export default function ExperienceForm({
             className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
           >
             <div className="flex flex-col gap-2">
+              <label className="text-zinc-300">
+                Company Name ({language.code.toUpperCase()})
+              </label>
+              <input
+                type="text"
+                required={language.isDefault}
+                value={translations[language.code]?.companyName || ''}
+                onChange={(event) =>
+                  handleTranslationChange(
+                    language.code,
+                    'companyName',
+                    event.target.value,
+                  )
+                }
+                disabled={isPending}
+                className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              />
+
               <label className="text-zinc-300">
                 Role / Job Title ({language.code.toUpperCase()})
               </label>

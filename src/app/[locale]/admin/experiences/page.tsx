@@ -25,10 +25,13 @@ export default async function ExperiencesPage({
   const experiences = rawExperiences.map((exp) => {
     const translation =
       exp.translations.find((t) => t.locale === locale) || exp.translations[0]
+    const companyName =
+      translation?.companyName ||
+      exp.translations.find((item) => item.companyName)?.companyName
 
     return {
       id: exp.id,
-      company: exp.company,
+      company: companyName || 'No company set',
       role: translation?.role || 'No role set',
       startDate: exp.startDate,
       endDate: exp.endDate,

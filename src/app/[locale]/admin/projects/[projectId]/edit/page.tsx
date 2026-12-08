@@ -58,8 +58,28 @@ export default async function EditProjectPage({
   }))
 
   const experiences = await db.experience.findMany({
-    select: { id: true, company: true },
+    select: {
+      id: true,
+      translations: {
+        where: {
+          language: {
+            isDefault: true,
+          },
+        },
+        select: {
+          companyName: true,
+        },
+      },
+    },
+    orderBy: {
+      startDate: 'desc',
+    },
   })
+
+  const formattedExperiences = experiences.map((experience) => ({
+    id: experience.id,
+    company: experience.translations[0]?.companyName || 'Unnamed Experience',
+  }))
 
   return (
     <div className="container mx-auto flex min-h-screen flex-col items-center p-4 py-10">
@@ -67,7 +87,7 @@ export default async function EditProjectPage({
         languages={languages}
         initialData={project}
         skills={skills}
-        experiences={experiences}
+        experiences={formattedExperiences}
         initialFeedback={
           feedback === 'created'
             ? { status: 'success', message: 'Project created successfully!' }

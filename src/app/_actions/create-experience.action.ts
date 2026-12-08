@@ -8,12 +8,12 @@ import { revalidatePortfolioCache } from '@/app/_lib/revalidate-portfolio'
 import { validateTranslations } from '@/app/_utils/validate-translations'
 
 const createExperienceSchema = z.object({
-  company: z.string().trim().min(1),
   startDate: z.iso.date(),
   endDate: z.iso.date().nullable(),
   translations: z.array(
     z.object({
       locale: z.string().trim().min(1),
+      companyName: z.string().nullable(),
       role: z.string(),
       description: z.string(),
     }),
@@ -32,7 +32,7 @@ export async function createExperienceAction(data: CreateExperienceInput) {
     const validatedData = createExperienceSchema.parse(data)
     const translationError = await validateTranslations(
       validatedData.translations,
-      ['role'],
+      ['companyName', 'role'],
     )
 
     if (translationError) {
@@ -41,12 +41,12 @@ export async function createExperienceAction(data: CreateExperienceInput) {
 
     const experience = await db.experience.create({
       data: {
-        company: validatedData.company,
         startDate: new Date(validatedData.startDate),
         endDate: validatedData.endDate ? new Date(validatedData.endDate) : null,
         translations: {
           create: validatedData.translations.map((translation) => ({
             locale: translation.locale,
+            companyName: translation.companyName,
             role: translation.role,
             description: translation.description,
           })),

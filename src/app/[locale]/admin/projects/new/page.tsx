@@ -19,6 +19,18 @@ export default async function NewProjectPage() {
   })
 
   const experiences = await db.experience.findMany({
+    include: {
+      translations: {
+        where: {
+          language: {
+            isDefault: true,
+          },
+        },
+        select: {
+          companyName: true,
+        },
+      },
+    },
     orderBy: {
       startDate: 'desc',
     },
@@ -31,7 +43,7 @@ export default async function NewProjectPage() {
 
   const formattedExperiences = experiences.map((exp) => ({
     id: exp.id,
-    company: exp.company,
+    company: exp.translations[0]?.companyName || 'Unnamed Experience',
   }))
 
   return (
