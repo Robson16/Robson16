@@ -1,4 +1,4 @@
-import { db as prisma } from '../src/app/_lib/prisma'
+import { db as prisma } from '../src/lib/prisma'
 
 function generateSlug(text: string) {
   return text

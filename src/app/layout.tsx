@@ -6,7 +6,7 @@ import { Viewport } from 'next'
 import { Roboto } from 'next/font/google'
 import { ReactNode } from 'react'
 
-import { env } from '@/app/env'
+import { env } from '@/env'
 
 const siteUrl = env.SITE_URL?.trim() || 'http://localhost:3000'
 

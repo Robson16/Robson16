@@ -5,10 +5,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getTranslations } from 'next-intl/server'
 import { createElement, ReactElement } from 'react'
 
-import ResumePDF from '@/app/_components/ResumePDF'
-import { getCurriculumData } from '@/app/_queries/get-curriculum-data.query'
-import { getPublicSiteUrl } from '@/app/_utils/get-public-site-url'
-import { env } from '@/app/env'
+import ResumePDF from '@/components/resume/ResumePDF'
+import { env } from '@/env'
+import { getCurriculumData } from '@/queries/get-curriculum-data.query'
+import { getPublicSiteUrl } from '@/utils/get-public-site-url'
 
 export async function GET(request: NextRequest) {
   try {

@@ -3,7 +3,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { ReactNode } from 'react'
 
-import { routing } from '@/app/_i18n/routing'
+import { routing } from '@/i18n/routing'
 
 interface LocaleLayoutProps {
   children: ReactNode

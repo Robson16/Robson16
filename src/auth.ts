@@ -2,8 +2,8 @@ import { PrismaAdapter } from '@auth/prisma-adapter'
 import { getServerSession, NextAuthOptions } from 'next-auth'
 import GithubProvider from 'next-auth/providers/github'
 
-import { db } from '@/app/_lib/prisma'
-import { env } from '@/app/env'
+import { env } from '@/env'
+import { db } from '@/lib/prisma'
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(db),

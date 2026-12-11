@@ -1,12 +1,11 @@
-import { redirect } from 'next/navigation' // Se quiser, use o redirect do next-intl aqui também!
+import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { LuHouse } from 'react-icons/lu'
 
-import { Link } from '@/app/_i18n/navigation'
-import { env } from '@/app/env'
 import { getAuthSession } from '@/auth'
-
-import { LoginButton } from './_components/LoginButton'
+import { LoginButton } from '@/components/auth/LoginButton'
+import { env } from '@/env'
+import { Link } from '@/i18n/navigation'
 
 interface LoginPageProps {
   params: Promise<{ locale: string }>

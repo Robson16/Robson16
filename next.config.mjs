@@ -1,6 +1,6 @@
 import createNextIntlPlugin from 'next-intl/plugin'
 
-const withNextIntl = createNextIntlPlugin('./src/app/_i18n/request.ts')
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
 let r2RemotePattern
 if (process.env.CLOUDFLARE_PUBLIC_URL) {
@@ -29,6 +29,8 @@ const nextConfig = {
     serverActions: {
       bodySizeLimit: '20mb',
     },
+    staticGenerationMinPagesPerWorker: 40,
+    staticGenerationMaxConcurrency: 4,
   },
   images: {
     dangerouslyAllowLocalIP: true,

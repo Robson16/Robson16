@@ -4,14 +4,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { cache } from 'react'
 import { FaBriefcase, FaCalendarDays } from 'react-icons/fa6'
 
-import Header from '@/app/_components/Header'
-import { PlatformIcon } from '@/app/_components/PlatformIcon'
-import { db } from '@/app/_lib/prisma'
-import { getProjectLinkLabel } from '@/app/_utils/get-project-link-label'
-import { env } from '@/app/env'
-
-import CommitTimeline from '../_components/CommitTimeline'
-import ProjectImageModal from '../_components/ProjectImageModal'
+import CommitTimeline from '@/components/portfolio/CommitTimeline'
+import Header from '@/components/portfolio/Header'
+import ProjectImageModal from '@/components/portfolio/ProjectImageModal'
+import { PlatformIcon } from '@/components/ui/PlatformIcon'
+import { env } from '@/env'
+import { db } from '@/lib/prisma'
+import { getProjectLinkLabel } from '@/utils/get-project-link-label'
 
 interface ProjectPageProps {
   params: Promise<{

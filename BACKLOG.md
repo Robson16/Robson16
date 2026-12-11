@@ -273,3 +273,34 @@
 - [ ] Criar uma interface no painel administrativo com suporte a _drag and drop_ para envio de arquivos de backup (`.json` e/ou `.csv`).
 - [ ] Desenvolver a lógica de _parser_ e validação estrutural (Zod) para garantir que o arquivo enviado tem o formato correto antes de processar.
 - [ ] Implementar o script de inserção/atualização via Prisma (`upsert`), restaurando os registros no banco de dados sem quebrar os relacionamentos e evitando duplicações.
+
+## Epic 11: Arquitetura v3.0, Schemas Compartilhados e Padronização de UI
+
+### Story 11.1: Reestruturação de Diretórios (`src/`) e Remoção de Prefixos `_`
+
+- [x] Mover `actions`, `components`, `data`, `hooks`, `i18n`, `lib`, `queries`, `services`, `types` e `utils` de `src/app/` para a raiz de `src/`, mantendo em `src/app/` apenas rotas, layouts e Route Handlers.
+- [x] Reorganizar `src/components/` por contexto de uso (`admin/`, `portfolio/`, `resume/` e `ui/`).
+- [x] Atualizar todos os imports absolutos (`@/...`) e scripts auxiliares (`scripts/`, `prisma/`, `next.config.mjs`).
+- [x] Validar integridade da aplicação com `npm run typecheck`, `npm run lint` e `npm run build`.
+
+### Story 11.2: Centralização de Schemas de Validação (`src/schemas/`)
+
+- [ ] Extrair os schemas Zod de dentro das Server Actions para arquivos dedicados por domínio em `src/schemas/` (`project.schema.ts`, `experience.schema.ts`, `certification.schema.ts`, `skill.schema.ts`, `education.schema.ts`, `profile.schema.ts` e `language.schema.ts`).
+- [ ] Exportar os tipos inferidos (`z.infer`) para reutilização entre formulários, Server Actions e a futura importação de backup (Epic 10).
+
+### Story 11.3: Padronização de Tabelas Administrativas com TanStack Table
+
+- [ ] Instalar `@tanstack/react-table` e criar o componente genérico reutilizável `src/components/ui/DataTable.tsx` com ordenação, busca e paginação integradas (atendendo também aos requisitos da Story 6.2).
+- [ ] Migrar as listagens administrativas (`ProjectsTable`, `ExperiencesTable`, `CertificationsTable`, `SkillsTable`, `EducationTable` e `LanguagesTable`) para definições declarativas de colunas (`ColumnDef`).
+
+### Story 11.4: Migração de Formulários Administrativos para React Hook Form
+
+- [ ] Instalar `react-hook-form` e `@hookform/resolvers` (compatível com Zod v4).
+- [ ] Criar wrappers/componentes base de campo com exibição padronizada de erros de validação inline.
+- [ ] Migrar os formulários simples (`SkillForm`, `LanguageForm`, `EducationForm` e formulários de Perfil) para `useForm` com `zodResolver`.
+- [ ] Migrar os formulários complexos com arrays dinâmicos (`ExperienceForm`, `CertificationForm` e `ProjectForm`) utilizando `useFieldArray` e validando os dados antes de disparar uploads para o Cloudflare R2.
+
+### Story 11.5: Documentação e Release v3.0.0
+
+- [ ] Atualizar o `README.md` com o posicionamento de perfil GitHub e a documentação da nova arquitetura do portfólio.
+- [ ] Executar a suite completa de verificação (`typecheck`, `lint`, `format:check` e `build`) e publicar a release `v3.0.0`.
