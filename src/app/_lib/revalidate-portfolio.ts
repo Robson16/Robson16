@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache'
 import { routing } from '@/app/_i18n/routing'
 
 export type AdminRevalidateSection =
+  | 'certifications'
   | 'education'
   | 'experiences'
   | 'features'

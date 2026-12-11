@@ -5322,6 +5322,1266 @@
       "parentId": null,
       "createdAt": "2026-12-07T16:45:00.000Z",
       "updatedAt": "2026-12-07T16:45:00.000Z"
+    },
+    {
+      "id": "e60f0580-c1b0-59bb-8835-cef731b0affb",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-12-23T03:00:00.000Z",
+      "workloadHours": 16,
+      "credentialId": "c5b04c97-8d38-4a37-8afe-bfadf8aa4e63",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/c5b04c97-8d38-4a37-8afe-bfadf8aa4e63",
+      "showInResume": false,
+      "order": 13,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "353fe22d-5d44-562c-bbdf-b6fe041d25e1",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-06-30T03:00:00.000Z",
+      "workloadHours": 12,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 14,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "1cdc4ed5-f8b7-5678-a1d5-2607652bd398",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2018-03-09T03:00:00.000Z",
+      "workloadHours": 9,
+      "credentialId": "112c8253-b357-471b-8a24-f64c1de91a03",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/112c8253-b357-471b-8a24-f64c1de91a03",
+      "showInResume": false,
+      "order": 15,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "dd66fcdd-8373-5a12-be60-af8b0d8dad98",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-06-30T03:00:00.000Z",
+      "workloadHours": 12,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 16,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "faefc9e4-4fa2-5986-acc6-49e3f1cdab63",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-04-25T03:00:00.000Z",
+      "workloadHours": 9,
+      "credentialId": "3b8663a3-eb9c-4f8b-ad7c-2cdec0398c0e",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/3b8663a3-eb9c-4f8b-ad7c-2cdec0398c0e",
+      "showInResume": false,
+      "order": 17,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "987e3208-2d66-5eb1-a1d0-4a52e76468b8",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2018-05-14T03:00:00.000Z",
+      "workloadHours": 6,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 18,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "1cc7897b-1060-5c76-bac8-2a994191d10b",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2018-03-14T03:00:00.000Z",
+      "workloadHours": 16,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 19,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "c118f0ac-d048-5df9-a41b-42eae36b3f83",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-04-10T03:00:00.000Z",
+      "workloadHours": 10,
+      "credentialId": "8b0bab36-b6be-4d7c-a92d-6fbc104eec60",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/8b0bab36-b6be-4d7c-a92d-6fbc104eec60",
+      "showInResume": false,
+      "order": 20,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "32bb6075-89d5-5d3c-bec2-9f5896a8f044",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2016-10-04T03:00:00.000Z",
+      "workloadHours": 20,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 21,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "147173f7-3ea9-538d-a98c-710e3adc0631",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2016-10-16T03:00:00.000Z",
+      "workloadHours": 32,
+      "credentialId": "7d6d22c2-8881-4442-ad7d-a26f37c7f95e",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/7d6d22c2-8881-4442-ad7d-a26f37c7f95e",
+      "showInResume": false,
+      "order": 22,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "55ed2101-19eb-576d-8e63-96384f0a3a6f",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2016-11-01T03:00:00.000Z",
+      "workloadHours": 40,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 23,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "230dc752-ba2b-5c39-bdd1-49d3916b60e2",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-07-10T03:00:00.000Z",
+      "workloadHours": 14,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 24,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "5bca2c6a-f660-59c3-90b7-5a3f8171ace8",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-06-29T03:00:00.000Z",
+      "workloadHours": 8,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 25,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "d9185cef-b2c3-5dec-b6da-958c68574662",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2018-03-16T03:00:00.000Z",
+      "workloadHours": 12,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 26,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "568fab5a-79fc-5cbe-94fe-50b92f44f69e",
+      "issuer": "Alura",
+      "type": "EVENT",
+      "issuedAt": "2017-06-01T03:00:00.000Z",
+      "workloadHours": 20,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 27,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "60c44d3a-8985-5967-bc33-07689a37f605",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-02-26T03:00:00.000Z",
+      "workloadHours": 12,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 28,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "ee6cdd14-f3d0-5aeb-9ea8-22210435d184",
+      "issuer": "Alura",
+      "type": "EVENT",
+      "issuedAt": "2017-01-17T03:00:00.000Z",
+      "workloadHours": 12,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 29,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "6b6ad8f6-2ec3-599b-a6ad-47c6afd97eef",
+      "issuer": "Alura",
+      "type": "EVENT",
+      "issuedAt": "2016-12-13T03:00:00.000Z",
+      "workloadHours": 12,
+      "credentialId": "c2a94d02-3fd8-4e55-90fe-93959ec77a48",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/c2a94d02-3fd8-4e55-90fe-93959ec77a48",
+      "showInResume": false,
+      "order": 30,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "6bb752d5-6acb-582b-a24e-f847867c3c00",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-02-09T03:00:00.000Z",
+      "workloadHours": 6,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 31,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "cdc09c28-b555-568d-a971-98fb2ea7aa06",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2018-07-02T03:00:00.000Z",
+      "workloadHours": 4,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 32,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "6a645973-7746-5d06-acb8-f1dc54b5bdad",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-07-05T03:00:00.000Z",
+      "workloadHours": 8,
+      "credentialId": "4a37e199-5207-4554-8515-878b461444e6",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/4a37e199-5207-4554-8515-878b461444e6",
+      "showInResume": false,
+      "order": 33,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "e0a3c7c2-bd83-5d3e-94b3-8917ca761cb8",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-07-24T03:00:00.000Z",
+      "workloadHours": 16,
+      "credentialId": "fc321395-20cb-4527-a32d-09cb72327e8d",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/fc321395-20cb-4527-a32d-09cb72327e8d",
+      "showInResume": false,
+      "order": 34,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "d49888b1-bf6d-5e6f-a682-c212614b28cc",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-06-24T03:00:00.000Z",
+      "workloadHours": 12,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 35,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "daf79eea-4885-5f80-b019-c4d98b01f114",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-04-25T03:00:00.000Z",
+      "workloadHours": 20,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 36,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "b7e0d808-3ca6-50cc-bdf5-d0eedab8ab68",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-07-22T03:00:00.000Z",
+      "workloadHours": 20,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 37,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "dc136e8e-2c2d-59ec-81a6-399dd976089f",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-03-19T03:00:00.000Z",
+      "workloadHours": 20,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 38,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "29c6f0b2-b3d8-5a60-8d0b-d43ecacc5fce",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-03-26T03:00:00.000Z",
+      "workloadHours": 20,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 39,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "80a607ac-6a70-5424-9165-2c80279e4635",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-08-07T03:00:00.000Z",
+      "workloadHours": 12,
+      "credentialId": "ba277923-5a22-4cd4-8190-7169f8903824",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/ba277923-5a22-4cd4-8190-7169f8903824",
+      "showInResume": false,
+      "order": 40,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "6bb4b37c-5f66-5f20-8329-fbbc19863edd",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2018-02-18T03:00:00.000Z",
+      "workloadHours": 8,
+      "credentialId": "67f94727-f6ae-420c-a47f-a9fa76a4dc66",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/67f94727-f6ae-420c-a47f-a9fa76a4dc66",
+      "showInResume": false,
+      "order": 41,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "1ee86a8b-177a-5782-89ff-14eefb45ee05",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-09-04T03:00:00.000Z",
+      "workloadHours": 8,
+      "credentialId": "ace5612f-47b3-4b05-b8c6-fe53367d8a7f",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/ace5612f-47b3-4b05-b8c6-fe53367d8a7f",
+      "showInResume": false,
+      "order": 42,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "5d150b9e-f1c8-5004-8a8c-d3bf7aa6831f",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-04-12T03:00:00.000Z",
+      "workloadHours": 8,
+      "credentialId": "2055620d-a059-42f7-bdaa-6289b8cda77e",
+      "credentialUrl": "https://cursos.alura.com.br/certificate/2055620d-a059-42f7-bdaa-6289b8cda77e",
+      "showInResume": false,
+      "order": 43,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "224b9ec1-c19b-5d49-a0ba-cec9666c8aea",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-05-14T03:00:00.000Z",
+      "workloadHours": 5,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 44,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "9c29fa04-41a1-53e2-bf63-3fd57f485e0c",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2017-03-13T03:00:00.000Z",
+      "workloadHours": 10,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 45,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "559ae849-d543-5cef-910a-0bbf82d9b2f5",
+      "issuer": "Alura",
+      "type": "COURSE",
+      "issuedAt": "2018-03-22T03:00:00.000Z",
+      "workloadHours": 6,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 46,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "2dfa9d79-fcdd-5fd0-93f9-9a3cb0a6a59b",
+      "issuer": "Argos",
+      "type": "COURSE",
+      "issuedAt": "2009-01-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 47,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "935c2c56-0f28-523f-86f1-1107e8edde22",
+      "issuer": "Argos",
+      "type": "COURSE",
+      "issuedAt": "2009-01-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 48,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "0fd4ef68-c61f-5b07-b23f-6a4626c62977",
+      "issuer": "Argos",
+      "type": "COURSE",
+      "issuedAt": "2009-01-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 49,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "341e76f4-2ca4-5353-b432-c6c69a86be3c",
+      "issuer": "Argos",
+      "type": "COURSE",
+      "issuedAt": "2009-01-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 50,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "a6e235f4-816d-5fab-8d67-a75487ca707f",
+      "issuer": "Argos",
+      "type": "COURSE",
+      "issuedAt": "2009-01-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 51,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "fd26d290-0bbd-573b-ad42-063354f61318",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2024-09-19T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 52,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "8c4781c6-ea52-5e16-bce9-44e7d5333c95",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 53,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "6ee3c31b-4f65-5323-8b3a-0a6c6f1c01b6",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-01-07T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 54,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "5375f043-ddb7-57e8-8420-749d4a0b5021",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-03-24T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 55,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "7c002c06-4677-5843-8207-2c6343784778",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-08-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 56,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "f9c039ae-c89d-5170-95d1-b83e47a0e4a0",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-01-06T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 57,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "6f1257b3-a8f7-51f4-a6f0-54bc149a8479",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 58,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "d657344f-6a99-5e5a-b9f6-7f72ef0749e1",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-03T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 59,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "319153dd-4c15-5c99-a734-65145531d9b2",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-03T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 60,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "1ac2fb5d-cbb2-593b-b65d-4bb66e8a99a9",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-03T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 61,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "d9d71eea-b977-5a52-ad55-ba8154ce9361",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-03T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 62,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "339d8e3f-1098-51cc-97f5-88e93a748096",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-03T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 63,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "38b5a5ba-c61e-5a30-9f3b-26161da1b41d",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-06-24T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 64,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "ad2358cb-3965-5a61-88dd-5ad0237bbdb4",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-01-26T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 65,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "335c30b4-d36f-5985-9ef6-6ab6fa8b0d67",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-01-20T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 66,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "9504d82b-66a3-5dd4-b4bb-343c9b8459ad",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2024-09-19T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 67,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "52069658-60cf-53e0-8fd6-f6aa927c642a",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-03T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 68,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "ad3559e1-01d1-50a7-8a75-0f3dfa05ac49",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 69,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "df92193b-12bc-5705-9d91-5cd91b0981cb",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 70,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "14f6d7e8-05b7-5807-a622-e7b0b905f8fc",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-01-09T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 71,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "7c8e338d-f6d6-51ed-942a-82a88404e3b6",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-05-16T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 72,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "b2be3652-0cee-56e9-8338-d40a3ab2f4cb",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-07-05T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 73,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "1cbe57a7-0a53-5b0a-91d1-9dec05384ddf",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-03-13T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 74,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "2e3930bf-1438-55fd-a853-3c28eaa435db",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-03-13T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 75,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "bc4bae91-c83c-5255-9cca-23d638d3d986",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-03-13T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 76,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "d0e410fb-725d-55b7-87ca-f5cf2b91c03e",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-05T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 77,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "2154bfd3-60d4-573c-85c6-12d7aca82fb3",
+      "issuer": "CodeCademy",
+      "type": "TRACK",
+      "issuedAt": "2025-02-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 78,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "7b7299d8-fc22-5910-933a-202916d318da",
+      "issuer": "CodeCademy",
+      "type": "COURSE",
+      "issuedAt": "2025-02-02T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 79,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "794841e1-9464-5f77-b2a1-a45c6791edd9",
+      "issuer": "CPBR2014",
+      "type": "EVENT",
+      "issuedAt": "2014-01-01T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": "48289682",
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 80,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "33678fd0-1280-549d-9ea5-e702c694d575",
+      "issuer": "Curso em Vídeo",
+      "type": "COURSE",
+      "issuedAt": "2015-09-12T03:00:00.000Z",
+      "workloadHours": 40,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 81,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "d99e7c82-dbb1-5a44-806a-e2d9e94d3031",
+      "issuer": "DataEX",
+      "type": "TRACK",
+      "issuedAt": "2026-01-31T03:00:00.000Z",
+      "workloadHours": 20,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 82,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "5f48e4ab-6145-56ef-bc82-b5ae47535599",
+      "issuer": "LearnCafe",
+      "type": "COURSE",
+      "issuedAt": "2020-01-01T03:00:00.000Z",
+      "workloadHours": 1,
+      "credentialId": "3243035.1940474.33811",
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 83,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "06bbcf51-21ba-596f-a8c6-84e0ce892ad2",
+      "issuer": "Rocketseat",
+      "type": "EVENT",
+      "issuedAt": "2024-02-09T03:00:00.000Z",
+      "workloadHours": 5,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 84,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "e5ef18b3-552f-54b2-8d2b-f5f5aa1715fc",
+      "issuer": "Rocketseat",
+      "type": "EVENT",
+      "issuedAt": "2024-07-14T03:00:00.000Z",
+      "workloadHours": 3,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 85,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "issuer": "Rocketseat",
+      "type": "EVENT",
+      "issuedAt": "2024-09-14T03:00:00.000Z",
+      "workloadHours": 5,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 86,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "1b72a0a5-2618-52eb-b2db-1fc7d60d41fc",
+      "issuer": "Rocketseat",
+      "type": "EVENT",
+      "issuedAt": "2024-04-05T03:00:00.000Z",
+      "workloadHours": 5,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 87,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "da891477-d661-52fd-8fc4-feb0f080a473",
+      "issuer": "Rocketseat",
+      "type": "EVENT",
+      "issuedAt": "2024-04-07T03:00:00.000Z",
+      "workloadHours": 6,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 88,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "2ad147ba-0536-5850-a360-024cc1b315ed",
+      "issuer": "Rocketseat",
+      "type": "EVENT",
+      "issuedAt": "2024-04-05T03:00:00.000Z",
+      "workloadHours": 5,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 89,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "issuer": "Rocketseat",
+      "type": "TRACK",
+      "issuedAt": "2023-01-01T03:00:00.000Z",
+      "workloadHours": 50,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 90,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "9b7b9d0b-5c3d-57e9-91a5-d961483f84c2",
+      "issuer": "Rocketseat",
+      "type": "COURSE",
+      "issuedAt": "2025-01-01T03:00:00.000Z",
+      "workloadHours": 7,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 91,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "cd7381c7-6851-5112-b2b3-09bda0bfc78f",
+      "issuer": "Rocketseat",
+      "type": "COURSE",
+      "issuedAt": "2026-08-03T03:00:00.000Z",
+      "workloadHours": 11,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 92,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "343a0818-986a-5b6e-9ff6-2f886e2e657a",
+      "issuer": "Rocketseat",
+      "type": "COURSE",
+      "issuedAt": "2026-01-01T03:00:00.000Z",
+      "workloadHours": 5,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 93,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "a0f147c3-2784-5a8a-b5b0-75e593bd4790",
+      "issuer": "Rocketseat",
+      "type": "COURSE",
+      "issuedAt": "2026-01-01T03:00:00.000Z",
+      "workloadHours": 5,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 94,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "8404f73c-b749-510c-8244-57c5638e2ec4",
+      "issuer": "Rocketseat",
+      "type": "COURSE",
+      "issuedAt": "2025-01-01T03:00:00.000Z",
+      "workloadHours": 4,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 95,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "819b27c8-d920-54b9-bad4-f85300a1f5b1",
+      "issuer": "Rocketseat",
+      "type": "COURSE",
+      "issuedAt": "2025-01-01T03:00:00.000Z",
+      "workloadHours": 9,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 96,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "5155834b-b4e6-58bb-9ae2-edad8f20e334",
+      "issuer": "Rocketseat",
+      "type": "TRACK",
+      "issuedAt": "2026-08-03T03:00:00.000Z",
+      "workloadHours": 50,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 97,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "81060b09-e97b-54b3-8ff6-0aed56fd6353",
+      "issuer": "Rocketseat- Curso Gratuito de Java",
+      "type": "EVENT",
+      "issuedAt": "2024-11-23T03:00:00.000Z",
+      "workloadHours": 5,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 98,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "5e80f457-b64e-5edd-9d28-e0c5eb94e364",
+      "issuer": "Rocketseat- DDD no Node.js",
+      "type": "TRACK",
+      "issuedAt": "2024-06-13T03:00:00.000Z",
+      "workloadHours": 8,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 99,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "4067c02c-e1d1-55f6-b6bd-b1500435351e",
+      "issuer": "Senai",
+      "type": "TRACK",
+      "issuedAt": "2009-07-02T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 100,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "32372f43-2ffc-5c1a-97f4-adc787412f07",
+      "issuer": "Senai",
+      "type": "TRACK",
+      "issuedAt": "2009-07-13T03:00:00.000Z",
+      "workloadHours": null,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 101,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
+    },
+    {
+      "id": "759cf48c-f021-53ca-b67f-00b9a4dbab16",
+      "issuer": "WordPresss",
+      "type": "EVENT",
+      "issuedAt": "2023-11-25T03:00:00.000Z",
+      "workloadHours": 8,
+      "credentialId": null,
+      "credentialUrl": null,
+      "showInResume": false,
+      "order": 102,
+      "parentId": null,
+      "createdAt": "2026-12-11T16:13:40.670Z",
+      "updatedAt": "2026-12-11T16:13:40.670Z"
     }
   ],
   "certificationTranslations": [
@@ -5604,6 +6864,1266 @@
       "locale": "en",
       "title": "Become a WordPress Developer: Unlocking Power With Code",
       "description": "Custom WordPress development with PHP, JavaScript, Custom Post Types, WordPress REST API, and bespoke theme and block development."
+    },
+    {
+      "id": "75ef685e-3bfa-5868-8e27-f7b4a58fc4b4",
+      "certificationId": "e60f0580-c1b0-59bb-8835-cef731b0affb",
+      "locale": "pt",
+      "title": "AngularJS - Crie webapps poderosas",
+      "description": "Certificado emitido por Alura. Carga horária: 16 horas."
+    },
+    {
+      "id": "5067fed6-3584-5f7f-93b2-a681c9948728",
+      "certificationId": "e60f0580-c1b0-59bb-8835-cef731b0affb",
+      "locale": "en",
+      "title": "AngularJS - Crie webapps poderosas",
+      "description": "Certificate issued by Alura. Workload: 16 hours."
+    },
+    {
+      "id": "83cb1053-c89d-5370-ae1a-887be42cc6ba",
+      "certificationId": "353fe22d-5d44-562c-bbdf-b6fe041d25e1",
+      "locale": "pt",
+      "title": "Bootstrap - Criação de uma single-page responsiva",
+      "description": "Certificado emitido por Alura. Carga horária: 12 horas."
+    },
+    {
+      "id": "c4da7874-f9b3-5ac8-84a6-15db43fe169c",
+      "certificationId": "353fe22d-5d44-562c-bbdf-b6fe041d25e1",
+      "locale": "en",
+      "title": "Bootstrap - Criação de uma single-page responsiva",
+      "description": "Certificate issued by Alura. Workload: 12 hours."
+    },
+    {
+      "id": "68b3f929-b2bd-51b4-b3e1-8f9c4303c250",
+      "certificationId": "1cdc4ed5-f8b7-5678-a1d5-2607652bd398",
+      "locale": "pt",
+      "title": "Chrome DevTools - Analise, inspecione e depure suas páginas Web",
+      "description": "Certificado emitido por Alura. Carga horária: 9 horas."
+    },
+    {
+      "id": "8e00d9de-258a-506e-a823-34f2a6734a89",
+      "certificationId": "1cdc4ed5-f8b7-5678-a1d5-2607652bd398",
+      "locale": "en",
+      "title": "Chrome DevTools - Analise, inspecione e depure suas páginas Web",
+      "description": "Certificate issued by Alura. Workload: 9 hours."
+    },
+    {
+      "id": "30863cb8-ffe9-5a40-b230-c61a4fd885e3",
+      "certificationId": "dd66fcdd-8373-5a12-be60-af8b0d8dad98",
+      "locale": "pt",
+      "title": "Expressões regulares - Capturando textos de forma mágica",
+      "description": "Certificado emitido por Alura. Carga horária: 12 horas."
+    },
+    {
+      "id": "f3cf072f-9b3e-5833-8bcd-321832bd0f5b",
+      "certificationId": "dd66fcdd-8373-5a12-be60-af8b0d8dad98",
+      "locale": "en",
+      "title": "Expressões regulares - Capturando textos de forma mágica",
+      "description": "Certificate issued by Alura. Workload: 12 hours."
+    },
+    {
+      "id": "c2eceb0a-ba15-5a6d-8e96-9b762360ef31",
+      "certificationId": "faefc9e4-4fa2-5986-acc6-49e3f1cdab63",
+      "locale": "pt",
+      "title": "Flexbox - Posicione elementos na tela",
+      "description": "Certificado emitido por Alura. Carga horária: 9 horas."
+    },
+    {
+      "id": "b99485fa-1171-58ad-a875-31ad40f0e974",
+      "certificationId": "faefc9e4-4fa2-5986-acc6-49e3f1cdab63",
+      "locale": "en",
+      "title": "Flexbox - Posicione elementos na tela",
+      "description": "Certificate issued by Alura. Workload: 9 hours."
+    },
+    {
+      "id": "33bf15e9-cb1f-5051-a777-4b5c652082f4",
+      "certificationId": "987e3208-2d66-5eb1-a1d0-4a52e76468b8",
+      "locale": "pt",
+      "title": "FrontEnd - Projeto de conclusão",
+      "description": "Certificado emitido por Alura. Carga horária: 6 horas."
+    },
+    {
+      "id": "370be5ab-30a1-55ea-aae4-a5dccecfb952",
+      "certificationId": "987e3208-2d66-5eb1-a1d0-4a52e76468b8",
+      "locale": "en",
+      "title": "FrontEnd - Projeto de conclusão",
+      "description": "Certificate issued by Alura. Workload: 6 hours."
+    },
+    {
+      "id": "6c008b85-a142-59b3-ae2d-5149c35f4781",
+      "certificationId": "1cc7897b-1060-5c76-bac8-2a994191d10b",
+      "locale": "pt",
+      "title": "Git - Controle e compartilhe seu código",
+      "description": "Certificado emitido por Alura. Carga horária: 16 horas."
+    },
+    {
+      "id": "6b78f9ad-8ae6-533f-8444-f472f4e68a1e",
+      "certificationId": "1cc7897b-1060-5c76-bac8-2a994191d10b",
+      "locale": "en",
+      "title": "Git - Controle e compartilhe seu código",
+      "description": "Certificate issued by Alura. Workload: 16 hours."
+    },
+    {
+      "id": "93ddefbe-48e1-5007-8039-748927d0c23a",
+      "certificationId": "c118f0ac-d048-5df9-a41b-42eae36b3f83",
+      "locale": "pt",
+      "title": "Gulp - Automação de tarefas front-end",
+      "description": "Certificado emitido por Alura. Carga horária: 10 horas."
+    },
+    {
+      "id": "fe951a47-9042-5772-827b-53a3df5d8957",
+      "certificationId": "c118f0ac-d048-5df9-a41b-42eae36b3f83",
+      "locale": "en",
+      "title": "Gulp - Automação de tarefas front-end",
+      "description": "Certificate issued by Alura. Workload: 10 hours."
+    },
+    {
+      "id": "7d5e2c9e-bb4c-5563-90b0-59b02a9f0c22",
+      "certificationId": "32bb6075-89d5-5d3c-bec2-9f5896a8f044",
+      "locale": "pt",
+      "title": "HTML e CSS - Os seus primeiros passos",
+      "description": "Certificado emitido por Alura. Carga horária: 20 horas."
+    },
+    {
+      "id": "f26a2bf4-af70-5a48-900e-d8aa23785bdc",
+      "certificationId": "32bb6075-89d5-5d3c-bec2-9f5896a8f044",
+      "locale": "en",
+      "title": "HTML e CSS - Os seus primeiros passos",
+      "description": "Certificate issued by Alura. Workload: 20 hours."
+    },
+    {
+      "id": "28c1b65d-c193-56b2-84c0-f35fcf5aba0d",
+      "certificationId": "147173f7-3ea9-538d-a98c-710e3adc0631",
+      "locale": "pt",
+      "title": "HTML5 e CSS3 I - Suas primeiras páginas da Web",
+      "description": "Certificado emitido por Alura. Carga horária: 32 horas."
+    },
+    {
+      "id": "4d7f9d73-91b5-5269-a9ca-e05e66d9bf1c",
+      "certificationId": "147173f7-3ea9-538d-a98c-710e3adc0631",
+      "locale": "en",
+      "title": "HTML5 e CSS3 I - Suas primeiras páginas da Web",
+      "description": "Certificate issued by Alura. Workload: 32 hours."
+    },
+    {
+      "id": "88f7da72-daa8-55b7-b471-75e74a7f81d8",
+      "certificationId": "55ed2101-19eb-576d-8e63-96384f0a3a6f",
+      "locale": "pt",
+      "title": "HTML5 e CSS3 II - Turbinando as suas páginas",
+      "description": "Certificado emitido por Alura. Carga horária: 40 horas."
+    },
+    {
+      "id": "47ef52f3-6e13-5889-be5e-516d098ad115",
+      "certificationId": "55ed2101-19eb-576d-8e63-96384f0a3a6f",
+      "locale": "en",
+      "title": "HTML5 e CSS3 II - Turbinando as suas páginas",
+      "description": "Certificate issued by Alura. Workload: 40 hours."
+    },
+    {
+      "id": "914a3fa5-1f14-5f6f-aeb0-5d944ae7896d",
+      "certificationId": "230dc752-ba2b-5c39-bdd1-49d3916b60e2",
+      "locale": "pt",
+      "title": "HTTP - Entendendo a web por baixo dos panos",
+      "description": "Certificado emitido por Alura. Carga horária: 14 horas."
+    },
+    {
+      "id": "00ba422d-47cf-5828-9b0a-2338a0440f95",
+      "certificationId": "230dc752-ba2b-5c39-bdd1-49d3916b60e2",
+      "locale": "en",
+      "title": "HTTP - Entendendo a web por baixo dos panos",
+      "description": "Certificate issued by Alura. Workload: 14 hours."
+    },
+    {
+      "id": "834e905f-9ad5-5d01-8863-a5de2b0fae00",
+      "certificationId": "5bca2c6a-f660-59c3-90b7-5a3f8171ace8",
+      "locale": "pt",
+      "title": "Hábitos - Da produtividade às metas pessoais",
+      "description": "Certificado emitido por Alura. Carga horária: 8 horas."
+    },
+    {
+      "id": "8dea23fb-5e3f-5bf0-ba22-02ecf9ce50fd",
+      "certificationId": "5bca2c6a-f660-59c3-90b7-5a3f8171ace8",
+      "locale": "en",
+      "title": "Hábitos - Da produtividade às metas pessoais",
+      "description": "Certificate issued by Alura. Workload: 8 hours."
+    },
+    {
+      "id": "c63cf6f5-4202-5713-a233-3cdf253b9157",
+      "certificationId": "d9185cef-b2c3-5dec-b6da-958c68574662",
+      "locale": "pt",
+      "title": "JavaScript - Conhecendo o Browser e padrões de projeto",
+      "description": "Certificado emitido por Alura. Carga horária: 12 horas."
+    },
+    {
+      "id": "76461c85-300c-56b7-9fb3-97a041c57640",
+      "certificationId": "d9185cef-b2c3-5dec-b6da-958c68574662",
+      "locale": "en",
+      "title": "JavaScript - Conhecendo o Browser e padrões de projeto",
+      "description": "Certificate issued by Alura. Workload: 12 hours."
+    },
+    {
+      "id": "d5d837d5-6eed-57fa-b5ef-37e7753261db",
+      "certificationId": "568fab5a-79fc-5cbe-94fe-50b92f44f69e",
+      "locale": "pt",
+      "title": "JavaScript - Programando na linguagem da web",
+      "description": "Certificado emitido por Alura. Carga horária: 20 horas."
+    },
+    {
+      "id": "724404fe-69bf-5195-9d2b-e4551f0bff9e",
+      "certificationId": "568fab5a-79fc-5cbe-94fe-50b92f44f69e",
+      "locale": "en",
+      "title": "JavaScript - Programando na linguagem da web",
+      "description": "Certificate issued by Alura. Workload: 20 hours."
+    },
+    {
+      "id": "2c6ced3e-3076-567c-857d-436ef3b716ac",
+      "certificationId": "60c44d3a-8985-5967-bc33-07689a37f605",
+      "locale": "pt",
+      "title": "jQuery - Avance na biblioteca mais popular do mercado parte 2",
+      "description": "Certificado emitido por Alura. Carga horária: 12 horas."
+    },
+    {
+      "id": "dbfc249a-7e66-568c-a0f4-282499a1175c",
+      "certificationId": "60c44d3a-8985-5967-bc33-07689a37f605",
+      "locale": "en",
+      "title": "jQuery - Avance na biblioteca mais popular do mercado parte 2",
+      "description": "Certificate issued by Alura. Workload: 12 hours."
+    },
+    {
+      "id": "f8b341fc-1158-5249-9c11-31281ed4a540",
+      "certificationId": "ee6cdd14-f3d0-5aeb-9ea8-22210435d184",
+      "locale": "pt",
+      "title": "jQuery - Domine a biblioteca mais popular do mercado parte 1",
+      "description": "Certificado emitido por Alura. Carga horária: 12 horas."
+    },
+    {
+      "id": "9dc00125-a5c4-5f46-a36f-000e01df50ca",
+      "certificationId": "ee6cdd14-f3d0-5aeb-9ea8-22210435d184",
+      "locale": "en",
+      "title": "jQuery - Domine a biblioteca mais popular do mercado parte 1",
+      "description": "Certificate issued by Alura. Workload: 12 hours."
+    },
+    {
+      "id": "a63cdc56-1e69-5df4-be01-67d6c9a8be98",
+      "certificationId": "6b6ad8f6-2ec3-599b-a6ad-47c6afd97eef",
+      "locale": "pt",
+      "title": "jQuery - Manipulação dinâmica de conteúdo",
+      "description": "Certificado emitido por Alura. Carga horária: 12 horas."
+    },
+    {
+      "id": "5a2507d9-b3a8-58d4-b009-0fd6b6b3c187",
+      "certificationId": "6b6ad8f6-2ec3-599b-a6ad-47c6afd97eef",
+      "locale": "en",
+      "title": "jQuery - Manipulação dinâmica de conteúdo",
+      "description": "Certificate issued by Alura. Workload: 12 hours."
+    },
+    {
+      "id": "900316c4-7903-5983-88c5-bf432056b588",
+      "certificationId": "6bb752d5-6acb-582b-a24e-f847867c3c00",
+      "locale": "pt",
+      "title": "LESS - CSS simples e produtivo",
+      "description": "Certificado emitido por Alura. Carga horária: 6 horas."
+    },
+    {
+      "id": "db613aed-67d2-5009-8015-c2b7daa40a47",
+      "certificationId": "6bb752d5-6acb-582b-a24e-f847867c3c00",
+      "locale": "en",
+      "title": "LESS - CSS simples e produtivo",
+      "description": "Certificate issued by Alura. Workload: 6 hours."
+    },
+    {
+      "id": "1c604060-56a9-53d1-ab5d-c96583d90ba6",
+      "certificationId": "cdc09c28-b555-568d-a971-98fb2ea7aa06",
+      "locale": "pt",
+      "title": "Marketing Digital - O primeiro passo antes de criar um site",
+      "description": "Certificado emitido por Alura. Carga horária: 4 horas."
+    },
+    {
+      "id": "fdc9b487-f90d-5ea2-9b69-e2b339b5ecf1",
+      "certificationId": "cdc09c28-b555-568d-a971-98fb2ea7aa06",
+      "locale": "en",
+      "title": "Marketing Digital - O primeiro passo antes de criar um site",
+      "description": "Certificate issued by Alura. Workload: 4 hours."
+    },
+    {
+      "id": "e69b8fcb-b0bc-5a06-8380-dc7cf4ba2b7d",
+      "certificationId": "6a645973-7746-5d06-acb8-f1dc54b5bdad",
+      "locale": "pt",
+      "title": "MySQL I - Iniciando suas consultas",
+      "description": "Certificado emitido por Alura. Carga horária: 8 horas."
+    },
+    {
+      "id": "3a35f878-3260-506c-99e4-00e21fd3868c",
+      "certificationId": "6a645973-7746-5d06-acb8-f1dc54b5bdad",
+      "locale": "en",
+      "title": "MySQL I - Iniciando suas consultas",
+      "description": "Certificate issued by Alura. Workload: 8 hours."
+    },
+    {
+      "id": "52052cc1-15e3-5e7d-9d47-44230f65f5ed",
+      "certificationId": "e0a3c7c2-bd83-5d3e-94b3-8917ca761cb8",
+      "locale": "pt",
+      "title": "MySQL II - Consultas poderosas",
+      "description": "Certificado emitido por Alura. Carga horária: 16 horas."
+    },
+    {
+      "id": "19e48dba-90ae-5dd9-8824-1d1f3c01f53e",
+      "certificationId": "e0a3c7c2-bd83-5d3e-94b3-8917ca761cb8",
+      "locale": "en",
+      "title": "MySQL II - Consultas poderosas",
+      "description": "Certificate issued by Alura. Workload: 16 hours."
+    },
+    {
+      "id": "47896bf5-e48e-5d5e-a5cc-51a81da56f5e",
+      "certificationId": "d49888b1-bf6d-5e6f-a682-c212614b28cc",
+      "locale": "pt",
+      "title": "Métodos Ágeis - Introdução",
+      "description": "Certificado emitido por Alura. Carga horária: 12 horas."
+    },
+    {
+      "id": "c04f3a9f-f392-5630-affc-2895def27f9b",
+      "certificationId": "d49888b1-bf6d-5e6f-a682-c212614b28cc",
+      "locale": "en",
+      "title": "Métodos Ágeis - Introdução",
+      "description": "Certificate issued by Alura. Workload: 12 hours."
+    },
+    {
+      "id": "06f5e2f3-e353-5075-bf6c-f69a789e047a",
+      "certificationId": "daf79eea-4885-5f80-b019-c4d98b01f114",
+      "locale": "pt",
+      "title": "Performance Web I - Otimizando o Front-End",
+      "description": "Certificado emitido por Alura. Carga horária: 20 horas."
+    },
+    {
+      "id": "a65f59d0-e8f2-581a-8ffb-2f3ca43132e2",
+      "certificationId": "daf79eea-4885-5f80-b019-c4d98b01f114",
+      "locale": "en",
+      "title": "Performance Web I - Otimizando o Front-End",
+      "description": "Certificate issued by Alura. Workload: 20 hours."
+    },
+    {
+      "id": "4ebb87f3-a9d9-505f-a948-3ac334cea55a",
+      "certificationId": "b7e0d808-3ca6-50cc-bdf5-d0eedab8ab68",
+      "locale": "pt",
+      "title": "Performance Web II - Critical Path, HTTP2 e Resource Hints",
+      "description": "Certificado emitido por Alura. Carga horária: 20 horas."
+    },
+    {
+      "id": "5270abb5-43a8-53da-92bf-b52ce2c24e91",
+      "certificationId": "b7e0d808-3ca6-50cc-bdf5-d0eedab8ab68",
+      "locale": "en",
+      "title": "Performance Web II - Critical Path, HTTP2 e Resource Hints",
+      "description": "Certificate issued by Alura. Workload: 20 hours."
+    },
+    {
+      "id": "74b09651-603b-5dca-995a-830c157e6b61",
+      "certificationId": "dc136e8e-2c2d-59ec-81a6-399dd976089f",
+      "locale": "pt",
+      "title": "Photoshop para Web I - Crie suas páginas da web",
+      "description": "Certificado emitido por Alura. Carga horária: 20 horas."
+    },
+    {
+      "id": "15fbe827-6917-577b-b8e1-1751e6fa3590",
+      "certificationId": "dc136e8e-2c2d-59ec-81a6-399dd976089f",
+      "locale": "en",
+      "title": "Photoshop para Web I - Crie suas páginas da web",
+      "description": "Certificate issued by Alura. Workload: 20 hours."
+    },
+    {
+      "id": "8d43ab49-0298-51a4-804f-650532782843",
+      "certificationId": "29c6f0b2-b3d8-5a60-8d0b-d43ecacc5fce",
+      "locale": "pt",
+      "title": "Photoshop para Web II - Layouts Avançados",
+      "description": "Certificado emitido por Alura. Carga horária: 20 horas."
+    },
+    {
+      "id": "c4e4b17b-7693-5b81-b5a1-7f072dffec61",
+      "certificationId": "29c6f0b2-b3d8-5a60-8d0b-d43ecacc5fce",
+      "locale": "en",
+      "title": "Photoshop para Web II - Layouts Avançados",
+      "description": "Certificate issued by Alura. Workload: 20 hours."
+    },
+    {
+      "id": "17b8db93-1460-5608-958f-960663df8d58",
+      "certificationId": "80a607ac-6a70-5424-9165-2c80279e4635",
+      "locale": "pt",
+      "title": "PHP e MySQL I - Fundamentos para criar um sistema na Web",
+      "description": "Certificado emitido por Alura. Carga horária: 12 horas."
+    },
+    {
+      "id": "a7415468-ea27-5726-b687-f321bf75a55b",
+      "certificationId": "80a607ac-6a70-5424-9165-2c80279e4635",
+      "locale": "en",
+      "title": "PHP e MySQL I - Fundamentos para criar um sistema na Web",
+      "description": "Certificate issued by Alura. Workload: 12 hours."
+    },
+    {
+      "id": "57f15a2a-a344-58e0-aa41-fdc167b82055",
+      "certificationId": "6bb4b37c-5f66-5f20-8329-fbbc19863edd",
+      "locale": "pt",
+      "title": "Raspberry Pi Servidor - Montando um servidor para desenvolvimento",
+      "description": "Certificado emitido por Alura. Carga horária: 8 horas."
+    },
+    {
+      "id": "fcdaab6e-a14e-5f32-ac05-2d945b2287ce",
+      "certificationId": "6bb4b37c-5f66-5f20-8329-fbbc19863edd",
+      "locale": "en",
+      "title": "Raspberry Pi Servidor - Montando um servidor para desenvolvimento",
+      "description": "Certificate issued by Alura. Workload: 8 hours."
+    },
+    {
+      "id": "05adaf2b-7957-57e9-9bd1-084a62005e63",
+      "certificationId": "1ee86a8b-177a-5782-89ff-14eefb45ee05",
+      "locale": "pt",
+      "title": "Sass e Compass - Descomplicando o CSS",
+      "description": "Certificado emitido por Alura. Carga horária: 8 horas."
+    },
+    {
+      "id": "809683ce-dad3-525a-b852-a67828ca471f",
+      "certificationId": "1ee86a8b-177a-5782-89ff-14eefb45ee05",
+      "locale": "en",
+      "title": "Sass e Compass - Descomplicando o CSS",
+      "description": "Certificate issued by Alura. Workload: 8 hours."
+    },
+    {
+      "id": "6b573c7b-f779-50ce-9365-085a05ac575d",
+      "certificationId": "5d150b9e-f1c8-5004-8a8c-d3bf7aa6831f",
+      "locale": "pt",
+      "title": "SEO I - Rankeie bem no Google",
+      "description": "Certificado emitido por Alura. Carga horária: 8 horas."
+    },
+    {
+      "id": "d60167c2-3595-55e2-9b72-45b18448e902",
+      "certificationId": "5d150b9e-f1c8-5004-8a8c-d3bf7aa6831f",
+      "locale": "en",
+      "title": "SEO I - Rankeie bem no Google",
+      "description": "Certificate issued by Alura. Workload: 8 hours."
+    },
+    {
+      "id": "8647be52-0221-59c7-bebd-71bc22dbd0e6",
+      "certificationId": "224b9ec1-c19b-5d49-a0ba-cec9666c8aea",
+      "locale": "pt",
+      "title": "SEO II - Mais técnicas para rankeamento",
+      "description": "Certificado emitido por Alura. Carga horária: 5 horas."
+    },
+    {
+      "id": "f5df32d9-aac6-5ee7-84c5-046c93de29bb",
+      "certificationId": "224b9ec1-c19b-5d49-a0ba-cec9666c8aea",
+      "locale": "en",
+      "title": "SEO II - Mais técnicas para rankeamento",
+      "description": "Certificate issued by Alura. Workload: 5 hours."
+    },
+    {
+      "id": "5e718f1b-c40a-5b25-b724-debb008ca23d",
+      "certificationId": "9c29fa04-41a1-53e2-bf63-3fd57f485e0c",
+      "locale": "pt",
+      "title": "Web Design Responsivo - Páginas que se adaptam do mobile ao desk",
+      "description": "Certificado emitido por Alura. Carga horária: 10 horas."
+    },
+    {
+      "id": "5c5dc464-c5fc-5c72-9471-8e17cfed9749",
+      "certificationId": "9c29fa04-41a1-53e2-bf63-3fd57f485e0c",
+      "locale": "en",
+      "title": "Web Design Responsivo - Páginas que se adaptam do mobile ao desk",
+      "description": "Certificate issued by Alura. Workload: 10 hours."
+    },
+    {
+      "id": "2bb1259b-9231-516e-ba09-af22419eaa7a",
+      "certificationId": "559ae849-d543-5cef-910a-0bbf82d9b2f5",
+      "locale": "pt",
+      "title": "WordPress I - Hospedagem, administração e widgets",
+      "description": "Certificado emitido por Alura. Carga horária: 6 horas."
+    },
+    {
+      "id": "3b31737c-cab5-5644-be5b-a60c48d24ffc",
+      "certificationId": "559ae849-d543-5cef-910a-0bbf82d9b2f5",
+      "locale": "en",
+      "title": "WordPress I - Hospedagem, administração e widgets",
+      "description": "Certificate issued by Alura. Workload: 6 hours."
+    },
+    {
+      "id": "6218b78a-20c0-5413-84f1-847be466fa8e",
+      "certificationId": "2dfa9d79-fcdd-5fd0-93f9-9a3cb0a6a59b",
+      "locale": "pt",
+      "title": "Excel 2000",
+      "description": "Certificado emitido por Argos."
+    },
+    {
+      "id": "fafa6515-4810-5b33-8cf5-3d721696f2c9",
+      "certificationId": "2dfa9d79-fcdd-5fd0-93f9-9a3cb0a6a59b",
+      "locale": "en",
+      "title": "Excel 2000",
+      "description": "Certificate issued by Argos."
+    },
+    {
+      "id": "bafd1182-c21c-5c59-ab33-417442bf050d",
+      "certificationId": "935c2c56-0f28-523f-86f1-1107e8edde22",
+      "locale": "pt",
+      "title": "Informatica Basica",
+      "description": "Certificado emitido por Argos."
+    },
+    {
+      "id": "4eafb6ca-1d7c-5965-9556-8bad5baaf6bf",
+      "certificationId": "935c2c56-0f28-523f-86f1-1107e8edde22",
+      "locale": "en",
+      "title": "Informatica Basica",
+      "description": "Certificate issued by Argos."
+    },
+    {
+      "id": "d6f57513-a436-5968-ba35-1421d692bff8",
+      "certificationId": "0fd4ef68-c61f-5b07-b23f-6a4626c62977",
+      "locale": "pt",
+      "title": "Internet",
+      "description": "Certificado emitido por Argos."
+    },
+    {
+      "id": "a7408c88-3551-5cd7-bc9a-9485aeabb50a",
+      "certificationId": "0fd4ef68-c61f-5b07-b23f-6a4626c62977",
+      "locale": "en",
+      "title": "Internet",
+      "description": "Certificate issued by Argos."
+    },
+    {
+      "id": "7e3148d9-a926-56c4-bf1b-88a90cf65eec",
+      "certificationId": "341e76f4-2ca4-5353-b432-c6c69a86be3c",
+      "locale": "pt",
+      "title": "PowerPoint 2000",
+      "description": "Certificado emitido por Argos."
+    },
+    {
+      "id": "546a7398-1ac1-5535-bd61-a14fbce85694",
+      "certificationId": "341e76f4-2ca4-5353-b432-c6c69a86be3c",
+      "locale": "en",
+      "title": "PowerPoint 2000",
+      "description": "Certificate issued by Argos."
+    },
+    {
+      "id": "f00527c6-6d3d-55dd-9825-42464aaccd23",
+      "certificationId": "a6e235f4-816d-5fab-8d67-a75487ca707f",
+      "locale": "pt",
+      "title": "Word 2000",
+      "description": "Certificado emitido por Argos."
+    },
+    {
+      "id": "9503978d-d8d8-5378-8ce5-6aed87905a09",
+      "certificationId": "a6e235f4-816d-5fab-8d67-a75487ca707f",
+      "locale": "en",
+      "title": "Word 2000",
+      "description": "Certificate issued by Argos."
+    },
+    {
+      "id": "dd197242-c1ea-5bb8-b7d1-c30f68d5b608",
+      "certificationId": "fd26d290-0bbd-573b-ad42-063354f61318",
+      "locale": "pt",
+      "title": "Intro to Java Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "b3012f38-bed5-55ce-88bf-3c2524baf971",
+      "certificationId": "fd26d290-0bbd-573b-ad42-063354f61318",
+      "locale": "en",
+      "title": "Intro to Java Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "c6b0b024-f947-5227-826e-76034c0b8f08",
+      "certificationId": "8c4781c6-ea52-5e16-bce9-44e7d5333c95",
+      "locale": "pt",
+      "title": "Java Algorithms Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "c86344db-8688-5e81-b7ac-7334995a0ddd",
+      "certificationId": "8c4781c6-ea52-5e16-bce9-44e7d5333c95",
+      "locale": "en",
+      "title": "Java Algorithms Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "dc78abf5-dd6e-5192-99a9-39759d8e0e0f",
+      "certificationId": "6ee3c31b-4f65-5323-8b3a-0a6c6f1c01b6",
+      "locale": "pt",
+      "title": "Java for Programmers",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "2350133f-e0e6-5438-af3a-07a0d74540b8",
+      "certificationId": "6ee3c31b-4f65-5323-8b3a-0a6c6f1c01b6",
+      "locale": "en",
+      "title": "Java for Programmers",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "c5d3829b-5319-5570-9264-12a9c519d8be",
+      "certificationId": "5375f043-ddb7-57e8-8420-749d4a0b5021",
+      "locale": "pt",
+      "title": "Learn Advanced Java Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "0ae3970f-7a3e-5aaf-8497-986dd714f40e",
+      "certificationId": "5375f043-ddb7-57e8-8420-749d4a0b5021",
+      "locale": "en",
+      "title": "Learn Advanced Java Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "6b69b090-ea29-55a6-a95f-3dccdd0f42f7",
+      "certificationId": "7c002c06-4677-5843-8207-2c6343784778",
+      "locale": "pt",
+      "title": "Learn Git & GitHub Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "22cf94ec-d47e-5314-9615-5d0e02b0d7d5",
+      "certificationId": "7c002c06-4677-5843-8207-2c6343784778",
+      "locale": "en",
+      "title": "Learn Git & GitHub Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "479dd7ab-b196-5621-9f7f-36ac372265bb",
+      "certificationId": "f9c039ae-c89d-5170-95d1-b83e47a0e4a0",
+      "locale": "pt",
+      "title": "Learn Intermediate Java Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "7fa2b346-086b-586f-94d3-12f8c4004e5a",
+      "certificationId": "f9c039ae-c89d-5170-95d1-b83e47a0e4a0",
+      "locale": "en",
+      "title": "Learn Intermediate Java Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "93c34fd5-8821-537b-9d96-f5c5550ee97d",
+      "certificationId": "6f1257b3-a8f7-51f4-a6f0-54bc149a8479",
+      "locale": "pt",
+      "title": "Learn Intermediate Java Generics and Collections Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "98793eb6-f766-59e4-bf51-3774401f862e",
+      "certificationId": "6f1257b3-a8f7-51f4-a6f0-54bc149a8479",
+      "locale": "en",
+      "title": "Learn Intermediate Java Generics and Collections Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "c045f16c-6579-5fb2-bb09-35012199db56",
+      "certificationId": "d657344f-6a99-5e5a-b9f6-7f72ef0749e1",
+      "locale": "pt",
+      "title": "Learn Intermediate Java Input and Output Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "dc864f6e-0c17-5814-b0e5-1358b99093a3",
+      "certificationId": "d657344f-6a99-5e5a-b9f6-7f72ef0749e1",
+      "locale": "en",
+      "title": "Learn Intermediate Java Input and Output Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "09dcb050-3ff6-5aa3-9d3e-06de3dc02e6a",
+      "certificationId": "319153dd-4c15-5c99-a734-65145531d9b2",
+      "locale": "pt",
+      "title": "Learn Intermediate Java JUnit Testing Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "e17650f7-b8b0-575d-8030-b0c14f1cb26f",
+      "certificationId": "319153dd-4c15-5c99-a734-65145531d9b2",
+      "locale": "en",
+      "title": "Learn Intermediate Java JUnit Testing Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "571ead46-095e-5b86-a790-c253b198678d",
+      "certificationId": "1ac2fb5d-cbb2-593b-b65d-4bb66e8a99a9",
+      "locale": "pt",
+      "title": "Learn Intermediate Java Nested Classes Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "0742df89-b4ea-5266-83f0-d01449f7529f",
+      "certificationId": "1ac2fb5d-cbb2-593b-b65d-4bb66e8a99a9",
+      "locale": "en",
+      "title": "Learn Intermediate Java Nested Classes Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "eb0acc6d-bd5c-5985-82a9-015346e17ccb",
+      "certificationId": "d9d71eea-b977-5a52-ad55-ba8154ce9361",
+      "locale": "pt",
+      "title": "Learn Intermediate Java Regular Expressions Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "259f274b-877a-5dd2-98b8-0b24d814fec9",
+      "certificationId": "d9d71eea-b977-5a52-ad55-ba8154ce9361",
+      "locale": "en",
+      "title": "Learn Intermediate Java Regular Expressions Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "ccf7b019-d067-50c6-9015-2d252210f68b",
+      "certificationId": "339d8e3f-1098-51cc-97f5-88e93a748096",
+      "locale": "pt",
+      "title": "Learn Intermediate Java Threading Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "4e411f92-3c95-5bed-9ecd-ac5eee1b6e0b",
+      "certificationId": "339d8e3f-1098-51cc-97f5-88e93a748096",
+      "locale": "en",
+      "title": "Learn Intermediate Java Threading Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "4795914f-61c1-53ff-a076-25be11d395c9",
+      "certificationId": "38b5a5ba-c61e-5a30-9f3b-26161da1b41d",
+      "locale": "pt",
+      "title": "Learn Intermediate JavaScript Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "e0869bde-41fc-52ba-94a6-86df8b18f933",
+      "certificationId": "38b5a5ba-c61e-5a30-9f3b-26161da1b41d",
+      "locale": "en",
+      "title": "Learn Intermediate JavaScript Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "8a468516-f670-5ed7-9809-dbb27c406050",
+      "certificationId": "ad2358cb-3965-5a61-88dd-5ad0237bbdb4",
+      "locale": "pt",
+      "title": "Learn Java Classes, Methods, Inheritance, and Polymorphism",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "e57f27b5-e0b6-5a6a-825b-d51cc5369839",
+      "certificationId": "ad2358cb-3965-5a61-88dd-5ad0237bbdb4",
+      "locale": "en",
+      "title": "Learn Java Classes, Methods, Inheritance, and Polymorphism",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "df5f60f0-09ab-5681-8372-8caff1ddd0ef",
+      "certificationId": "335c30b4-d36f-5985-9ef6-6ab6fa8b0d67",
+      "locale": "pt",
+      "title": "Learn Java Conditionals and Operators Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "41422657-a215-571a-9165-1d4fc23b31cd",
+      "certificationId": "335c30b4-d36f-5985-9ef6-6ab6fa8b0d67",
+      "locale": "en",
+      "title": "Learn Java Conditionals and Operators Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "68abff1a-01b3-5f2e-aaaf-5156df09bb12",
+      "certificationId": "9504d82b-66a3-5dd4-b4bb-343c9b8459ad",
+      "locale": "pt",
+      "title": "Learn Java Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "a602ea13-af6e-5c52-8f68-af91d1bcda04",
+      "certificationId": "9504d82b-66a3-5dd4-b4bb-343c9b8459ad",
+      "locale": "en",
+      "title": "Learn Java Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "46d266d6-b6e7-586d-9ea5-f64d13957b4c",
+      "certificationId": "52069658-60cf-53e0-8fd6-f6aa927c642a",
+      "locale": "pt",
+      "title": "Learn Java Debugging Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "47ab6a22-2f27-5f7a-8d5a-4e0b87db498d",
+      "certificationId": "52069658-60cf-53e0-8fd6-f6aa927c642a",
+      "locale": "en",
+      "title": "Learn Java Debugging Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "5d1fac86-5360-5b1e-8d56-13bf3d8b33cf",
+      "certificationId": "ad3559e1-01d1-50a7-8a75-0f3dfa05ac49",
+      "locale": "pt",
+      "title": "Learn Java Inheritance and Polymorphism Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "cbdcacf9-9bd8-5fb6-ad12-339d930cfa7c",
+      "certificationId": "ad3559e1-01d1-50a7-8a75-0f3dfa05ac49",
+      "locale": "en",
+      "title": "Learn Java Inheritance and Polymorphism Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "bc680a41-c69f-5feb-afbb-639afdd5e70e",
+      "certificationId": "df92193b-12bc-5705-9d91-5cd91b0981cb",
+      "locale": "pt",
+      "title": "Learn Java Loops and Arrays Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "1b03d305-fd98-58d2-9d70-1ccd0c98e2b6",
+      "certificationId": "df92193b-12bc-5705-9d91-5cd91b0981cb",
+      "locale": "en",
+      "title": "Learn Java Loops and Arrays Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "d9392ead-bd22-5972-8d31-67d8d25e6093",
+      "certificationId": "14f6d7e8-05b7-5807-a622-e7b0b905f8fc",
+      "locale": "pt",
+      "title": "Learn Java Object-Oriented Programming Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "05cd666c-0409-5e9d-9dbe-7bb12fdd8292",
+      "certificationId": "14f6d7e8-05b7-5807-a622-e7b0b905f8fc",
+      "locale": "en",
+      "title": "Learn Java Object-Oriented Programming Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "57e0e072-f89c-509a-bbf6-e8cd328e221b",
+      "certificationId": "7c8e338d-f6d6-51ed-942a-82a88404e3b6",
+      "locale": "pt",
+      "title": "Learn JavaScript Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "6ec58ffe-2081-51ed-add7-509f26705dc9",
+      "certificationId": "7c8e338d-f6d6-51ed-942a-82a88404e3b6",
+      "locale": "en",
+      "title": "Learn JavaScript Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "1fde860f-bd0d-5475-8e40-e432ccdb3f03",
+      "certificationId": "b2be3652-0cee-56e9-8338-d40a3ab2f4cb",
+      "locale": "pt",
+      "title": "Learn Node.js Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "4de727f1-ed7a-5afa-af42-f5e360b66c7f",
+      "certificationId": "b2be3652-0cee-56e9-8338-d40a3ab2f4cb",
+      "locale": "en",
+      "title": "Learn Node.js Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "eace37cc-effc-5dd2-9e0a-22f9ba4c987e",
+      "certificationId": "1cbe57a7-0a53-5b0a-91d1-9dec05384ddf",
+      "locale": "pt",
+      "title": "Learn Spring Building an App Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "f2bd8440-0037-55e8-a04c-473a3966a173",
+      "certificationId": "1cbe57a7-0a53-5b0a-91d1-9dec05384ddf",
+      "locale": "en",
+      "title": "Learn Spring Building an App Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "7a34de1b-48b3-5c6e-8ad4-37d703011ef6",
+      "certificationId": "2e3930bf-1438-55fd-a853-3c28eaa435db",
+      "locale": "pt",
+      "title": "Learn Spring Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "fc216963-7ea4-543f-ade3-d17974a923e9",
+      "certificationId": "2e3930bf-1438-55fd-a853-3c28eaa435db",
+      "locale": "en",
+      "title": "Learn Spring Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "938477f7-f8f7-558b-bb20-7c81c7605b22",
+      "certificationId": "bc4bae91-c83c-5255-9cca-23d638d3d986",
+      "locale": "pt",
+      "title": "Learn Spring Fundamentals and Controllers Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "e7a6c538-92d3-52f5-85ac-b4dd1d3f080a",
+      "certificationId": "bc4bae91-c83c-5255-9cca-23d638d3d986",
+      "locale": "en",
+      "title": "Learn Spring Fundamentals and Controllers Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "afd588c0-443c-5927-b8dd-91236fc74b01",
+      "certificationId": "d0e410fb-725d-55b7-87ca-f5cf2b91c03e",
+      "locale": "pt",
+      "title": "Secure Coding Practices in Java Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "f3174e9c-aaf4-5c5f-b6f3-a5f0799bb3e0",
+      "certificationId": "d0e410fb-725d-55b7-87ca-f5cf2b91c03e",
+      "locale": "en",
+      "title": "Secure Coding Practices in Java Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "fa985fe9-71a9-5659-8871-d661c2301e4b",
+      "certificationId": "2154bfd3-60d4-573c-85c6-12d7aca82fb3",
+      "locale": "pt",
+      "title": "Study for the AP Computer Science A Exam (Java) Skill Path",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "5c705ef3-3018-5de4-90a0-b512403e4a2b",
+      "certificationId": "2154bfd3-60d4-573c-85c6-12d7aca82fb3",
+      "locale": "en",
+      "title": "Study for the AP Computer Science A Exam (Java) Skill Path",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "b3468115-1170-5abb-9c84-351917630408",
+      "certificationId": "7b7299d8-fc22-5910-933a-202916d318da",
+      "locale": "pt",
+      "title": "Technical Interview Practice with Java Course",
+      "description": "Certificado emitido por CodeCademy."
+    },
+    {
+      "id": "c7e3e649-4a50-53e8-80ff-4a4abf4246af",
+      "certificationId": "7b7299d8-fc22-5910-933a-202916d318da",
+      "locale": "en",
+      "title": "Technical Interview Practice with Java Course",
+      "description": "Certificate issued by CodeCademy."
+    },
+    {
+      "id": "42d785d0-f4d4-5660-a65f-3ffabb99f13a",
+      "certificationId": "794841e1-9464-5f77-b2a1-a45c6791edd9",
+      "locale": "pt",
+      "title": "Certificado de Participação",
+      "description": "Certificado emitido por CPBR2014."
+    },
+    {
+      "id": "30794654-92bd-5179-80da-dc6cbec0b849",
+      "certificationId": "794841e1-9464-5f77-b2a1-a45c6791edd9",
+      "locale": "en",
+      "title": "Certificado de Participação",
+      "description": "Certificate issued by CPBR2014."
+    },
+    {
+      "id": "8e1022e4-07e3-5583-b54a-f3e39946dd09",
+      "certificationId": "33678fd0-1280-549d-9ea5-e702c694d575",
+      "locale": "pt",
+      "title": "HTML5",
+      "description": "Certificado emitido por Curso em Vídeo. Carga horária: 40 horas."
+    },
+    {
+      "id": "c208e2a0-cea9-513c-bf19-00e503fe7f3a",
+      "certificationId": "33678fd0-1280-549d-9ea5-e702c694d575",
+      "locale": "en",
+      "title": "HTML5",
+      "description": "Certificate issued by Curso em Vídeo. Workload: 40 hours."
+    },
+    {
+      "id": "c1398555-3358-5f13-9a55-965559b8f1a6",
+      "certificationId": "d99e7c82-dbb1-5a44-806a-e2d9e94d3031",
+      "locale": "pt",
+      "title": "Formação Data Experts 2026",
+      "description": "Certificado emitido por DataEX. Carga horária: 20 horas."
+    },
+    {
+      "id": "85f94d28-358c-5ead-8d64-16f0b4aa36be",
+      "certificationId": "d99e7c82-dbb1-5a44-806a-e2d9e94d3031",
+      "locale": "en",
+      "title": "Formação Data Experts 2026",
+      "description": "Certificate issued by DataEX. Workload: 20 hours."
+    },
+    {
+      "id": "158c2602-320d-58c0-8018-d731b79ccd06",
+      "certificationId": "5f48e4ab-6145-56ef-bc82-b5ae47535599",
+      "locale": "pt",
+      "title": "Curso de Lightroom CC",
+      "description": "Certificado emitido por LearnCafe. Carga horária: 1 horas."
+    },
+    {
+      "id": "4756cf01-cb58-590d-9dde-6f8edfea4b01",
+      "certificationId": "5f48e4ab-6145-56ef-bc82-b5ae47535599",
+      "locale": "en",
+      "title": "Curso de Lightroom CC",
+      "description": "Certificate issued by LearnCafe. Workload: 1 hours."
+    },
+    {
+      "id": "f591f7e1-29cd-57b1-a3fa-42b1207eaeeb",
+      "certificationId": "06bbcf51-21ba-596f-a8c6-84e0ce892ad2",
+      "locale": "pt",
+      "title": "NLW Expert - React",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 5 horas."
+    },
+    {
+      "id": "9607b5c7-bae6-59a9-8b9e-126eae83e585",
+      "certificationId": "06bbcf51-21ba-596f-a8c6-84e0ce892ad2",
+      "locale": "en",
+      "title": "NLW Expert - React",
+      "description": "Certificate issued by Rocketseat. Workload: 5 hours."
+    },
+    {
+      "id": "8b527d43-acff-5165-acf3-eecae302c756",
+      "certificationId": "e5ef18b3-552f-54b2-8d2b-f5f5aa1715fc",
+      "locale": "pt",
+      "title": "NLW Journey - Java",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 3 horas."
+    },
+    {
+      "id": "a8eab503-db74-55e3-ac81-435e586518c9",
+      "certificationId": "e5ef18b3-552f-54b2-8d2b-f5f5aa1715fc",
+      "locale": "en",
+      "title": "NLW Journey - Java",
+      "description": "Certificate issued by Rocketseat. Workload: 3 hours."
+    },
+    {
+      "id": "21576d00-b85d-53c0-ae3a-ec134d70ab70",
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "locale": "pt",
+      "title": "NLW Pocket - Javascript - Full-stack Intermediário",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 5 horas."
+    },
+    {
+      "id": "ee64e2d7-0c46-5f25-8285-82db13e79a12",
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "locale": "en",
+      "title": "NLW Pocket - Javascript - Full-stack Intermediário",
+      "description": "Certificate issued by Rocketseat. Workload: 5 hours."
+    },
+    {
+      "id": "23ccd409-4561-5440-a670-749691c0203e",
+      "certificationId": "1b72a0a5-2618-52eb-b2db-1fc7d60d41fc",
+      "locale": "pt",
+      "title": "NLW Unite - Nodejs",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 5 horas."
+    },
+    {
+      "id": "e9333dba-5ba3-55b3-bf6b-6673f9b1c64c",
+      "certificationId": "1b72a0a5-2618-52eb-b2db-1fc7d60d41fc",
+      "locale": "en",
+      "title": "NLW Unite - Nodejs",
+      "description": "Certificate issued by Rocketseat. Workload: 5 hours."
+    },
+    {
+      "id": "85fc60dc-03f5-586c-8444-ccb7b597eeaa",
+      "certificationId": "da891477-d661-52fd-8fc4-feb0f080a473",
+      "locale": "pt",
+      "title": "NLW Unite - React Native",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 6 horas."
+    },
+    {
+      "id": "24e309ad-7b6b-5e6d-a6f3-2d314cfcd2a2",
+      "certificationId": "da891477-d661-52fd-8fc4-feb0f080a473",
+      "locale": "en",
+      "title": "NLW Unite - React Native",
+      "description": "Certificate issued by Rocketseat. Workload: 6 hours."
+    },
+    {
+      "id": "d29bd385-a8b6-5cc0-a3a0-9dba36d5e8c4",
+      "certificationId": "2ad147ba-0536-5850-a360-024cc1b315ed",
+      "locale": "pt",
+      "title": "NLW Unite - Reactjs",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 5 horas."
+    },
+    {
+      "id": "4c9ea500-cb72-5440-adb0-9392e0bcd193",
+      "certificationId": "2ad147ba-0536-5850-a360-024cc1b315ed",
+      "locale": "en",
+      "title": "NLW Unite - Reactjs",
+      "description": "Certificate issued by Rocketseat. Workload: 5 hours."
+    },
+    {
+      "id": "bb35b014-e06c-5b96-8330-2834681ad8d8",
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "locale": "pt",
+      "title": "Node.js",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 50 horas."
+    },
+    {
+      "id": "6b3b4040-a824-517e-9055-ee69125a1287",
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "locale": "en",
+      "title": "Node.js",
+      "description": "Certificate issued by Rocketseat. Workload: 50 hours."
+    },
+    {
+      "id": "4ddd79fb-9ba2-520f-b6ec-bf3c6313b825",
+      "certificationId": "9b7b9d0b-5c3d-57e9-91a5-d961483f84c2",
+      "locale": "pt",
+      "title": "ReactJS - Aprofundando em Hooks",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 7 horas."
+    },
+    {
+      "id": "72c019ad-10f5-596c-952b-550ee92cf729",
+      "certificationId": "9b7b9d0b-5c3d-57e9-91a5-d961483f84c2",
+      "locale": "en",
+      "title": "ReactJS - Aprofundando em Hooks",
+      "description": "Certificate issued by Rocketseat. Workload: 7 hours."
+    },
+    {
+      "id": "e0fbff49-2228-5af4-ab75-7701a0976618",
+      "certificationId": "cd7381c7-6851-5112-b2b3-09bda0bfc78f",
+      "locale": "pt",
+      "title": "ReactJS - Aprofundando em Next.js",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 11 horas."
+    },
+    {
+      "id": "3a612381-c36e-54b1-a82d-27f46fd1376a",
+      "certificationId": "cd7381c7-6851-5112-b2b3-09bda0bfc78f",
+      "locale": "en",
+      "title": "ReactJS - Aprofundando em Next.js",
+      "description": "Certificate issued by Rocketseat. Workload: 11 hours."
+    },
+    {
+      "id": "d3ec68c7-acf7-5b89-b078-1386a92d4478",
+      "certificationId": "343a0818-986a-5b6e-9ff6-2f886e2e657a",
+      "locale": "pt",
+      "title": "ReactJS - Design System",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 5 horas."
+    },
+    {
+      "id": "9cbaf5b8-5110-5d68-8a3a-d9337ce0ebd4",
+      "certificationId": "343a0818-986a-5b6e-9ff6-2f886e2e657a",
+      "locale": "en",
+      "title": "ReactJS - Design System",
+      "description": "Certificate issued by Rocketseat. Workload: 5 hours."
+    },
+    {
+      "id": "66383ebb-b9f9-55cc-82a8-f50b337070a0",
+      "certificationId": "a0f147c3-2784-5a8a-b5b0-75e593bd4790",
+      "locale": "pt",
+      "title": "ReactJS - Fundamentos do Next.js",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 5 horas."
+    },
+    {
+      "id": "9f8d6792-483d-5970-a633-e3845df9c7bf",
+      "certificationId": "a0f147c3-2784-5a8a-b5b0-75e593bd4790",
+      "locale": "en",
+      "title": "ReactJS - Fundamentos do Next.js",
+      "description": "Certificate issued by Rocketseat. Workload: 5 hours."
+    },
+    {
+      "id": "4312d815-ece1-54c3-b205-ef90e33bb17a",
+      "certificationId": "8404f73c-b749-510c-8244-57c5638e2ec4",
+      "locale": "pt",
+      "title": "ReactJS - HTTP e Performance",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 4 horas."
+    },
+    {
+      "id": "81a22e75-be28-55f1-9418-080c3b1c1107",
+      "certificationId": "8404f73c-b749-510c-8244-57c5638e2ec4",
+      "locale": "en",
+      "title": "ReactJS - HTTP e Performance",
+      "description": "Certificate issued by Rocketseat. Workload: 4 hours."
+    },
+    {
+      "id": "bd5ae1b0-d77d-5475-b4fb-733adf2d10ca",
+      "certificationId": "819b27c8-d920-54b9-bad4-f85300a1f5b1",
+      "locale": "pt",
+      "title": "ReactJS - Integrando Frontend e Backend",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 9 horas."
+    },
+    {
+      "id": "77ad4f5a-ba7d-5708-a8a6-a1768c7bdf1d",
+      "certificationId": "819b27c8-d920-54b9-bad4-f85300a1f5b1",
+      "locale": "en",
+      "title": "ReactJS - Integrando Frontend e Backend",
+      "description": "Certificate issued by Rocketseat. Workload: 9 hours."
+    },
+    {
+      "id": "e932fafd-7d03-5eac-bb4e-8e49f7f162cb",
+      "certificationId": "5155834b-b4e6-58bb-9ae2-edad8f20e334",
+      "locale": "pt",
+      "title": "ReactJS 2022",
+      "description": "Certificado emitido por Rocketseat. Carga horária: 50 horas."
+    },
+    {
+      "id": "7afa478d-7525-529c-831b-3255147dcaff",
+      "certificationId": "5155834b-b4e6-58bb-9ae2-edad8f20e334",
+      "locale": "en",
+      "title": "ReactJS 2022",
+      "description": "Certificate issued by Rocketseat. Workload: 50 hours."
+    },
+    {
+      "id": "fc247eeb-71dd-58d9-9b4b-ed8ab0931686",
+      "certificationId": "81060b09-e97b-54b3-8ff6-0aed56fd6353",
+      "locale": "pt",
+      "title": "Rocketseat- Curso Gratuito de Java",
+      "description": "Certificado emitido por Rocketseat- Curso Gratuito de Java. Carga horária: 5 horas."
+    },
+    {
+      "id": "03e16065-ad25-5f45-a042-73ce0ab33d13",
+      "certificationId": "81060b09-e97b-54b3-8ff6-0aed56fd6353",
+      "locale": "en",
+      "title": "Rocketseat- Curso Gratuito de Java",
+      "description": "Certificate issued by Rocketseat- Curso Gratuito de Java. Workload: 5 hours."
+    },
+    {
+      "id": "60cb90c9-81ce-520e-a587-a72cefc8961d",
+      "certificationId": "5e80f457-b64e-5edd-9d28-e0c5eb94e364",
+      "locale": "pt",
+      "title": "Rocketseat- DDD no Node.js",
+      "description": "Certificado emitido por Rocketseat- DDD no Node.js. Carga horária: 8 horas."
+    },
+    {
+      "id": "b968e20d-f788-5086-9bc1-3306105e7151",
+      "certificationId": "5e80f457-b64e-5edd-9d28-e0c5eb94e364",
+      "locale": "en",
+      "title": "Rocketseat- DDD no Node.js",
+      "description": "Certificate issued by Rocketseat- DDD no Node.js. Workload: 8 hours."
+    },
+    {
+      "id": "009ea652-f8b1-56ec-b201-d7320e75f5f5",
+      "certificationId": "4067c02c-e1d1-55f6-b6bd-b1500435351e",
+      "locale": "pt",
+      "title": "Configuração de Redes",
+      "description": "Certificado emitido por Senai."
+    },
+    {
+      "id": "c9b00f49-b401-5e7b-8f08-05f87e5239af",
+      "certificationId": "4067c02c-e1d1-55f6-b6bd-b1500435351e",
+      "locale": "en",
+      "title": "Configuração de Redes",
+      "description": "Certificate issued by Senai."
+    },
+    {
+      "id": "c297f301-e298-5365-9f7f-082ed6afc6d8",
+      "certificationId": "32372f43-2ffc-5c1a-97f4-adc787412f07",
+      "locale": "pt",
+      "title": "Montagem e Manutenção de Microcomputadores",
+      "description": "Certificado emitido por Senai."
+    },
+    {
+      "id": "4f75fba1-3daf-59b1-a93f-e75e32cd3e8c",
+      "certificationId": "32372f43-2ffc-5c1a-97f4-adc787412f07",
+      "locale": "en",
+      "title": "Montagem e Manutenção de Microcomputadores",
+      "description": "Certificate issued by Senai."
+    },
+    {
+      "id": "2384859a-f8db-5066-840d-7e8f8eb1fde4",
+      "certificationId": "759cf48c-f021-53ca-b67f-00b9a4dbab16",
+      "locale": "pt",
+      "title": "SuperMeetup 2023",
+      "description": "Certificado emitido por WordPresss. Carga horária: 8 horas."
+    },
+    {
+      "id": "08f03411-b9e4-5fdb-8db4-0bcf01a4cf33",
+      "certificationId": "759cf48c-f021-53ca-b67f-00b9a4dbab16",
+      "locale": "en",
+      "title": "SuperMeetup 2023",
+      "description": "Certificate issued by WordPresss. Workload: 8 hours."
     }
   ],
   "certificationSkills": [
@@ -5990,6 +8510,630 @@
     {
       "certificationId": "6fa9867e-9e87-5898-882f-47f8ec06b726",
       "skillId": "4690a1f6-d644-5f1d-a2a9-c155a952b3d1"
+    },
+    {
+      "certificationId": "e60f0580-c1b0-59bb-8835-cef731b0affb",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "e60f0580-c1b0-59bb-8835-cef731b0affb",
+      "skillId": "c6152b18-aeb4-4680-a721-09b1f23cd011"
+    },
+    {
+      "certificationId": "e60f0580-c1b0-59bb-8835-cef731b0affb",
+      "skillId": "aecd7369-7a6d-40d4-9593-df6905097014"
+    },
+    {
+      "certificationId": "e60f0580-c1b0-59bb-8835-cef731b0affb",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "1cc7897b-1060-5c76-bac8-2a994191d10b",
+      "skillId": "2f2f8bb5-0a92-5433-866e-2b6cc5e82272"
+    },
+    {
+      "certificationId": "1cc7897b-1060-5c76-bac8-2a994191d10b",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "c118f0ac-d048-5df9-a41b-42eae36b3f83",
+      "skillId": "14854d89-5348-46bb-a6a4-4924072a79c9"
+    },
+    {
+      "certificationId": "32bb6075-89d5-5d3c-bec2-9f5896a8f044",
+      "skillId": "aecd7369-7a6d-40d4-9593-df6905097014"
+    },
+    {
+      "certificationId": "32bb6075-89d5-5d3c-bec2-9f5896a8f044",
+      "skillId": "6f457484-d81a-4c01-ad9c-e0cd51d477dd"
+    },
+    {
+      "certificationId": "147173f7-3ea9-538d-a98c-710e3adc0631",
+      "skillId": "aecd7369-7a6d-40d4-9593-df6905097014"
+    },
+    {
+      "certificationId": "147173f7-3ea9-538d-a98c-710e3adc0631",
+      "skillId": "6f457484-d81a-4c01-ad9c-e0cd51d477dd"
+    },
+    {
+      "certificationId": "55ed2101-19eb-576d-8e63-96384f0a3a6f",
+      "skillId": "aecd7369-7a6d-40d4-9593-df6905097014"
+    },
+    {
+      "certificationId": "55ed2101-19eb-576d-8e63-96384f0a3a6f",
+      "skillId": "6f457484-d81a-4c01-ad9c-e0cd51d477dd"
+    },
+    {
+      "certificationId": "230dc752-ba2b-5c39-bdd1-49d3916b60e2",
+      "skillId": "16134f6d-9adf-4ae5-82f8-6a957117e2d9"
+    },
+    {
+      "certificationId": "d9185cef-b2c3-5dec-b6da-958c68574662",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "d9185cef-b2c3-5dec-b6da-958c68574662",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "568fab5a-79fc-5cbe-94fe-50b92f44f69e",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "568fab5a-79fc-5cbe-94fe-50b92f44f69e",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "60c44d3a-8985-5967-bc33-07689a37f605",
+      "skillId": "0930bcb3-a1d6-4023-8dba-ccdf4891da85"
+    },
+    {
+      "certificationId": "60c44d3a-8985-5967-bc33-07689a37f605",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "ee6cdd14-f3d0-5aeb-9ea8-22210435d184",
+      "skillId": "0930bcb3-a1d6-4023-8dba-ccdf4891da85"
+    },
+    {
+      "certificationId": "6b6ad8f6-2ec3-599b-a6ad-47c6afd97eef",
+      "skillId": "0930bcb3-a1d6-4023-8dba-ccdf4891da85"
+    },
+    {
+      "certificationId": "6b6ad8f6-2ec3-599b-a6ad-47c6afd97eef",
+      "skillId": "6f457484-d81a-4c01-ad9c-e0cd51d477dd"
+    },
+    {
+      "certificationId": "6bb752d5-6acb-582b-a24e-f847867c3c00",
+      "skillId": "6f457484-d81a-4c01-ad9c-e0cd51d477dd"
+    },
+    {
+      "certificationId": "cdc09c28-b555-568d-a971-98fb2ea7aa06",
+      "skillId": "2f2f8bb5-0a92-5433-866e-2b6cc5e82272"
+    },
+    {
+      "certificationId": "6a645973-7746-5d06-acb8-f1dc54b5bdad",
+      "skillId": "6f9f9108-dad2-554a-aecc-8cbfc430737b"
+    },
+    {
+      "certificationId": "6a645973-7746-5d06-acb8-f1dc54b5bdad",
+      "skillId": "16134f6d-9adf-4ae5-82f8-6a957117e2d9"
+    },
+    {
+      "certificationId": "6a645973-7746-5d06-acb8-f1dc54b5bdad",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "e0a3c7c2-bd83-5d3e-94b3-8917ca761cb8",
+      "skillId": "6f9f9108-dad2-554a-aecc-8cbfc430737b"
+    },
+    {
+      "certificationId": "e0a3c7c2-bd83-5d3e-94b3-8917ca761cb8",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "80a607ac-6a70-5424-9165-2c80279e4635",
+      "skillId": "2b562403-b51b-4e13-bfd7-ac0809d9e92d"
+    },
+    {
+      "certificationId": "80a607ac-6a70-5424-9165-2c80279e4635",
+      "skillId": "6f9f9108-dad2-554a-aecc-8cbfc430737b"
+    },
+    {
+      "certificationId": "80a607ac-6a70-5424-9165-2c80279e4635",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "6bb4b37c-5f66-5f20-8329-fbbc19863edd",
+      "skillId": "50e60b70-b218-4203-9206-53864a89c0e9"
+    },
+    {
+      "certificationId": "6bb4b37c-5f66-5f20-8329-fbbc19863edd",
+      "skillId": "2f2f8bb5-0a92-5433-866e-2b6cc5e82272"
+    },
+    {
+      "certificationId": "1ee86a8b-177a-5782-89ff-14eefb45ee05",
+      "skillId": "e63e3ca6-400a-49fb-bea2-8b1c1febf194"
+    },
+    {
+      "certificationId": "1ee86a8b-177a-5782-89ff-14eefb45ee05",
+      "skillId": "6f457484-d81a-4c01-ad9c-e0cd51d477dd"
+    },
+    {
+      "certificationId": "5d150b9e-f1c8-5004-8a8c-d3bf7aa6831f",
+      "skillId": "5974920f-3dca-4c7e-b1f0-83cbec34f254"
+    },
+    {
+      "certificationId": "5d150b9e-f1c8-5004-8a8c-d3bf7aa6831f",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "224b9ec1-c19b-5d49-a0ba-cec9666c8aea",
+      "skillId": "5974920f-3dca-4c7e-b1f0-83cbec34f254"
+    },
+    {
+      "certificationId": "559ae849-d543-5cef-910a-0bbf82d9b2f5",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
+    },
+    {
+      "certificationId": "fd26d290-0bbd-573b-ad42-063354f61318",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "8c4781c6-ea52-5e16-bce9-44e7d5333c95",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "6ee3c31b-4f65-5323-8b3a-0a6c6f1c01b6",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "5375f043-ddb7-57e8-8420-749d4a0b5021",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "7c002c06-4677-5843-8207-2c6343784778",
+      "skillId": "2f2f8bb5-0a92-5433-866e-2b6cc5e82272"
+    },
+    {
+      "certificationId": "f9c039ae-c89d-5170-95d1-b83e47a0e4a0",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "6f1257b3-a8f7-51f4-a6f0-54bc149a8479",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "d657344f-6a99-5e5a-b9f6-7f72ef0749e1",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "319153dd-4c15-5c99-a734-65145531d9b2",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "1ac2fb5d-cbb2-593b-b65d-4bb66e8a99a9",
+      "skillId": "dd947804-5408-4077-b379-28cb6d694ed5"
+    },
+    {
+      "certificationId": "1ac2fb5d-cbb2-593b-b65d-4bb66e8a99a9",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "d9d71eea-b977-5a52-ad55-ba8154ce9361",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "339d8e3f-1098-51cc-97f5-88e93a748096",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "38b5a5ba-c61e-5a30-9f3b-26161da1b41d",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "38b5a5ba-c61e-5a30-9f3b-26161da1b41d",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "ad2358cb-3965-5a61-88dd-5ad0237bbdb4",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "335c30b4-d36f-5985-9ef6-6ab6fa8b0d67",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "9504d82b-66a3-5dd4-b4bb-343c9b8459ad",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "52069658-60cf-53e0-8fd6-f6aa927c642a",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "ad3559e1-01d1-50a7-8a75-0f3dfa05ac49",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "df92193b-12bc-5705-9d91-5cd91b0981cb",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "14f6d7e8-05b7-5807-a622-e7b0b905f8fc",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "7c8e338d-f6d6-51ed-942a-82a88404e3b6",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "7c8e338d-f6d6-51ed-942a-82a88404e3b6",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "b2be3652-0cee-56e9-8338-d40a3ab2f4cb",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "b2be3652-0cee-56e9-8338-d40a3ab2f4cb",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "certificationId": "1cbe57a7-0a53-5b0a-91d1-9dec05384ddf",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "2e3930bf-1438-55fd-a853-3c28eaa435db",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "bc4bae91-c83c-5255-9cca-23d638d3d986",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "d0e410fb-725d-55b7-87ca-f5cf2b91c03e",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "2154bfd3-60d4-573c-85c6-12d7aca82fb3",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "7b7299d8-fc22-5910-933a-202916d318da",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "33678fd0-1280-549d-9ea5-e702c694d575",
+      "skillId": "aecd7369-7a6d-40d4-9593-df6905097014"
+    },
+    {
+      "certificationId": "d99e7c82-dbb1-5a44-806a-e2d9e94d3031",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "06bbcf51-21ba-596f-a8c6-84e0ce892ad2",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "certificationId": "06bbcf51-21ba-596f-a8c6-84e0ce892ad2",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "certificationId": "06bbcf51-21ba-596f-a8c6-84e0ce892ad2",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "06bbcf51-21ba-596f-a8c6-84e0ce892ad2",
+      "skillId": "6f457484-d81a-4c01-ad9c-e0cd51d477dd"
+    },
+    {
+      "certificationId": "06bbcf51-21ba-596f-a8c6-84e0ce892ad2",
+      "skillId": "4b1868e1-b6a9-4d50-a897-fb797c72478e"
+    },
+    {
+      "certificationId": "e5ef18b3-552f-54b2-8d2b-f5f5aa1715fc",
+      "skillId": "dd947804-5408-4077-b379-28cb6d694ed5"
+    },
+    {
+      "certificationId": "e5ef18b3-552f-54b2-8d2b-f5f5aa1715fc",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "e5ef18b3-552f-54b2-8d2b-f5f5aa1715fc",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "9605f180-b4c4-4bfe-9213-9871b1576777"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "6f9f9108-dad2-554a-aecc-8cbfc430737b"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "50e60b70-b218-4203-9206-53864a89c0e9"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "6f457484-d81a-4c01-ad9c-e0cd51d477dd"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "16134f6d-9adf-4ae5-82f8-6a957117e2d9"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "4b1868e1-b6a9-4d50-a897-fb797c72478e"
+    },
+    {
+      "certificationId": "39efb280-ce12-5e78-a182-bd08d7f3d828",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "1b72a0a5-2618-52eb-b2db-1fc7d60d41fc",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "certificationId": "1b72a0a5-2618-52eb-b2db-1fc7d60d41fc",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "1b72a0a5-2618-52eb-b2db-1fc7d60d41fc",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "certificationId": "1b72a0a5-2618-52eb-b2db-1fc7d60d41fc",
+      "skillId": "6f9f9108-dad2-554a-aecc-8cbfc430737b"
+    },
+    {
+      "certificationId": "1b72a0a5-2618-52eb-b2db-1fc7d60d41fc",
+      "skillId": "b23ecab0-28a1-446e-a24c-38f0fe6c2e3b"
+    },
+    {
+      "certificationId": "1b72a0a5-2618-52eb-b2db-1fc7d60d41fc",
+      "skillId": "16134f6d-9adf-4ae5-82f8-6a957117e2d9"
+    },
+    {
+      "certificationId": "1b72a0a5-2618-52eb-b2db-1fc7d60d41fc",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "da891477-d661-52fd-8fc4-feb0f080a473",
+      "skillId": "68997e1d-f47f-5fa4-ad23-b0474cd60283"
+    },
+    {
+      "certificationId": "da891477-d661-52fd-8fc4-feb0f080a473",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "certificationId": "da891477-d661-52fd-8fc4-feb0f080a473",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "certificationId": "da891477-d661-52fd-8fc4-feb0f080a473",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "2ad147ba-0536-5850-a360-024cc1b315ed",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "certificationId": "2ad147ba-0536-5850-a360-024cc1b315ed",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "certificationId": "2ad147ba-0536-5850-a360-024cc1b315ed",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "2ad147ba-0536-5850-a360-024cc1b315ed",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "certificationId": "2ad147ba-0536-5850-a360-024cc1b315ed",
+      "skillId": "6f457484-d81a-4c01-ad9c-e0cd51d477dd"
+    },
+    {
+      "certificationId": "2ad147ba-0536-5850-a360-024cc1b315ed",
+      "skillId": "4b1868e1-b6a9-4d50-a897-fb797c72478e"
+    },
+    {
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "skillId": "be53910c-0ff9-401f-98fb-be15af8e5408"
+    },
+    {
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "skillId": "dd947804-5408-4077-b379-28cb6d694ed5"
+    },
+    {
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "skillId": "50e60b70-b218-4203-9206-53864a89c0e9"
+    },
+    {
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "skillId": "068024f2-1272-4b41-8d1a-bce8819a80c9"
+    },
+    {
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "skillId": "b23ecab0-28a1-446e-a24c-38f0fe6c2e3b"
+    },
+    {
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "skillId": "8bb7e2f7-5643-48b5-98b0-c429d1308776"
+    },
+    {
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "skillId": "9417e223-b090-45d3-904e-56f64dda6c2d"
+    },
+    {
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "skillId": "93567215-ffb5-58af-8a65-f1dae8917c97"
+    },
+    {
+      "certificationId": "491917b1-ed06-5068-a8d8-84b81d7e1c77",
+      "skillId": "16134f6d-9adf-4ae5-82f8-6a957117e2d9"
+    },
+    {
+      "certificationId": "9b7b9d0b-5c3d-57e9-91a5-d961483f84c2",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "certificationId": "9b7b9d0b-5c3d-57e9-91a5-d961483f84c2",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "9b7b9d0b-5c3d-57e9-91a5-d961483f84c2",
+      "skillId": "6f457484-d81a-4c01-ad9c-e0cd51d477dd"
+    },
+    {
+      "certificationId": "cd7381c7-6851-5112-b2b3-09bda0bfc78f",
+      "skillId": "9b205bfd-9e16-4b88-824b-a303d20a4c50"
+    },
+    {
+      "certificationId": "cd7381c7-6851-5112-b2b3-09bda0bfc78f",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "cd7381c7-6851-5112-b2b3-09bda0bfc78f",
+      "skillId": "f5361cf9-8551-5ea3-b84d-7cf1a5b6ead4"
+    },
+    {
+      "certificationId": "cd7381c7-6851-5112-b2b3-09bda0bfc78f",
+      "skillId": "5974920f-3dca-4c7e-b1f0-83cbec34f254"
+    },
+    {
+      "certificationId": "cd7381c7-6851-5112-b2b3-09bda0bfc78f",
+      "skillId": "93567215-ffb5-58af-8a65-f1dae8917c97"
+    },
+    {
+      "certificationId": "cd7381c7-6851-5112-b2b3-09bda0bfc78f",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "343a0818-986a-5b6e-9ff6-2f886e2e657a",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "343a0818-986a-5b6e-9ff6-2f886e2e657a",
+      "skillId": "2f2f8bb5-0a92-5433-866e-2b6cc5e82272"
+    },
+    {
+      "certificationId": "343a0818-986a-5b6e-9ff6-2f886e2e657a",
+      "skillId": "c0e62299-e317-5daa-9f50-89efce4330f3"
+    },
+    {
+      "certificationId": "343a0818-986a-5b6e-9ff6-2f886e2e657a",
+      "skillId": "ff5c8378-c9cc-55f1-bdd3-bd058c4ad29f"
+    },
+    {
+      "certificationId": "343a0818-986a-5b6e-9ff6-2f886e2e657a",
+      "skillId": "f5361cf9-8551-5ea3-b84d-7cf1a5b6ead4"
+    },
+    {
+      "certificationId": "343a0818-986a-5b6e-9ff6-2f886e2e657a",
+      "skillId": "ecde3bd8-b8df-58b6-a553-7aed0e386817"
+    },
+    {
+      "certificationId": "a0f147c3-2784-5a8a-b5b0-75e593bd4790",
+      "skillId": "9b205bfd-9e16-4b88-824b-a303d20a4c50"
+    },
+    {
+      "certificationId": "a0f147c3-2784-5a8a-b5b0-75e593bd4790",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "a0f147c3-2784-5a8a-b5b0-75e593bd4790",
+      "skillId": "6f457484-d81a-4c01-ad9c-e0cd51d477dd"
+    },
+    {
+      "certificationId": "a0f147c3-2784-5a8a-b5b0-75e593bd4790",
+      "skillId": "5974920f-3dca-4c7e-b1f0-83cbec34f254"
+    },
+    {
+      "certificationId": "8404f73c-b749-510c-8244-57c5638e2ec4",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "819b27c8-d920-54b9-bad4-f85300a1f5b1",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "5155834b-b4e6-58bb-9ae2-edad8f20e334",
+      "skillId": "4c5998b8-15d5-4cda-8154-d50e2cb1aeee"
+    },
+    {
+      "certificationId": "5155834b-b4e6-58bb-9ae2-edad8f20e334",
+      "skillId": "9b205bfd-9e16-4b88-824b-a303d20a4c50"
+    },
+    {
+      "certificationId": "5155834b-b4e6-58bb-9ae2-edad8f20e334",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "5155834b-b4e6-58bb-9ae2-edad8f20e334",
+      "skillId": "ff5c8378-c9cc-55f1-bdd3-bd058c4ad29f"
+    },
+    {
+      "certificationId": "5155834b-b4e6-58bb-9ae2-edad8f20e334",
+      "skillId": "f5361cf9-8551-5ea3-b84d-7cf1a5b6ead4"
+    },
+    {
+      "certificationId": "81060b09-e97b-54b3-8ff6-0aed56fd6353",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "81060b09-e97b-54b3-8ff6-0aed56fd6353",
+      "skillId": "823a28aa-a488-4a48-9d76-3bfee341eda9"
+    },
+    {
+      "certificationId": "81060b09-e97b-54b3-8ff6-0aed56fd6353",
+      "skillId": "0903ea19-c98f-490b-b7cf-95e2332b6f54"
+    },
+    {
+      "certificationId": "5e80f457-b64e-5edd-9d28-e0c5eb94e364",
+      "skillId": "5bdb5b60-4b4b-4e3c-9a08-fd402ca0d52d"
+    },
+    {
+      "certificationId": "5e80f457-b64e-5edd-9d28-e0c5eb94e364",
+      "skillId": "d82bab25-e819-49dd-8b52-11b9e3a0e86c"
+    },
+    {
+      "certificationId": "5e80f457-b64e-5edd-9d28-e0c5eb94e364",
+      "skillId": "8bb7e2f7-5643-48b5-98b0-c429d1308776"
+    },
+    {
+      "certificationId": "759cf48c-f021-53ca-b67f-00b9a4dbab16",
+      "skillId": "3674b17b-0184-4fb6-8348-a86e199daaa5"
     }
   ],
   "imageAssets": [

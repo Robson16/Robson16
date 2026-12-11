@@ -45,6 +45,116 @@ async function createMany(delegate, rows) {
   }
 }
 
+function validateFixture(fixture) {
+  const sections = [
+    'languages',
+    'profiles',
+    'profileTranslations',
+    'socialLinks',
+    'spokenLanguages',
+    'spokenLanguageTranslations',
+    'educations',
+    'educationTranslations',
+    'features',
+    'featureTranslations',
+    'skills',
+    'skillTranslations',
+    'experiences',
+    'experienceTranslations',
+    'projects',
+    'projectTranslations',
+    'projectImages',
+    'projectLinks',
+    'projectSkills',
+    'experienceSkills',
+    'experienceProjects',
+    'certifications',
+    'certificationTranslations',
+    'certificationSkills',
+    'imageAssets',
+  ]
+
+  for (const section of sections) {
+    if (!Array.isArray(fixture[section])) {
+      throw new Error(`Missing or invalid seed section: ${section}`)
+    }
+  }
+
+  const unknownSections = Object.keys(fixture).filter(
+    (section) => !sections.includes(section),
+  )
+  if (unknownSections.length > 0) {
+    throw new Error(`Unknown seed section(s): ${unknownSections.join(', ')}`)
+  }
+
+  const certificationIds = new Set(
+    fixture.certifications.map((certification) => certification.id),
+  )
+  for (const certification of fixture.certifications) {
+    if (!certification.issuer || !certification.issuedAt) {
+      throw new Error(
+        `Incomplete certification record: ${certification.id ?? 'missing id'}`,
+      )
+    }
+    if (
+      certification.parentId &&
+      !certificationIds.has(certification.parentId)
+    ) {
+      throw new Error(
+        `Certification references unknown parent: ${certification.parentId}`,
+      )
+    }
+  }
+
+  const certificationLocales = new Map(
+    [...certificationIds].map((certificationId) => [
+      certificationId,
+      new Set(),
+    ]),
+  )
+  for (const translation of fixture.certificationTranslations) {
+    if (!certificationIds.has(translation.certificationId)) {
+      throw new Error(
+        `Certification translation references unknown certification: ${translation.certificationId}`,
+      )
+    }
+    if (!translation.locale || !translation.title) {
+      throw new Error(
+        `Incomplete certification translation: ${translation.id ?? 'missing id'}`,
+      )
+    }
+    certificationLocales
+      .get(translation.certificationId)
+      .add(translation.locale)
+  }
+
+  for (const [certificationId, locales] of certificationLocales) {
+    if (!locales.has('pt') || !locales.has('en')) {
+      throw new Error(
+        `Certification must have pt and en translations: ${certificationId}`,
+      )
+    }
+  }
+
+  const skillIds = new Set(fixture.skills.map((skill) => skill.id))
+  for (const relation of fixture.certificationSkills) {
+    if (
+      !certificationIds.has(relation.certificationId) ||
+      !skillIds.has(relation.skillId)
+    ) {
+      throw new Error(
+        `Invalid certification skill relation: ${relation.certificationId} / ${relation.skillId}`,
+      )
+    }
+  }
+
+  console.log(
+    `✅ Seed validado: ${sections
+      .map((section) => `${fixture[section].length} ${section}`)
+      .join(', ')}`,
+  )
+}
+
 async function uploadSeedAssets(assets) {
   const assetUrls = new Map()
   const publicUrl = new URL(process.env.CLOUDFLARE_PUBLIC_URL)
@@ -84,6 +194,7 @@ async function main() {
   const fixture = JSON.parse(
     await readFile(new URL('./seed-data.json', import.meta.url), 'utf8'),
   )
+  validateFixture(fixture)
   console.log(`📷 Enviando ${fixture.imageAssets.length} imagens do seed...`)
   const assetUrls = await uploadSeedAssets(fixture.imageAssets)
   const profiles = fixture.profiles.map((profile) => {

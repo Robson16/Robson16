@@ -253,10 +253,10 @@
 
 ### Story 9.9: Administração de Certificações e Cursos
 
-- [ ] Criar uma área administrativa com listagem, criação, edição e exclusão de certificações e cursos.
-- [ ] Administrar emissor, tipo, data, carga horária, credenciais, ordem e visibilidade no currículo.
-- [ ] Gerenciar traduções por idioma, skills relacionadas e hierarquia opcional entre formações e módulos.
-- [ ] Validar os dados nas actions e apresentar feedback de sucesso e erro no painel.
+- [x] Criar uma área administrativa com listagem, criação, edição e exclusão de certificações e cursos.
+- [x] Administrar emissor, tipo, data, carga horária, credenciais, ordem e visibilidade no currículo.
+- [x] Gerenciar traduções por idioma, skills relacionadas e hierarquia opcional entre formações e módulos.
+- [x] Validar os dados nas actions e apresentar feedback de sucesso e erro no painel.
 
 ---
 

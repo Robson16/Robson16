@@ -5,6 +5,7 @@ import { useLocale } from 'next-intl'
 import { useState } from 'react'
 import { AiOutlineHome } from 'react-icons/ai'
 import {
+  LuAward,
   LuBriefcase,
   LuChevronDown,
   LuCode,
@@ -55,6 +56,12 @@ export default function AdminSidebar() {
       label: 'Education',
       basePath: '/admin/education',
       icon: <MdOutlineSchool className="text-emerald-500" size={18} />,
+    },
+    {
+      id: 'certifications',
+      label: 'Certifications',
+      basePath: '/admin/certifications',
+      icon: <LuAward className="text-emerald-500" size={18} />,
     },
     {
       id: 'skills',
