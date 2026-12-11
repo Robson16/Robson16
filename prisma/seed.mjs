@@ -217,65 +217,71 @@ async function main() {
 
   console.log('🌱 Iniciando o seeding dos dados do portfólio...')
 
-  await prisma.$transaction(async (tx) => {
-    await tx.experienceProject.deleteMany()
-    await tx.projectSkill.deleteMany()
-    await tx.experienceSkill.deleteMany()
-    await tx.projectLink.deleteMany()
-    await tx.projectImage.deleteMany()
-    await tx.projectTranslation.deleteMany()
-    await tx.experienceTranslation.deleteMany()
-    await tx.skillTranslation.deleteMany()
-    await tx.educationTranslation.deleteMany()
-    await tx.featureTranslation.deleteMany()
-    await tx.profileTranslation.deleteMany()
-    await tx.spokenLanguageTranslation.deleteMany()
-    await tx.certificationSkill.deleteMany()
-    await tx.certificationTranslation.deleteMany()
+  await prisma.$transaction(
+    async (tx) => {
+      await tx.experienceProject.deleteMany()
+      await tx.projectSkill.deleteMany()
+      await tx.experienceSkill.deleteMany()
+      await tx.projectLink.deleteMany()
+      await tx.projectImage.deleteMany()
+      await tx.projectTranslation.deleteMany()
+      await tx.experienceTranslation.deleteMany()
+      await tx.skillTranslation.deleteMany()
+      await tx.educationTranslation.deleteMany()
+      await tx.featureTranslation.deleteMany()
+      await tx.profileTranslation.deleteMany()
+      await tx.spokenLanguageTranslation.deleteMany()
+      await tx.certificationSkill.deleteMany()
+      await tx.certificationTranslation.deleteMany()
 
-    await tx.project.deleteMany()
-    await tx.experience.deleteMany()
-    await tx.certification.deleteMany()
-    await tx.skill.deleteMany()
-    await tx.education.deleteMany()
-    await tx.feature.deleteMany()
-    await tx.socialLink.deleteMany()
-    await tx.profile.deleteMany()
-    await tx.language.deleteMany()
-    await tx.spokenLanguage.deleteMany()
+      await tx.project.deleteMany()
+      await tx.experience.deleteMany()
+      await tx.certification.deleteMany()
+      await tx.skill.deleteMany()
+      await tx.education.deleteMany()
+      await tx.feature.deleteMany()
+      await tx.socialLink.deleteMany()
+      await tx.profile.deleteMany()
+      await tx.language.deleteMany()
+      await tx.spokenLanguage.deleteMany()
 
-    await createMany(tx.language, fixture.languages)
-    await createMany(tx.profile, profiles)
-    await createMany(tx.spokenLanguage, fixture.spokenLanguages)
-    await createMany(
-      tx.spokenLanguageTranslation,
-      fixture.spokenLanguageTranslations,
-    )
-    await createMany(tx.socialLink, fixture.socialLinks)
-    await createMany(tx.education, fixture.educations)
-    await createMany(tx.feature, fixture.features)
-    await createMany(tx.skill, fixture.skills)
-    await createMany(tx.experience, fixture.experiences)
-    await createMany(tx.project, fixture.projects)
-    await createMany(tx.certification, fixture.certifications)
+      await createMany(tx.language, fixture.languages)
+      await createMany(tx.profile, profiles)
+      await createMany(tx.spokenLanguage, fixture.spokenLanguages)
+      await createMany(
+        tx.spokenLanguageTranslation,
+        fixture.spokenLanguageTranslations,
+      )
+      await createMany(tx.socialLink, fixture.socialLinks)
+      await createMany(tx.education, fixture.educations)
+      await createMany(tx.feature, fixture.features)
+      await createMany(tx.skill, fixture.skills)
+      await createMany(tx.experience, fixture.experiences)
+      await createMany(tx.project, fixture.projects)
+      await createMany(tx.certification, fixture.certifications)
 
-    await createMany(tx.profileTranslation, fixture.profileTranslations)
-    await createMany(tx.educationTranslation, fixture.educationTranslations)
-    await createMany(tx.featureTranslation, fixture.featureTranslations)
-    await createMany(tx.skillTranslation, fixture.skillTranslations)
-    await createMany(tx.experienceTranslation, fixture.experienceTranslations)
-    await createMany(tx.projectTranslation, fixture.projectTranslations)
-    await createMany(tx.projectImage, projectImages)
-    await createMany(tx.projectLink, fixture.projectLinks)
-    await createMany(tx.projectSkill, fixture.projectSkills)
-    await createMany(tx.experienceSkill, fixture.experienceSkills)
-    await createMany(tx.experienceProject, fixture.experienceProjects)
-    await createMany(
-      tx.certificationTranslation,
-      fixture.certificationTranslations,
-    )
-    await createMany(tx.certificationSkill, fixture.certificationSkills)
-  })
+      await createMany(tx.profileTranslation, fixture.profileTranslations)
+      await createMany(tx.educationTranslation, fixture.educationTranslations)
+      await createMany(tx.featureTranslation, fixture.featureTranslations)
+      await createMany(tx.skillTranslation, fixture.skillTranslations)
+      await createMany(tx.experienceTranslation, fixture.experienceTranslations)
+      await createMany(tx.projectTranslation, fixture.projectTranslations)
+      await createMany(tx.projectImage, projectImages)
+      await createMany(tx.projectLink, fixture.projectLinks)
+      await createMany(tx.projectSkill, fixture.projectSkills)
+      await createMany(tx.experienceSkill, fixture.experienceSkills)
+      await createMany(tx.experienceProject, fixture.experienceProjects)
+      await createMany(
+        tx.certificationTranslation,
+        fixture.certificationTranslations,
+      )
+      await createMany(tx.certificationSkill, fixture.certificationSkills)
+    },
+    {
+      maxWait: 10000,
+      timeout: 60000,
+    },
+  )
 
   console.log('✅ Seeding dos dados do portfólio concluído.')
 }
