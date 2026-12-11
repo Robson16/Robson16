@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.10.0](https://github.com/Robson16/Robson16/compare/v2.9.0...v2.10.0) (2026-12-11)
+
+### Features
+
+* **admin,certifications:** add certifications and courses management ([cad8b64](https://github.com/Robson16/Robson16/commit/cad8b642f66ba847fb8e5fc3ba34a9f129f917c2))
+* **admin,experiences:** add ATS resume visibility and grouping controls ([021400e](https://github.com/Robson16/Robson16/commit/021400e4dd3228bd544ae4e6e2d1d135c0bb7cbd))
+* **admin,projects:** add ATS resume visibility, ordering, and summary controls ([ac3b93c](https://github.com/Robson16/Robson16/commit/ac3b93c48fd859fc4c8f6cfe2cd488badb48960b))
+* **admin,resume:** link skills to experiences and refine PDF and admin UX ([3ee87ec](https://github.com/Robson16/Robson16/commit/3ee87ec9627e9de1e831c0ec861d4025a99efca4))
+* **admin,skills:** add SkillCategory enum and resume visibility controls ([9984be6](https://github.com/Robson16/Robson16/commit/9984be60aa17cea2c0895edb098cd446b3861c7c))
+* generate ATS-friendly bilingual curriculum ([4dc6a8e](https://github.com/Robson16/Robson16/commit/4dc6a8e8e936f9eaa102f4d7e88dca381242b2e5))
+* improve curriculum PDF details ([7faf0e7](https://github.com/Robson16/Robson16/commit/7faf0e7ccbc709e0496c61cc1aa576bc0c139943))
+* manage translated experience company names ([1a2241e](https://github.com/Robson16/Robson16/commit/1a2241e7cfd3d237f34498153cf0b085371217a5))
+* persist native language flag ([1bd3f7a](https://github.com/Robson16/Robson16/commit/1bd3f7a20a63109a66866fdf46678e91a8e00e3b))
+* **profile:** add spoken languages to admin and resume ([b0ccade](https://github.com/Robson16/Robson16/commit/b0ccade486fafebebe5c9c88e3e41d4028680ffd))
+
+### Bug Fixes
+
+* **auth:** restore GitHub OAuth callback ([5ccf914](https://github.com/Robson16/Robson16/commit/5ccf914293ebe552cc0ea58d46faa967df1f3162))
+
 ## [2.9.0](https://github.com/Robson16/Robson16/compare/v2.8.1...v2.9.0) (2026-12-02)
 
 ### Features
