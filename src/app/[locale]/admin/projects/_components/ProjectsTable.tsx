@@ -11,6 +11,8 @@ import { formatDate } from '@/app/_utils/format-date'
 interface ProjectData {
   id: string
   tier: number
+  showInResume: boolean
+  resumeOrder: number | null
   title: string
   thumbnailUrl?: string
   skillsCount: number
@@ -125,6 +127,13 @@ export default function ProjectsTable({
               currentDir={currentDir}
               createSortUrl={createSortUrl}
             />
+            <SortableHeader
+              label="On ATS CV"
+              column="resumeOrder"
+              currentSort={currentSort}
+              currentDir={currentDir}
+              createSortUrl={createSortUrl}
+            />
             <th scope="col" className="px-6 py-4">
               Skills
             </th>
@@ -157,7 +166,7 @@ export default function ProjectsTable({
         <tbody className="divide-y divide-zinc-800">
           {projects.length === 0 ? (
             <tr>
-              <td colSpan={7} className="px-6 py-8 text-center text-zinc-500">
+              <td colSpan={8} className="px-6 py-8 text-center text-zinc-500">
                 No projects found.
               </td>
             </tr>
@@ -168,15 +177,15 @@ export default function ProjectsTable({
                 className="transition-colors hover:bg-zinc-800/50"
               >
                 <td className="px-6 py-4">
-                  <div className="flex items-center gap-4">
-                    <div className="relative h-12 w-16 overflow-hidden rounded bg-zinc-800">
+                  <div className="flex min-w-0 items-center gap-4">
+                    <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded bg-zinc-800">
                       {project.thumbnailUrl ? (
                         <Image
                           src={project.thumbnailUrl}
                           alt={project.title}
                           fill
                           className="object-cover"
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          sizes="64px"
                         />
                       ) : (
                         <div className="flex size-full items-center justify-center text-xs text-zinc-500">
@@ -184,12 +193,15 @@ export default function ProjectsTable({
                         </div>
                       )}
                     </div>
-                    <span className="font-medium text-zinc-100">
+                    <span
+                      className="max-w-64 truncate font-medium text-zinc-100"
+                      title={project.title}
+                    >
                       {project.title}
                     </span>
                   </div>
                 </td>
-                <td className="px-6 py-4">
+                <td className="px-6 py-4 whitespace-nowrap">
                   <span
                     className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
                       project.tier === 1
@@ -202,7 +214,22 @@ export default function ProjectsTable({
                     Tier {project.tier}
                   </span>
                 </td>
-                <td className="px-6 py-4">{project.skillsCount} tech(s)</td>
+                <td className="px-6 py-4 whitespace-nowrap">
+                  {project.showInResume ? (
+                    <span className="inline-flex items-center rounded-full border border-emerald-800 bg-emerald-900/50 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
+                      {project.resumeOrder !== null
+                        ? `In Resume (#${project.resumeOrder})`
+                        : 'In Resume'}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center rounded-full border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-400">
+                      Hidden
+                    </span>
+                  )}
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap">
+                  {project.skillsCount} tech(s)
+                </td>
                 <td className="px-6 py-4 text-zinc-400">
                   {formatDate(project.developedAt, currentLocale)}
                 </td>

@@ -241,9 +241,9 @@
 
 ### Story 9.7: Administração de Projetos em Destaque no Currículo
 
-- [ ] Atualizar os formulários de projetos para controlar `showInResume` e `resumeOrder`.
-- [ ] Adicionar o resumo ATS `resumeSummary` por idioma, mantendo-o opcional e com fallback para a descrição do projeto.
-- [ ] Atualizar as actions e a lista administrativa para salvar, ordenar e identificar os projetos selecionados para o currículo.
+- [x] Atualizar os formulários de projetos para controlar `showInResume` e `resumeOrder`.
+- [x] Adicionar o resumo ATS `resumeSummary` por idioma, mantendo-o opcional e com fallback para a descrição do projeto.
+- [x] Atualizar as actions e a lista administrativa para salvar, ordenar e identificar os projetos selecionados para o currículo.
 
 ### Story 9.8: Controles ATS nas Experiências Profissionais
 

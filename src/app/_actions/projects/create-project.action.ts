@@ -16,6 +16,8 @@ const ProjectLinkTypeValues = Object.values(ProjectLinkType) as [
 
 const createProjectSchema = z.object({
   tier: z.number().int(),
+  showInResume: z.boolean().default(false),
+  resumeOrder: z.number().int().positive().nullable().optional(),
   developedAt: z.preprocess(
     (val) => (typeof val === 'string' ? new Date(val) : val),
     z.date(),
@@ -27,6 +29,7 @@ const createProjectSchema = z.object({
       title: z.string(),
       description: z.string(),
       challenge: z.string().optional(),
+      resumeSummary: z.string().optional(),
       solution: z.string().optional(),
       impact: z.string().optional(),
     }),
@@ -116,6 +119,8 @@ export async function createProjectAction(inputData: CreateProjectInput) {
       data: {
         slug: finalSlug,
         tier: data.tier,
+        showInResume: data.showInResume,
+        resumeOrder: data.showInResume ? (data.resumeOrder ?? null) : null,
         developedAt: data.developedAt,
         gallery: {
           create: (data.gallery || []).map((url, index) => ({
@@ -124,13 +129,14 @@ export async function createProjectAction(inputData: CreateProjectInput) {
           })),
         },
         translations: {
-          create: data.translations.map((t) => ({
-            locale: t.locale,
-            title: t.title,
-            description: t.description,
-            challenge: t.challenge || undefined,
-            solution: t.solution || undefined,
-            impact: t.impact || undefined,
+          create: data.translations.map((translation) => ({
+            locale: translation.locale,
+            title: translation.title,
+            description: translation.description,
+            resumeSummary: translation.resumeSummary?.trim() || undefined,
+            challenge: translation.challenge?.trim() || undefined,
+            solution: translation.solution?.trim() || undefined,
+            impact: translation.impact?.trim() || undefined,
           })),
         },
         skills: {

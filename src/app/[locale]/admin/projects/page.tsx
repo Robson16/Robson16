@@ -33,9 +33,11 @@ export default async function ProjectsListPage({
     },
   })
 
-  let formattedProjects = rawProjects.map((project) => ({
+  const formattedProjects = rawProjects.map((project) => ({
     id: project.id,
     tier: project.tier,
+    showInResume: project.showInResume,
+    resumeOrder: project.resumeOrder,
     title: project.translations[0]?.title || 'Untitled Project',
     thumbnailUrl: project.gallery[0]?.url,
     skillsCount: project.skills.length,
@@ -44,24 +46,37 @@ export default async function ProjectsListPage({
     updatedAt: project.updatedAt,
   }))
 
-  formattedProjects = formattedProjects.sort((a, b) => {
-    let key = sortBy as keyof typeof a
+  const sortedProjects = [...formattedProjects].sort((a, b) => {
+    if (sortBy === 'resumeOrder') {
+      if (a.showInResume !== b.showInResume) {
+        return a.showInResume ? -1 : 1
+      }
 
-    if (sortBy === 'createdAt') key = 'createdAt'
-    if (sortBy === 'updatedAt') key = 'updatedAt'
+      if (a.resumeOrder === null && b.resumeOrder === null) return 0
+      if (a.resumeOrder === null) return 1
+      if (b.resumeOrder === null) return -1
 
-    let valueA = a[key]
-    let valueB = b[key]
-
-    if (typeof valueA === 'string' && typeof valueB === 'string') {
-      valueA = valueA.toLowerCase()
-      valueB = valueB.toLowerCase()
+      return sortDir === 'asc'
+        ? a.resumeOrder - b.resumeOrder
+        : b.resumeOrder - a.resumeOrder
     }
 
-    if (valueA < valueB) return sortDir === 'asc' ? -1 : 1
-    if (valueA > valueB) return sortDir === 'asc' ? 1 : -1
+    if (sortBy === 'title') {
+      const comparison = a.title.localeCompare(b.title, locale)
+      return sortDir === 'asc' ? comparison : -comparison
+    }
 
-    return 0
+    if (sortBy === 'tier') {
+      return sortDir === 'asc' ? a.tier - b.tier : b.tier - a.tier
+    }
+
+    const dateKey =
+      sortBy === 'createdAt' || sortBy === 'updatedAt' ? sortBy : 'developedAt'
+
+    const timeA = a[dateKey].getTime()
+    const timeB = b[dateKey].getTime()
+
+    return sortDir === 'asc' ? timeA - timeB : timeB - timeA
   })
 
   return (
@@ -77,7 +92,7 @@ export default async function ProjectsListPage({
       </div>
 
       <ProjectsTable
-        projects={formattedProjects}
+        projects={sortedProjects}
         currentSort={sortBy}
         currentDir={sortDir}
         currentLocale={locale}

@@ -16,6 +16,8 @@ const ProjectLinkTypeValues = Object.values(ProjectLinkType) as [
 
 const updateProjectSchema = z.object({
   tier: z.number().int(),
+  showInResume: z.boolean().default(false),
+  resumeOrder: z.number().int().positive().nullable().optional(),
   developedAt: z.preprocess(
     (val) => (typeof val === 'string' ? new Date(val) : val),
     z.date(),
@@ -28,6 +30,7 @@ const updateProjectSchema = z.object({
       title: z.string(),
       description: z.string(),
       challenge: z.string().optional(),
+      resumeSummary: z.string().optional(),
       solution: z.string().optional(),
       impact: z.string().optional(),
     }),
@@ -111,6 +114,8 @@ export async function updateProjectAction(
       },
       data: {
         tier: data.tier,
+        showInResume: data.showInResume,
+        resumeOrder: data.showInResume ? (data.resumeOrder ?? null) : null,
         developedAt: data.developedAt,
         ...(data.gallery &&
           data.gallery.length > 0 && {
@@ -129,9 +134,10 @@ export async function updateProjectAction(
             locale: translation.locale,
             title: translation.title,
             description: translation.description,
-            challenge: translation.challenge || undefined,
-            solution: translation.solution || undefined,
-            impact: translation.impact || undefined,
+            resumeSummary: translation.resumeSummary?.trim() || undefined,
+            challenge: translation.challenge?.trim() || undefined,
+            solution: translation.solution?.trim() || undefined,
+            impact: translation.impact?.trim() || undefined,
           })),
         },
         skills: {

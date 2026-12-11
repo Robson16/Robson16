@@ -15,18 +15,27 @@ import AdminFeedback, {
 } from '@/app/[locale]/admin/_components/AdminFeedback'
 import SkillsSelector from '@/app/[locale]/admin/_components/SkillsSelector'
 
+/** Idioma disponível para as abas e traduções do projeto. */
 interface Language {
+  /** Código do idioma usado como chave de tradução. */
   code: string
+  /** Nome exibido no seletor de idiomas. */
   name: string
+  /** Indica se o idioma possui campos obrigatórios. */
   isDefault: boolean
 }
 
+/** Item selecionável para relacionar o projeto a uma entidade administrativa. */
 interface Item {
+  /** Identificador único da entidade. */
   id: string
+  /** Nome exibido para skills. */
   name?: string
+  /** Nome da empresa exibido para experiências. */
   company?: string
 }
 
+/** Projeto completo com traduções, galeria, skills, links e experiências relacionadas. */
 export type ProjectWithRelations = Prisma.ProjectGetPayload<{
   include: {
     translations: true
@@ -37,22 +46,45 @@ export type ProjectWithRelations = Prisma.ProjectGetPayload<{
   }
 }>
 
+/** Propriedades recebidas pelo formulário administrativo de projetos. */
 interface ProjectFormProps {
+  /** Idiomas disponíveis para edição das traduções. */
   languages: Language[]
+  /** Lista de skills que podem ser relacionadas ao projeto. */
   skills: Item[]
+  /** Lista de experiências que podem ser relacionadas ao projeto. */
   experiences: Item[]
+  /** Dados existentes quando o formulário está em modo de edição. */
   initialData?: ProjectWithRelations
+  /** Estado inicial exibido pelo componente de feedback. */
   initialFeedback?: AdminFeedbackState
 }
 
+/** Conteúdo traduzido editável para cada idioma do projeto. */
 type TranslationData = {
+  /** Título localizado do projeto. */
   title: string
+  /** Descrição breve localizada do projeto. */
   description: string
+  /** Resumo opcional usado no currículo em formato ATS. */
+  resumeSummary?: string
+  /** Descrição opcional do desafio do case study. */
   challenge?: string
+  /** Descrição opcional da solução implementada. */
   solution?: string
+  /** Descrição opcional dos resultados alcançados. */
   impact?: string
 }
 
+/**
+ * Formulário administrativo para criação e edição de projetos.
+ *
+ * Gerencia traduções por idioma, galeria, skills, experiência relacionada,
+ * destaque no currículo, links externos e envio das alterações.
+ *
+ * @param props - Dados de configuração e conteúdo inicial do formulário.
+ * @returns Formulário de projeto com os estados e ações administrativos.
+ */
 export default function ProjectForm({
   languages,
   skills,
@@ -64,6 +96,9 @@ export default function ProjectForm({
   const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const router = useRouter()
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
+  const [showInResume, setShowInResume] = useState(
+    initialData?.showInResume ?? false,
+  )
 
   const [existingImages, setExistingImages] = useState(
     initialData?.gallery?.sort((a, b) => a.order - b.order) || [],
@@ -77,14 +112,33 @@ export default function ProjectForm({
       [],
   )
 
+  /**
+   * Adiciona um novo link externo com o tipo GitHub como padrão.
+   *
+   * @returns Nenhum valor.
+   */
   const handleAddLink = () => {
     setLinks([...links, { type: 'GITHUB', url: '' }])
   }
 
+  /**
+   * Remove um link externo pelo índice informado.
+   *
+   * @param index - Índice do link a ser removido.
+   * @returns Nenhum valor.
+   */
   const handleRemoveLink = (index: number) => {
     setLinks(links.filter((_, linkIndex) => linkIndex !== index))
   }
 
+  /**
+   * Atualiza o tipo ou a URL de um link externo.
+   *
+   * @param index - Índice do link a ser alterado.
+   * @param field - Campo do link que será atualizado.
+   * @param value - Novo tipo ou URL informado pelo usuário.
+   * @returns Nenhum valor.
+   */
   const handleLinkChange = (
     index: number,
     field: 'type' | 'url',
@@ -95,6 +149,12 @@ export default function ProjectForm({
     setLinks(newLinks)
   }
 
+  /**
+   * Converte os arquivos selecionados em prévias locais para a galeria.
+   *
+   * @param event - Evento de alteração do campo de seleção de arquivos.
+   * @returns Nenhum valor.
+   */
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files) {
       const filesArray = Array.from(event.target.files).map((file) => ({
@@ -105,6 +165,12 @@ export default function ProjectForm({
     }
   }
 
+  /**
+   * Define uma imagem já salva como capa da galeria.
+   *
+   * @param index - Índice da imagem existente no estado da galeria.
+   * @returns Nenhum valor.
+   */
   const makeExistingFeatured = (index: number) => {
     const updated = [...existingImages]
     const [item] = updated.splice(index, 1)
@@ -112,6 +178,12 @@ export default function ProjectForm({
     setExistingImages(updated)
   }
 
+  /**
+   * Define um novo arquivo selecionado como capa da galeria.
+   *
+   * @param index - Índice do arquivo no estado de novos uploads.
+   * @returns Nenhum valor.
+   */
   const makeNewFileFeatured = (index: number) => {
     const updated = [...newFiles]
     const [item] = updated.splice(index, 1)
@@ -125,6 +197,7 @@ export default function ProjectForm({
         translationsByLocale[translation.locale] = {
           title: translation.title,
           description: translation.description,
+          resumeSummary: translation.resumeSummary || '',
           challenge: translation.challenge || '',
           solution: translation.solution || '',
           impact: translation.impact || '',
@@ -144,9 +217,23 @@ export default function ProjectForm({
       ? new Date(initialData.developedAt).toISOString().split('T')[0]
       : new Date().toISOString().split('T')[0]
 
+  /**
+   * Atualiza um campo traduzido do projeto para o idioma informado.
+   *
+   * @param locale - Código do idioma cuja tradução será alterada.
+   * @param field - Campo localizado que receberá o novo valor.
+   * @param value - Texto informado pelo usuário.
+   * @returns Nenhum valor.
+   */
   const handleTranslationChange = (
     locale: string,
-    field: 'title' | 'description' | 'challenge' | 'solution' | 'impact',
+    field:
+      | 'title'
+      | 'description'
+      | 'resumeSummary'
+      | 'challenge'
+      | 'solution'
+      | 'impact',
     value: string,
   ) => {
     setTranslations((previousTranslations) => ({
@@ -158,6 +245,15 @@ export default function ProjectForm({
     }))
   }
 
+  /**
+   * Envia o formulário, faz upload da nova galeria e cria ou atualiza o projeto.
+   *
+   * Exibe o feedback de progresso e resultado e redireciona para a página de
+   * edição quando um novo projeto é criado.
+   *
+   * @param formData - Dados nativos submetidos pelo elemento de formulário.
+   * @returns Uma promessa concluída após o envio e o processamento da resposta.
+   */
   async function handleFormSubmit(formData: FormData) {
     startTransition(async () => {
       setFeedback({
@@ -194,15 +290,22 @@ export default function ProjectForm({
 
       const formattedTranslations = languages.map((language) => ({
         locale: language.code,
-        title: translations[language.code]?.title || '',
-        description: translations[language.code]?.description || '',
-        challenge: translations[language.code]?.challenge || undefined,
-        solution: translations[language.code]?.solution || undefined,
-        impact: translations[language.code]?.impact || undefined,
+        title: translations[language.code]?.title?.trim() || '',
+        description: translations[language.code]?.description?.trim() || '',
+        resumeSummary:
+          translations[language.code]?.resumeSummary?.trim() || undefined,
+        challenge: translations[language.code]?.challenge?.trim() || undefined,
+        solution: translations[language.code]?.solution?.trim() || undefined,
+        impact: translations[language.code]?.impact?.trim() || undefined,
       }))
+
+      const rawResumeOrder = (formData.get('resumeOrder') as string)?.trim()
 
       const data = {
         tier: Number(formData.get('tier')),
+        showInResume,
+        resumeOrder:
+          showInResume && rawResumeOrder ? Number(rawResumeOrder) : null,
         developedAt: new Date(formData.get('developedAt') as string),
         gallery: hasNewFiles ? imageUrls : undefined,
         existingGalleryOrder: !hasNewFiles
@@ -443,6 +546,26 @@ export default function ProjectForm({
               />
             </div>
 
+            <div className="flex flex-col gap-2">
+              <label className="text-zinc-300">
+                ATS Resume Summary ({language.code.toUpperCase()}) — Optional
+              </label>
+              <textarea
+                rows={3}
+                value={translations[language.code]?.resumeSummary || ''}
+                onChange={(event) =>
+                  handleTranslationChange(
+                    language.code,
+                    'resumeSummary',
+                    event.target.value,
+                  )
+                }
+                disabled={isPending}
+                placeholder="Concise bullet points for the PDF resume (one per line). Leave blank to use the Brief Description."
+                className="w-full resize-y rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+              />
+            </div>
+
             <div className="rounded border border-emerald-900/50 bg-emerald-900/10 p-4">
               <h4 className="mb-4 text-sm font-semibold text-emerald-500 uppercase">
                 Case Study Content
@@ -551,6 +674,36 @@ export default function ProjectForm({
             required
             disabled={isPending}
             className="w-full rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-4 rounded border border-zinc-700/50 bg-zinc-900/50 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <label className="flex cursor-pointer items-center gap-3 text-sm text-zinc-200">
+          <input
+            type="checkbox"
+            name="showInResume"
+            checked={showInResume}
+            onChange={(event) => setShowInResume(event.target.checked)}
+            disabled={isPending}
+            className="size-4 accent-emerald-600"
+          />
+          <span>Highlight this project in the ATS Resume (PDF)</span>
+        </label>
+
+        <div className="flex items-center gap-3">
+          <label htmlFor="resumeOrder" className="text-sm text-zinc-300">
+            Resume Order
+          </label>
+          <input
+            id="resumeOrder"
+            type="number"
+            name="resumeOrder"
+            min={1}
+            defaultValue={initialData?.resumeOrder ?? ''}
+            disabled={isPending || !showInResume}
+            placeholder="e.g., 1"
+            className="w-24 rounded border border-zinc-700 bg-zinc-900 p-2 text-sm text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
           />
         </div>
       </div>
