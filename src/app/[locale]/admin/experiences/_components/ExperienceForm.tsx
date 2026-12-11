@@ -1,6 +1,6 @@
 'use client'
 
-import { Prisma } from '@prisma/client'
+import { Prisma, ResumeVisibility } from '@prisma/client'
 import { useState, useTransition } from 'react'
 
 import { createExperienceAction } from '@/app/_actions/experiences/create-experience.action'
@@ -53,6 +53,10 @@ export default function ExperienceForm({
   const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const router = useRouter()
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
+  const [resumeVisibility, setResumeVisibility] = useState<ResumeVisibility>(
+    initialData?.resumeVisibility ?? ResumeVisibility.FULL,
+  )
+  const [resumeGroup, setResumeGroup] = useState(initialData?.resumeGroup ?? '')
 
   const initialTranslations =
     initialData?.translations?.reduce(
@@ -103,6 +107,11 @@ export default function ExperienceForm({
       const data = {
         startDate: formData.get('startDate') as string,
         endDate: (formData.get('endDate') as string) || null,
+        resumeVisibility,
+        resumeGroup:
+          resumeVisibility === ResumeVisibility.COMPACT
+            ? resumeGroup.trim() || null
+            : null,
         translations: formattedTranslations,
         skillIds: formData.getAll('skills') as string[],
       }
@@ -185,6 +194,50 @@ export default function ExperienceForm({
             }
             disabled={isPending}
             className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="resumeVisibility" className="text-zinc-300">
+            ATS Resume Visibility
+          </label>
+          <select
+            id="resumeVisibility"
+            name="resumeVisibility"
+            value={resumeVisibility}
+            onChange={(event) =>
+              setResumeVisibility(event.target.value as ResumeVisibility)
+            }
+            disabled={isPending}
+            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <option value={ResumeVisibility.FULL}>FULL - Full block</option>
+            <option value={ResumeVisibility.COMPACT}>
+              COMPACT - Previous experience group
+            </option>
+            <option value={ResumeVisibility.HIDDEN}>
+              HIDDEN - Portfolio only
+            </option>
+          </select>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="resumeGroup" className="text-zinc-300">
+            Resume Group
+          </label>
+          <input
+            id="resumeGroup"
+            type="text"
+            name="resumeGroup"
+            value={resumeGroup}
+            onChange={(event) => setResumeGroup(event.target.value)}
+            disabled={
+              isPending || resumeVisibility !== ResumeVisibility.COMPACT
+            }
+            placeholder="e.g. web_2017_2020"
+            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
           />
         </div>
       </div>

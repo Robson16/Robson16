@@ -10,6 +10,8 @@ interface ExperienceData {
   id: string
   company: string
   role: string
+  resumeVisibility: 'FULL' | 'COMPACT' | 'HIDDEN'
+  resumeGroup: string | null
   startDate: Date
   endDate: Date | null
 }
@@ -60,6 +62,12 @@ export default function ExperiencesTable({
               Role
             </th>
             <th scope="col" className="px-6 py-4">
+              ATS
+            </th>
+            <th scope="col" className="px-6 py-4">
+              Resume Group
+            </th>
+            <th scope="col" className="px-6 py-4">
               Period
             </th>
             <th scope="col" className="px-6 py-4 text-right">
@@ -70,7 +78,7 @@ export default function ExperiencesTable({
         <tbody className="divide-y divide-zinc-800">
           {experiences.length === 0 ? (
             <tr>
-              <td colSpan={4} className="px-6 py-8 text-center text-zinc-500">
+              <td colSpan={6} className="px-6 py-8 text-center text-zinc-500">
                 No experiences found. Create your first one!
               </td>
             </tr>
@@ -91,6 +99,24 @@ export default function ExperiencesTable({
                     {experience.company}
                   </td>
                   <td className="px-6 py-4">{experience.role}</td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                        experience.resumeVisibility === 'FULL'
+                          ? 'border border-emerald-800 bg-emerald-900/50 text-emerald-400'
+                          : experience.resumeVisibility === 'COMPACT'
+                            ? 'border border-blue-800 bg-blue-900/50 text-blue-400'
+                            : 'border border-zinc-700 bg-zinc-800 text-zinc-400'
+                      }`}
+                    >
+                      {experience.resumeVisibility}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-zinc-400">
+                    {experience.resumeVisibility === 'COMPACT'
+                      ? experience.resumeGroup || '—'
+                      : '—'}
+                  </td>
                   <td className="px-6 py-4 whitespace-nowrap text-zinc-400">
                     {startDate} — {endDate}
                   </td>

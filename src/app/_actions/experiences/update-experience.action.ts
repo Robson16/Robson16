@@ -10,6 +10,8 @@ import { validateTranslations } from '@/app/_utils/validate-translations'
 const updateExperienceSchema = z.object({
   startDate: z.iso.date(),
   endDate: z.iso.date().nullable(),
+  resumeVisibility: z.enum(['FULL', 'COMPACT', 'HIDDEN']).default('FULL'),
+  resumeGroup: z.string().trim().nullable().optional(),
   translations: z.array(
     z.object({
       locale: z.string().trim().min(1),
@@ -48,6 +50,11 @@ export async function updateExperienceAction(
       data: {
         startDate: new Date(validatedData.startDate),
         endDate: validatedData.endDate ? new Date(validatedData.endDate) : null,
+        resumeVisibility: validatedData.resumeVisibility,
+        resumeGroup:
+          validatedData.resumeVisibility === 'COMPACT'
+            ? (validatedData.resumeGroup ?? null)
+            : null,
         translations: {
           deleteMany: {
             experienceId: validatedId,

@@ -247,9 +247,9 @@
 
 ### Story 9.8: Controles ATS nas Experiências Profissionais
 
-- [ ] Atualizar o formulário de experiências para administrar `resumeVisibility` (`FULL`, `COMPACT` ou `HIDDEN`) e `resumeGroup`.
-- [ ] Validar e persistir os controles nas actions de criação e edição, incluindo valores padrão para novas experiências.
-- [ ] Exibir visibilidade e agrupamento na lista administrativa para facilitar a revisão do conteúdo do currículo.
+- [x] Atualizar o formulário de experiências para administrar `resumeVisibility` (`FULL`, `COMPACT` ou `HIDDEN`) e `resumeGroup`.
+- [x] Validar e persistir os controles nas actions de criação e edição, incluindo valores padrão para novas experiências.
+- [x] Exibir visibilidade e agrupamento na lista administrativa para facilitar a revisão do conteúdo do currículo.
 
 ### Story 9.9: Administração de Certificações e Cursos
 

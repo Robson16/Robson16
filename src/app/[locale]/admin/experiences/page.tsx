@@ -33,6 +33,8 @@ export default async function ExperiencesPage({
       id: exp.id,
       company: companyName || 'No company set',
       role: translation?.role || 'No role set',
+      resumeVisibility: exp.resumeVisibility,
+      resumeGroup: exp.resumeGroup,
       startDate: exp.startDate,
       endDate: exp.endDate,
     }
