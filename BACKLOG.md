@@ -285,8 +285,8 @@
 
 ### Story 11.2: Centralização de Schemas de Validação (`src/schemas/`)
 
-- [ ] Extrair os schemas Zod de dentro das Server Actions para arquivos dedicados por domínio em `src/schemas/` (`project.schema.ts`, `experience.schema.ts`, `certification.schema.ts`, `skill.schema.ts`, `education.schema.ts`, `profile.schema.ts` e `language.schema.ts`).
-- [ ] Exportar os tipos inferidos (`z.infer`) para reutilização entre formulários, Server Actions e a futura importação de backup (Epic 10).
+- [x] Extrair os schemas Zod de dentro das Server Actions para arquivos dedicados por domínio em `src/schemas/` (`project.schema.ts`, `experience.schema.ts`, `certification.schema.ts`, `skill.schema.ts`, `education.schema.ts`, `profile.schema.ts` e `language.schema.ts`).
+- [x] Exportar os tipos inferidos (`z.infer`) para reutilização entre formulários, Server Actions e a futura importação de backup (Epic 10).
 
 ### Story 11.3: Padronização de Tabelas Administrativas com TanStack Table
 

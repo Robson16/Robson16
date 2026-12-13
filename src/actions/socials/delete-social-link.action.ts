@@ -1,10 +1,9 @@
 'use server'
 
-import { z } from 'zod'
-
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
+import { parseEntityId } from '@/schemas/common.schema'
 
 export async function deleteSocialLinkAction(id: string) {
   try {
@@ -12,7 +11,7 @@ export async function deleteSocialLinkAction(id: string) {
       return { success: false, error: 'Unauthorized.' }
     }
 
-    const validatedId = z.string().trim().min(1).parse(id)
+    const validatedId = parseEntityId(id)
 
     await db.socialLink.delete({
       where: { id: validatedId },

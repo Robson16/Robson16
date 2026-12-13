@@ -67,7 +67,10 @@ type Env = z.infer<typeof envSchema>
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace NodeJS {
-    interface ProcessEnv extends Env {}
+    interface ProcessEnv extends Omit<
+      Env,
+      'NEXTAUTH_SECRET' | 'NEXTAUTH_URL'
+    > {}
   }
 }
 

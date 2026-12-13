@@ -5,23 +5,11 @@ import { z } from 'zod'
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
+import {
+  UpdateSpokenLanguageInput,
+  updateSpokenLanguageSchema,
+} from '@/schemas/spoken-language.schema'
 import { validateTranslations } from '@/utils/validate-translations'
-
-const updateSpokenLanguageSchema = z.object({
-  level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
-  isNative: z.boolean(),
-  order: z.number().int().min(0),
-  translations: z.array(
-    z.object({
-      locale: z.string().trim().min(1),
-      name: z.string().trim(),
-    }),
-  ),
-})
-
-export type UpdateSpokenLanguageInput = z.infer<
-  typeof updateSpokenLanguageSchema
->
 
 export async function updateSpokenLanguageAction(
   id: string,

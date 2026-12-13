@@ -1,18 +1,13 @@
 'use server'
 
-import { z } from 'zod'
-
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
-
-const languageCodeSchema = z.string().trim().min(2).max(5)
-const updateLanguageSchema = z.object({
-  name: z.string().trim().min(1),
-  isDefault: z.boolean(),
-})
-
-export type UpdateLanguageInput = z.infer<typeof updateLanguageSchema>
+import {
+  languageCodeSchema,
+  UpdateLanguageInput,
+  updateLanguageSchema,
+} from '@/schemas/language.schema'
 
 export async function updateLanguageAction(
   code: string,

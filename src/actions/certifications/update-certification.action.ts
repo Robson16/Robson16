@@ -1,34 +1,15 @@
 'use server'
 
-import { CertificationType } from '@prisma/client'
 import { z } from 'zod'
 
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
+import {
+  UpdateCertificationInput,
+  updateCertificationSchema,
+} from '@/schemas/certification.schema'
 import { validateTranslations } from '@/utils/validate-translations'
-
-const updateCertificationSchema = z.object({
-  issuer: z.string().trim().min(1),
-  type: z.enum(CertificationType).default(CertificationType.COURSE),
-  issuedAt: z.iso.date(),
-  workloadHours: z.number().int().positive().nullable().optional(),
-  credentialId: z.string().trim().nullable().optional(),
-  credentialUrl: z.string().trim().url().nullable().optional(),
-  showInResume: z.boolean().default(false),
-  order: z.number().int().nonnegative().default(0),
-  parentId: z.string().trim().min(1).nullable().optional(),
-  translations: z.array(
-    z.object({
-      locale: z.string().trim().min(1),
-      title: z.string(),
-      description: z.string().nullable().optional(),
-    }),
-  ),
-  skillIds: z.array(z.string().trim().min(1)).default([]),
-})
-
-export type UpdateCertificationInput = z.infer<typeof updateCertificationSchema>
 
 export async function updateCertificationAction(
   id: string,

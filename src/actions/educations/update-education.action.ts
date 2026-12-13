@@ -1,27 +1,13 @@
 'use server'
 
-import { z } from 'zod'
-
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
+import {
+  UpdateEducationInput,
+  updateEducationSchema,
+} from '@/schemas/education.schema'
 import { validateTranslations } from '@/utils/validate-translations'
-
-const updateEducationSchema = z.object({
-  startDate: z.iso.date(),
-  endDate: z.iso.date().nullable(),
-  order: z.number().int(),
-  translations: z.array(
-    z.object({
-      locale: z.string().trim().min(1),
-      title: z.string(),
-      institution: z.string(),
-      description: z.string(),
-    }),
-  ),
-})
-
-export type UpdateEducationInput = z.infer<typeof updateEducationSchema>
 
 export async function updateEducationAction(
   id: string,

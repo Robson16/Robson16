@@ -1,24 +1,14 @@
 'use server'
 
-import { z } from 'zod'
-
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
+import {
+  UpdateSocialLinkInput,
+  updateSocialLinksSchema,
+} from '@/schemas/social.schema'
 
-const updateSocialLinksSchema = z.array(
-  z.object({
-    id: z.string().trim().min(1).optional(),
-    icon: z.string(),
-    name: z.string().trim().min(1),
-    url: z.url(),
-    order: z.number().int(),
-  }),
-)
-
-export type SocialLinkInput = z.infer<typeof updateSocialLinksSchema>[number]
-
-export async function updateSocialLinkAction(links: SocialLinkInput[]) {
+export async function updateSocialLinkAction(links: UpdateSocialLinkInput[]) {
   try {
     if (!(await isAdminSession())) {
       return { success: false, error: 'Unauthorized.' }

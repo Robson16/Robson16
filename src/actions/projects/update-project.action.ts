@@ -7,47 +7,11 @@ import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
 import { StorageService } from '@/lib/storage/r2-storage'
+import {
+  UpdateProjectInput,
+  updateProjectSchema,
+} from '@/schemas/project.schema'
 import { validateTranslations } from '@/utils/validate-translations'
-
-const ProjectLinkTypeValues = Object.values(ProjectLinkType) as [
-  string,
-  ...string[],
-]
-
-const updateProjectSchema = z.object({
-  tier: z.number().int(),
-  showInResume: z.boolean().default(false),
-  resumeOrder: z.number().int().positive().nullable().optional(),
-  developedAt: z.preprocess(
-    (val) => (typeof val === 'string' ? new Date(val) : val),
-    z.date(),
-  ),
-  gallery: z.array(z.string().url()).optional(),
-  existingGalleryOrder: z.array(z.string().trim().min(1)).optional(),
-  translations: z.array(
-    z.object({
-      locale: z.string().trim().min(1),
-      title: z.string(),
-      description: z.string(),
-      challenge: z.string().optional(),
-      resumeSummary: z.string().optional(),
-      solution: z.string().optional(),
-      impact: z.string().optional(),
-    }),
-  ),
-  skillIds: z.array(z.string().trim().min(1)),
-  links: z
-    .array(
-      z.object({
-        type: z.enum(ProjectLinkTypeValues),
-        url: z.string().url({ message: 'Invalid URL format' }),
-      }),
-    )
-    .optional(),
-  experienceId: z.string().optional(),
-})
-
-export type UpdateProjectInput = z.infer<typeof updateProjectSchema>
 
 export async function updateProjectAction(
   projectId: string,

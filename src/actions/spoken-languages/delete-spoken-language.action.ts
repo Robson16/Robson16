@@ -1,10 +1,9 @@
 'use server'
 
-import { z } from 'zod'
-
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
+import { parseEntityId } from '@/schemas/common.schema'
 
 export async function deleteSpokenLanguageAction(id: string) {
   try {
@@ -12,8 +11,12 @@ export async function deleteSpokenLanguageAction(id: string) {
       return { success: false, error: 'Unauthorized.' }
     }
 
+    const validatedId = parseEntityId(id)
+
     await db.spokenLanguage.delete({
-      where: { id: z.string().trim().min(1).parse(id) },
+      where: {
+        id: validatedId,
+      },
     })
     revalidatePortfolioCache({ adminSection: 'profile' })
     return { success: true }

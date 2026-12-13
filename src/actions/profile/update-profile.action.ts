@@ -6,26 +6,11 @@ import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
 import { StorageService } from '@/lib/storage/r2-storage'
+import {
+  UpdateProfileInput,
+  updateProfileSchema,
+} from '@/schemas/profile.schema'
 import { validateTranslations } from '@/utils/validate-translations'
-
-const updateProfileSchema = z.object({
-  name: z.string().trim().min(1),
-  email: z.email(),
-  phone: z.string().trim().min(1),
-  locationUrl: z.url(),
-  avatarUrl: z.union([z.url(), z.literal('')]).optional(),
-  translations: z.array(
-    z.object({
-      locale: z.string().trim().min(1),
-      title: z.string(),
-      locationName: z.string(),
-      bio: z.string(),
-      objective: z.string(),
-    }),
-  ),
-})
-
-export type UpdateProfileInput = z.infer<typeof updateProfileSchema>
 
 export async function updateProfileAction(
   id: string,

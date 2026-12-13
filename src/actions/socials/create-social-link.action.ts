@@ -1,18 +1,12 @@
 'use server'
 
-import { z } from 'zod'
-
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
-
-const createSocialLinkSchema = z.object({
-  icon: z.string(),
-  name: z.string().trim().min(1),
-  url: z.url(),
-})
-
-export type CreateSocialLinkInput = z.infer<typeof createSocialLinkSchema>
+import {
+  CreateSocialLinkInput,
+  createSocialLinkSchema,
+} from '@/schemas/social.schema'
 
 export async function createSocialLinkAction(data: CreateSocialLinkInput) {
   try {

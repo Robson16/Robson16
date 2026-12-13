@@ -1,19 +1,14 @@
 'use server'
 
 import { Prisma } from '@prisma/client'
-import { z } from 'zod'
 
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
-
-const createLanguageSchema = z.object({
-  code: z.string().trim().min(2).max(5),
-  name: z.string().trim().min(1),
-  isDefault: z.boolean(),
-})
-
-export type CreateLanguageInput = z.infer<typeof createLanguageSchema>
+import {
+  CreateLanguageInput,
+  createLanguageSchema,
+} from '@/schemas/language.schema'
 
 export async function createLanguageAction(data: CreateLanguageInput) {
   try {

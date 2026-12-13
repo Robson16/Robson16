@@ -1,24 +1,14 @@
 'use server'
 
-import { z } from 'zod'
-
 import { isAdminSession } from '@/lib/admin-auth'
 import { StorageService } from '@/lib/storage/r2-storage'
+import { uploadImageSchema } from '@/schemas/upload.schema'
 
 interface UploadResponse {
   success: boolean
   url?: string
   error?: string
 }
-
-const uploadImageSchema = z.object({
-  file: z
-    .file()
-    .refine((file) => file.type.startsWith('image/'), {
-      message: 'The file must be an image.',
-    })
-    .max(5242880, { message: 'The image must be a maximum of 5MB.' }),
-})
 
 export async function uploadImageAction(
   formData: FormData,

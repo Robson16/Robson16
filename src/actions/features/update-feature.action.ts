@@ -5,21 +5,11 @@ import { z } from 'zod'
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
+import {
+  UpdateFeatureInput,
+  updateFeatureSchema,
+} from '@/schemas/feature.schema'
 import { validateTranslations } from '@/utils/validate-translations'
-
-const updateFeatureSchema = z.object({
-  icon: z.string().trim().min(1),
-  order: z.number().int(),
-  translations: z.array(
-    z.object({
-      locale: z.string().trim().min(1),
-      title: z.string(),
-      description: z.string(),
-    }),
-  ),
-})
-
-export type UpdateFeatureInput = z.infer<typeof updateFeatureSchema>
 
 export async function updateFeatureAction(
   id: string,

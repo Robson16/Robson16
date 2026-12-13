@@ -1,26 +1,12 @@
 'use server'
 
-import { SkillCategory } from '@prisma/client'
 import { z } from 'zod'
 
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
+import { UpdateSkillInput, updateSkillSchema } from '@/schemas/skill.schema'
 import { validateTranslations } from '@/utils/validate-translations'
-
-const updateSkillSchema = z.object({
-  icon: z.string().trim().nullable().optional(),
-  category: z.enum(SkillCategory).default(SkillCategory.FRONTEND),
-  showInResume: z.boolean().default(true),
-  translations: z.array(
-    z.object({
-      locale: z.string().trim().min(1),
-      name: z.string(),
-    }),
-  ),
-})
-
-export type UpdateSkillInput = z.infer<typeof updateSkillSchema>
 
 export async function updateSkillAction(id: string, data: UpdateSkillInput) {
   try {

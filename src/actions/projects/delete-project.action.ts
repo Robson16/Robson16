@@ -1,22 +1,22 @@
 'use server'
 
-import { z } from 'zod'
-
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
 import { StorageService } from '@/lib/storage/r2-storage'
+import { parseEntityId } from '@/schemas/common.schema'
 
-export async function deleteProjectAction(projectId: string) {
+export async function deleteProjectAction(id: string) {
   try {
     if (!(await isAdminSession())) {
       return { success: false, error: 'Unauthorized.' }
     }
 
-    const validatedProjectId = z.string().trim().min(1).parse(projectId)
+    const validatedId = parseEntityId(id)
+
     const project = await db.project.findUnique({
       where: {
-        id: validatedProjectId,
+        id: validatedId,
       },
       include: {
         gallery: true,
@@ -36,7 +36,7 @@ export async function deleteProjectAction(projectId: string) {
 
     await db.project.delete({
       where: {
-        id: validatedProjectId,
+        id: validatedId,
       },
     })
 

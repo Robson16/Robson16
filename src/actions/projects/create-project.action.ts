@@ -1,52 +1,16 @@
 'use server'
 
 import { ProjectLinkType } from '@prisma/client'
-import { z } from 'zod'
 
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
+import {
+  CreateProjectInput,
+  createProjectSchema,
+} from '@/schemas/project.schema'
 import { generateSlug } from '@/utils/generate-slug'
 import { validateTranslations } from '@/utils/validate-translations'
-
-const ProjectLinkTypeValues = Object.values(ProjectLinkType) as [
-  string,
-  ...string[],
-]
-
-const createProjectSchema = z.object({
-  tier: z.number().int(),
-  showInResume: z.boolean().default(false),
-  resumeOrder: z.number().int().positive().nullable().optional(),
-  developedAt: z.preprocess(
-    (val) => (typeof val === 'string' ? new Date(val) : val),
-    z.date(),
-  ),
-  gallery: z.array(z.string().url()).optional(),
-  translations: z.array(
-    z.object({
-      locale: z.string().trim().min(1),
-      title: z.string(),
-      description: z.string(),
-      challenge: z.string().optional(),
-      resumeSummary: z.string().optional(),
-      solution: z.string().optional(),
-      impact: z.string().optional(),
-    }),
-  ),
-  skillIds: z.array(z.string().trim().min(1)),
-  links: z
-    .array(
-      z.object({
-        type: z.enum(ProjectLinkTypeValues),
-        url: z.string().url({ message: 'Invalid URL format' }),
-      }),
-    )
-    .optional(),
-  experienceId: z.string().optional(),
-})
-
-export type CreateProjectInput = z.infer<typeof createProjectSchema>
 
 export async function createProjectAction(inputData: CreateProjectInput) {
   try {
