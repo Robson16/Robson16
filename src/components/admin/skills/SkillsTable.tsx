@@ -2,9 +2,10 @@
 
 import { SkillCategory } from '@prisma/client'
 import Link from 'next/link'
-import { useState, useTransition } from 'react'
+import { useCallback, useMemo, useState, useTransition } from 'react'
 
 import { deleteSkillAction } from '@/actions/skills/delete-skill.action'
+import { AdminColumnDef, DataTable } from '@/components/ui/DataTable'
 import { getSkillCategoryLabel } from '@/utils/get-skill-category-label'
 
 interface SkillData {
@@ -24,7 +25,7 @@ export default function SkillsTable({ skills }: SkillsTableProps) {
   const [isPending, startTransition] = useTransition()
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
-  const handleDelete = (id: string) => {
+  const handleDelete = useCallback((id: string) => {
     if (
       !window.confirm(
         'Are you sure you want to delete this skill? This action cannot be undone.',
@@ -44,100 +45,107 @@ export default function SkillsTable({ skills }: SkillsTableProps) {
 
       setDeletingId(null)
     })
-  }
+  }, [])
+
+  const columns = useMemo<AdminColumnDef<SkillData>[]>(
+    () => [
+      {
+        accessorKey: 'name',
+        header: 'Skill',
+        cell: ({ row }) => {
+          const { icon, name } = row.original
+
+          return (
+            <div className="flex items-center gap-3 whitespace-nowrap">
+              <span className="flex size-8 items-center justify-center rounded bg-zinc-800 text-zinc-400">
+                {(icon || name).slice(0, 2)}
+              </span>
+              <span className="font-medium text-zinc-100">{name}</span>
+            </div>
+          )
+        },
+      },
+      {
+        id: 'category',
+        accessorFn: (row) => getSkillCategoryLabel(row.category),
+        header: 'Category',
+        cell: ({ row }) => (
+          <span className="text-zinc-400">
+            {getSkillCategoryLabel(row.original.category)}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'projectsCount',
+        header: 'Used In',
+        cell: ({ row }) => (
+          <span className="text-zinc-400">
+            {row.original.projectsCount} project(s)
+          </span>
+        ),
+      },
+      {
+        id: 'showInResume',
+        accessorFn: (row) => (row.showInResume ? 'In Resume' : 'Hidden'),
+        header: 'On ATS CV',
+        cell: ({ row }) =>
+          row.original.showInResume ? (
+            <span className="rounded-full bg-emerald-900/50 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
+              In Resume
+            </span>
+          ) : (
+            <span className="rounded-full bg-zinc-700/50 px-2.5 py-0.5 text-xs font-medium text-zinc-400">
+              Hidden
+            </span>
+          ),
+      },
+      {
+        id: 'actions',
+        header: 'Actions',
+        enableSorting: false,
+        enableGlobalFilter: false,
+        meta: { align: 'right' },
+        cell: ({ row }) => {
+          const { id } = row.original
+
+          return (
+            <div className="flex justify-end gap-3">
+              <Link
+                href={`/admin/skills/${id}/edit`}
+                className={`font-medium transition-colors hover:text-blue-400 ${
+                  isPending && deletingId
+                    ? 'pointer-events-none opacity-50'
+                    : 'text-zinc-400'
+                }`}
+              >
+                Edit
+              </Link>
+              <button
+                type="button"
+                onClick={() => handleDelete(id)}
+                disabled={isPending}
+                className={`cursor-pointer font-medium transition-colors ${
+                  deletingId === id
+                    ? 'cursor-not-allowed text-red-500 opacity-50'
+                    : 'text-zinc-400 hover:text-red-400'
+                }`}
+              >
+                {deletingId === id ? 'Deleting...' : 'Delete'}
+              </button>
+            </div>
+          )
+        },
+      },
+    ],
+    [deletingId, handleDelete, isPending],
+  )
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-900 shadow-2xl">
-      <table className="w-full text-left text-sm text-zinc-300">
-        <thead className="bg-zinc-950 text-xs text-zinc-400 uppercase">
-          <tr>
-            <th scope="col" className="px-6 py-4">
-              Skill
-            </th>
-            <th scope="col" className="px-6 py-4">
-              Category
-            </th>
-            <th scope="col" className="px-6 py-4">
-              Used In
-            </th>
-            <th scope="col" className="px-6 py-4">
-              On ATS CV
-            </th>
-            <th scope="col" className="px-6 py-4 text-right">
-              Actions
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-zinc-800">
-          {skills.length === 0 ? (
-            <tr>
-              <td colSpan={5} className="px-6 py-8 text-center text-zinc-500">
-                No skills found. Create your first one!
-              </td>
-            </tr>
-          ) : (
-            skills.map((skill) => (
-              <tr
-                key={skill.id}
-                className="transition-colors hover:bg-zinc-800/50"
-              >
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="flex items-center gap-3">
-                    <span className="flex size-8 items-center justify-center rounded bg-zinc-800 text-zinc-400">
-                      {(skill.icon || skill.name).slice(0, 2)}
-                    </span>
-                    <span className="font-medium text-zinc-100">
-                      {skill.name}
-                    </span>
-                  </div>
-                </td>
-                <td className="px-6 py-4 text-zinc-400">
-                  {getSkillCategoryLabel(skill.category)}
-                </td>
-                <td className="px-6 py-4 text-zinc-400">
-                  {skill.projectsCount} project(s)
-                </td>
-                <td className="px-6 py-4 text-sm">
-                  {skill.showInResume ? (
-                    <span className="rounded-full bg-emerald-900/50 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
-                      In Resume
-                    </span>
-                  ) : (
-                    <span className="rounded-full bg-zinc-700/50 px-2.5 py-0.5 text-xs font-medium text-zinc-400">
-                      Hidden
-                    </span>
-                  )}
-                </td>
-                <td className="px-6 py-4 text-right">
-                  <div className="flex justify-end gap-3">
-                    <Link
-                      href={`/admin/skills/${skill.id}/edit`}
-                      className={`font-medium transition-colors hover:text-blue-400 ${
-                        isPending && deletingId
-                          ? 'pointer-events-none opacity-50'
-                          : 'text-zinc-400'
-                      }`}
-                    >
-                      Edit
-                    </Link>
-                    <button
-                      onClick={() => handleDelete(skill.id)}
-                      disabled={isPending}
-                      className={`cursor-pointer font-medium transition-colors ${
-                        deletingId === skill.id
-                          ? 'cursor-not-allowed text-red-500 opacity-50'
-                          : 'text-zinc-400 hover:text-red-400'
-                      }`}
-                    >
-                      {deletingId === skill.id ? 'Deleting...' : 'Delete'}
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      columns={columns}
+      data={skills}
+      searchPlaceholder="Search skills..."
+      emptyMessage="No skills found. Create your first one!"
+    />
   )
 }

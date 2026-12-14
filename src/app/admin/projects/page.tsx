@@ -4,22 +4,9 @@ import ProjectsTable from '@/components/admin/projects/ProjectsTable'
 import { ADMIN_LOCALE } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
 
-interface ProjectsListPageProps {
-  searchParams: Promise<{
-    sort?: string
-    dir?: string
-  }>
-}
-
-export default async function ProjectsListPage({
-  searchParams,
-}: ProjectsListPageProps) {
-  const resolvedSearchParams = await searchParams
-
-  const sortBy = resolvedSearchParams.sort || 'tier'
-  const sortDir = resolvedSearchParams.dir === 'desc' ? 'desc' : 'asc'
-
+export default async function ProjectsListPage() {
   const rawProjects = await db.project.findMany({
+    orderBy: [{ tier: 'asc' }, { developedAt: 'desc' }],
     include: {
       gallery: {
         where: { order: 0 },
@@ -45,39 +32,6 @@ export default async function ProjectsListPage({
     updatedAt: project.updatedAt,
   }))
 
-  const sortedProjects = [...formattedProjects].sort((a, b) => {
-    if (sortBy === 'resumeOrder') {
-      if (a.showInResume !== b.showInResume) {
-        return a.showInResume ? -1 : 1
-      }
-
-      if (a.resumeOrder === null && b.resumeOrder === null) return 0
-      if (a.resumeOrder === null) return 1
-      if (b.resumeOrder === null) return -1
-
-      return sortDir === 'asc'
-        ? a.resumeOrder - b.resumeOrder
-        : b.resumeOrder - a.resumeOrder
-    }
-
-    if (sortBy === 'title') {
-      const comparison = a.title.localeCompare(b.title, ADMIN_LOCALE)
-      return sortDir === 'asc' ? comparison : -comparison
-    }
-
-    if (sortBy === 'tier') {
-      return sortDir === 'asc' ? a.tier - b.tier : b.tier - a.tier
-    }
-
-    const dateKey =
-      sortBy === 'createdAt' || sortBy === 'updatedAt' ? sortBy : 'developedAt'
-
-    const timeA = a[dateKey].getTime()
-    const timeB = b[dateKey].getTime()
-
-    return sortDir === 'asc' ? timeA - timeB : timeB - timeA
-  })
-
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
@@ -91,9 +45,7 @@ export default async function ProjectsListPage({
       </div>
 
       <ProjectsTable
-        projects={sortedProjects}
-        currentSort={sortBy}
-        currentDir={sortDir}
+        projects={formattedProjects}
         currentLocale={ADMIN_LOCALE}
       />
     </div>

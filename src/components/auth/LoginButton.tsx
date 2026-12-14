@@ -2,7 +2,6 @@
 
 import { useSearchParams } from 'next/navigation'
 import { signIn } from 'next-auth/react'
-import { useLocale } from 'next-intl'
 import { FaGithub } from 'react-icons/fa'
 
 interface LoginButtonProps {
@@ -10,13 +9,12 @@ interface LoginButtonProps {
 }
 
 export function LoginButton({ text }: LoginButtonProps) {
-  const locale = useLocale()
   const searchParams = useSearchParams()
   const callbackUrl = searchParams.get('callbackUrl')
   const safeCallbackUrl =
-    callbackUrl?.startsWith(`/${locale}/admin`) || callbackUrl === '/admin'
+    callbackUrl?.startsWith(`/admin`) || callbackUrl === '/admin'
       ? callbackUrl
-      : `/${locale}/admin`
+      : `/admin`
 
   return (
     <button

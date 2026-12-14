@@ -40,9 +40,9 @@ export function revalidatePortfolioCache(
       revalidatePath(`/${locale}/projects/${slug}`)
     }
 
-    // Seção correspondente no Admin (com prefixo de locale correto)
+    // Seção correspondente no Admin
     if (adminSection) {
-      revalidatePath(`/${locale}/admin/${adminSection}`)
+      revalidatePath(`/admin/${adminSection}`)
     }
   }
 }

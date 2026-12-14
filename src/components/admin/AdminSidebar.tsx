@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { signOut } from 'next-auth/react'
-import { useLocale } from 'next-intl'
 import { useState } from 'react'
 import { AiOutlineHome } from 'react-icons/ai'
 import {
@@ -22,7 +21,6 @@ import { MdOutlineSchool } from 'react-icons/md'
 
 export default function AdminSidebar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false)
-  const locale = useLocale()
 
   const [openDropdowns, setOpenDropdowns] = useState<Record<string, boolean>>({
     projects: false,
@@ -179,7 +177,7 @@ export default function AdminSidebar() {
           <div className="my-2 h-px w-full bg-zinc-800" />
           <button
             type="button"
-            onClick={() => signOut({ callbackUrl: `/${locale}/login` })}
+            onClick={() => signOut({ callbackUrl: `/login` })}
             className="flex items-center gap-3 rounded p-2 font-medium text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-white"
           >
             <LuLogOut className="text-emerald-500" size={18} />

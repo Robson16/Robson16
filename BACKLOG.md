@@ -141,7 +141,7 @@
 
 ### Story 6.2: Paginação das Listas
 
-- [ ] Implementar paginação nas listas de registros do painel administrativo.
+- [x] Implementar paginação nas listas de registros do painel administrativo.
 
 ### Story 6.3: Galeria de Imagens Rotativa
 
@@ -290,8 +290,8 @@
 
 ### Story 11.3: Padronização de Tabelas Administrativas com TanStack Table
 
-- [ ] Instalar `@tanstack/react-table` e criar o componente genérico reutilizável `src/components/ui/DataTable.tsx` com ordenação, busca e paginação integradas (atendendo também aos requisitos da Story 6.2).
-- [ ] Migrar as listagens administrativas (`ProjectsTable`, `ExperiencesTable`, `CertificationsTable`, `SkillsTable`, `EducationTable` e `LanguagesTable`) para definições declarativas de colunas (`ColumnDef`).
+- [x] Instalar `@tanstack/react-table` e criar o componente genérico reutilizável `src/components/ui/DataTable.tsx` com ordenação, busca e paginação integradas (atendendo também aos requisitos da Story 6.2).
+- [x] Migrar as listagens administrativas (`ProjectsTable`, `ExperiencesTable`, `CertificationsTable`, `SkillsTable`, `EducationTable` e `LanguagesTable`) para definições declarativas de colunas (`ColumnDef`).
 
 ### Story 11.4: Migração de Formulários Administrativos para React Hook Form
 

@@ -2,9 +2,10 @@
 
 import { CertificationType } from '@prisma/client'
 import Link from 'next/link'
-import { useState, useTransition } from 'react'
+import { useCallback, useMemo, useState, useTransition } from 'react'
 
 import { deleteCertificationAction } from '@/actions/certifications/delete-certification.action'
+import { AdminColumnDef, DataTable } from '@/components/ui/DataTable'
 import { formatDate } from '@/utils/format-date'
 
 interface CertificationData {
@@ -32,7 +33,7 @@ export default function CertificationsTable({
   const [isPending, startTransition] = useTransition()
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
-  const handleDelete = (id: string) => {
+  const handleDelete = useCallback((id: string) => {
     if (
       !window.confirm(
         'Are you sure you want to delete this certification? This action cannot be undone.',
@@ -42,117 +43,147 @@ export default function CertificationsTable({
     }
 
     setDeletingId(id)
+
     startTransition(async () => {
       const result = await deleteCertificationAction(id)
-      if (!result.success) alert(result.error)
+
+      if (!result.success) {
+        alert(result.error)
+      }
+
       setDeletingId(null)
     })
-  }
+  }, [])
+
+  const columns = useMemo<AdminColumnDef<CertificationData>[]>(
+    () => [
+      {
+        accessorKey: 'title',
+        header: 'Certification',
+        cell: ({ row }) => (
+          <span
+            className="block max-w-64 truncate font-medium text-zinc-100"
+            title={row.original.title}
+          >
+            {row.original.title}
+          </span>
+        ),
+      },
+      {
+        id: 'issuer',
+        accessorFn: (row) => `${row.issuer} ${row.type}`,
+        header: 'Issuer / Type',
+        cell: ({ row }) => (
+          <div className="whitespace-nowrap">
+            <div className="text-zinc-200">{row.original.issuer}</div>
+            <div className="text-xs text-zinc-500">{row.original.type}</div>
+          </div>
+        ),
+      },
+      {
+        accessorKey: 'issuedAt',
+        header: 'Issued At',
+        cell: ({ row }) => (
+          <span className="whitespace-nowrap text-zinc-400">
+            {formatDate(row.original.issuedAt, currentLocale)}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'workloadHours',
+        header: 'Workload',
+        cell: ({ row }) => (
+          <span className="whitespace-nowrap text-zinc-400">
+            {row.original.workloadHours
+              ? `${row.original.workloadHours}h`
+              : '—'}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'parentTitle',
+        header: 'Parent',
+        cell: ({ row }) => (
+          <span
+            className="block max-w-48 truncate text-zinc-400"
+            title={row.original.parentTitle || undefined}
+          >
+            {row.original.parentTitle || '—'}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'skillsCount',
+        header: 'Skills',
+        cell: ({ row }) => (
+          <span className="whitespace-nowrap text-zinc-400">
+            {row.original.skillsCount}
+          </span>
+        ),
+      },
+      {
+        id: 'showInResume',
+        accessorFn: (row) => (row.showInResume ? 'In Resume' : 'Hidden'),
+        header: 'ATS',
+        cell: ({ row }) => (
+          <div className="whitespace-nowrap">
+            {row.original.showInResume ? (
+              <span className="rounded-full border border-emerald-800 bg-emerald-900/50 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
+                In Resume
+              </span>
+            ) : (
+              <span className="rounded-full border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-400">
+                Hidden
+              </span>
+            )}
+          </div>
+        ),
+      },
+      {
+        id: 'actions',
+        header: 'Actions',
+        enableSorting: false,
+        enableGlobalFilter: false,
+        meta: { align: 'right' },
+        cell: ({ row }) => {
+          const { id } = row.original
+
+          return (
+            <div className="flex justify-end gap-3">
+              <Link
+                href={`/admin/certifications/${id}/edit`}
+                className={`font-medium transition-colors hover:text-blue-400 ${
+                  isPending ? 'pointer-events-none opacity-50' : 'text-zinc-400'
+                }`}
+              >
+                Edit
+              </Link>
+              <button
+                type="button"
+                onClick={() => handleDelete(id)}
+                disabled={isPending}
+                className={`cursor-pointer font-medium transition-colors ${
+                  deletingId === id
+                    ? 'cursor-not-allowed text-red-500 opacity-50'
+                    : 'text-zinc-400 hover:text-red-400'
+                }`}
+              >
+                {deletingId === id ? 'Deleting...' : 'Delete'}
+              </button>
+            </div>
+          )
+        },
+      },
+    ],
+    [currentLocale, deletingId, handleDelete, isPending],
+  )
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-900 shadow-2xl">
-      <table className="w-full text-left text-sm text-zinc-300">
-        <thead className="bg-zinc-950 text-xs text-zinc-400 uppercase">
-          <tr>
-            <th className="px-6 py-4">Certification</th>
-            <th className="px-6 py-4">Issuer / Type</th>
-            <th className="px-6 py-4">Issued At</th>
-            <th className="px-6 py-4">Workload</th>
-            <th className="px-6 py-4">Parent</th>
-            <th className="px-6 py-4">Skills</th>
-            <th className="px-6 py-4">ATS</th>
-            <th className="px-6 py-4 text-right">Actions</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-zinc-800">
-          {certifications.length === 0 ? (
-            <tr>
-              <td colSpan={8} className="px-6 py-8 text-center text-zinc-500">
-                No certifications found. Create your first one!
-              </td>
-            </tr>
-          ) : (
-            certifications.map((certification) => (
-              <tr
-                key={certification.id}
-                className="transition-colors hover:bg-zinc-800/50"
-              >
-                <td className="max-w-64 px-6 py-4">
-                  <span
-                    className="block truncate font-medium text-zinc-100"
-                    title={certification.title}
-                  >
-                    {certification.title}
-                  </span>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="text-zinc-200">{certification.issuer}</div>
-                  <div className="text-xs text-zinc-500">
-                    {certification.type}
-                  </div>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-zinc-400">
-                  {formatDate(certification.issuedAt, currentLocale)}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-zinc-400">
-                  {certification.workloadHours
-                    ? `${certification.workloadHours}h`
-                    : '—'}
-                </td>
-                <td className="max-w-48 px-6 py-4">
-                  <span
-                    className="block truncate text-zinc-400"
-                    title={certification.parentTitle || undefined}
-                  >
-                    {certification.parentTitle || '—'}
-                  </span>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-zinc-400">
-                  {certification.skillsCount}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  {certification.showInResume ? (
-                    <span className="rounded-full border border-emerald-800 bg-emerald-900/50 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
-                      In Resume
-                    </span>
-                  ) : (
-                    <span className="rounded-full border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-400">
-                      Hidden
-                    </span>
-                  )}
-                </td>
-                <td className="px-6 py-4 text-right">
-                  <div className="flex justify-end gap-3">
-                    <Link
-                      href={`/admin/certifications/${certification.id}/edit`}
-                      className={`font-medium transition-colors hover:text-blue-400 ${
-                        isPending
-                          ? 'pointer-events-none opacity-50'
-                          : 'text-zinc-400'
-                      }`}
-                    >
-                      Edit
-                    </Link>
-                    <button
-                      onClick={() => handleDelete(certification.id)}
-                      disabled={isPending}
-                      className={`cursor-pointer font-medium transition-colors ${
-                        deletingId === certification.id
-                          ? 'cursor-not-allowed text-red-500 opacity-50'
-                          : 'text-zinc-400 hover:text-red-400'
-                      }`}
-                    >
-                      {deletingId === certification.id
-                        ? 'Deleting...'
-                        : 'Delete'}
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      columns={columns}
+      data={certifications}
+      searchPlaceholder="Search certifications..."
+      emptyMessage="No certifications found. Create your first one!"
+    />
   )
 }

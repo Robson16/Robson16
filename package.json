@@ -49,6 +49,7 @@
     "@react-aria/utils": "^3.34.1",
     "@react-aria/visually-hidden": "^3.9.1",
     "@react-pdf/renderer": "^4.9.2",
+    "@tanstack/react-table": "^9.3.1",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.2",
     "next": "^16.5.1",
@@ -91,7 +92,7 @@
     "tailwindcss": "^4.3.5",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3"
   },
   "prisma": {
     "seed": "node prisma/seed.mjs"

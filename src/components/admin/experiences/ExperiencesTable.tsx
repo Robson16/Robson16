@@ -1,9 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useTransition } from 'react'
+import { useCallback, useMemo, useState, useTransition } from 'react'
 
 import { deleteExperienceAction } from '@/actions/experiences/delete-experience.action'
+import { AdminColumnDef, DataTable } from '@/components/ui/DataTable'
 import { formatDate } from '@/utils/format-date'
 
 interface ExperienceData {
@@ -28,7 +29,7 @@ export default function ExperiencesTable({
   const [isPending, startTransition] = useTransition()
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
-  const handleDelete = (id: string) => {
+  const handleDelete = useCallback((id: string) => {
     if (
       !window.confirm(
         'Are you sure you want to delete this experience? This action cannot be undone.',
@@ -48,111 +49,122 @@ export default function ExperiencesTable({
 
       setDeletingId(null)
     })
-  }
+  }, [])
+
+  const columns = useMemo<AdminColumnDef<ExperienceData>[]>(
+    () => [
+      {
+        accessorKey: 'company',
+        header: 'Company',
+        cell: ({ row }) => (
+          <span className="font-medium whitespace-nowrap text-zinc-100">
+            {row.original.company}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'role',
+        header: 'Role',
+      },
+      {
+        accessorKey: 'resumeVisibility',
+        header: 'ATS',
+        cell: ({ row }) => {
+          const { resumeVisibility } = row.original
+
+          return (
+            <div className="whitespace-nowrap">
+              <span
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                  resumeVisibility === 'FULL'
+                    ? 'border border-emerald-800 bg-emerald-900/50 text-emerald-400'
+                    : resumeVisibility === 'COMPACT'
+                      ? 'border border-blue-800 bg-blue-900/50 text-blue-400'
+                      : 'border border-zinc-700 bg-zinc-800 text-zinc-400'
+                }`}
+              >
+                {resumeVisibility}
+              </span>
+            </div>
+          )
+        },
+      },
+      {
+        id: 'resumeGroup',
+        accessorFn: (row) =>
+          row.resumeVisibility === 'COMPACT' ? row.resumeGroup || '' : '',
+        header: 'Resume Group',
+        cell: ({ row }) => (
+          <span className="whitespace-nowrap text-zinc-400">
+            {row.original.resumeVisibility === 'COMPACT'
+              ? row.original.resumeGroup || '—'
+              : '—'}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'startDate',
+        header: 'Period',
+        cell: ({ row }) => {
+          const startDate = formatDate(row.original.startDate, currentLocale)
+          const endDate = row.original.endDate
+            ? formatDate(row.original.endDate, currentLocale)
+            : 'Present'
+
+          return (
+            <span className="whitespace-nowrap text-zinc-400">
+              {startDate} — {endDate}
+            </span>
+          )
+        },
+      },
+      {
+        id: 'actions',
+        header: 'Actions',
+        enableSorting: false,
+        enableGlobalFilter: false,
+        meta: { align: 'right' },
+        cell: ({ row }) => {
+          const { id } = row.original
+
+          return (
+            <div className="flex justify-end gap-3">
+              <Link
+                href={`/admin/experiences/${id}/edit`}
+                className={`font-medium transition-colors hover:text-blue-400 ${
+                  isPending && deletingId
+                    ? 'pointer-events-none opacity-50'
+                    : 'text-zinc-400'
+                }`}
+              >
+                Edit
+              </Link>
+              <button
+                type="button"
+                onClick={() => handleDelete(id)}
+                disabled={isPending}
+                className={`cursor-pointer font-medium transition-colors ${
+                  deletingId === id
+                    ? 'cursor-not-allowed text-red-500 opacity-50'
+                    : 'text-zinc-400 hover:text-red-400'
+                }`}
+              >
+                {deletingId === id ? 'Deleting...' : 'Delete'}
+              </button>
+            </div>
+          )
+        },
+      },
+    ],
+    [currentLocale, deletingId, handleDelete, isPending],
+  )
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-900 shadow-2xl">
-      <table className="w-full text-left text-sm text-zinc-300">
-        <thead className="bg-zinc-950 text-xs text-zinc-400 uppercase">
-          <tr>
-            <th scope="col" className="px-6 py-4">
-              Company
-            </th>
-            <th scope="col" className="px-6 py-4">
-              Role
-            </th>
-            <th scope="col" className="px-6 py-4">
-              ATS
-            </th>
-            <th scope="col" className="px-6 py-4">
-              Resume Group
-            </th>
-            <th scope="col" className="px-6 py-4">
-              Period
-            </th>
-            <th scope="col" className="px-6 py-4 text-right">
-              Actions
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-zinc-800">
-          {experiences.length === 0 ? (
-            <tr>
-              <td colSpan={6} className="px-6 py-8 text-center text-zinc-500">
-                No experiences found. Create your first one!
-              </td>
-            </tr>
-          ) : (
-            experiences.map((experience) => {
-              const startDate = formatDate(experience.startDate, currentLocale)
-
-              const endDate = experience.endDate
-                ? formatDate(experience.endDate, currentLocale)
-                : 'Present'
-
-              return (
-                <tr
-                  key={experience.id}
-                  className="transition-colors hover:bg-zinc-800/50"
-                >
-                  <td className="px-6 py-4 font-medium whitespace-nowrap text-zinc-100">
-                    {experience.company}
-                  </td>
-                  <td className="px-6 py-4">{experience.role}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span
-                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                        experience.resumeVisibility === 'FULL'
-                          ? 'border border-emerald-800 bg-emerald-900/50 text-emerald-400'
-                          : experience.resumeVisibility === 'COMPACT'
-                            ? 'border border-blue-800 bg-blue-900/50 text-blue-400'
-                            : 'border border-zinc-700 bg-zinc-800 text-zinc-400'
-                      }`}
-                    >
-                      {experience.resumeVisibility}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-zinc-400">
-                    {experience.resumeVisibility === 'COMPACT'
-                      ? experience.resumeGroup || '—'
-                      : '—'}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-zinc-400">
-                    {startDate} — {endDate}
-                  </td>
-                  <td className="px-6 py-4 text-right">
-                    <div className="flex justify-end gap-3">
-                      <Link
-                        href={`/admin/experiences/${experience.id}/edit`}
-                        className={`font-medium transition-colors hover:text-blue-400 ${
-                          isPending && deletingId
-                            ? 'pointer-events-none opacity-50'
-                            : 'text-zinc-400'
-                        }`}
-                      >
-                        Edit
-                      </Link>
-                      <button
-                        onClick={() => handleDelete(experience.id)}
-                        disabled={isPending}
-                        className={`cursor-pointer font-medium transition-colors ${
-                          deletingId === experience.id
-                            ? 'cursor-not-allowed text-red-500 opacity-50'
-                            : 'text-zinc-400 hover:text-red-400'
-                        }`}
-                      >
-                        {deletingId === experience.id
-                          ? 'Deleting...'
-                          : 'Delete'}
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              )
-            })
-          )}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      columns={columns}
+      data={experiences}
+      searchPlaceholder="Search experiences..."
+      emptyMessage="No experiences found. Create your first one!"
+    />
   )
 }

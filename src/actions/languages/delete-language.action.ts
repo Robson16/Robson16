@@ -3,7 +3,7 @@
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
-import { parseLanguageCode } from '@/schemas/common.schema'
+import { parseLanguageCode } from '@/schemas/language.schema'
 
 export async function deleteLanguageAction(code: string) {
   try {

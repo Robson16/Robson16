@@ -1,9 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useTransition } from 'react'
+import { useCallback, useMemo, useState, useTransition } from 'react'
 
 import { deleteLanguageAction } from '@/actions/languages/delete-language.action'
+import { AdminColumnDef, DataTable } from '@/components/ui/DataTable'
 
 interface LanguageData {
   code: string
@@ -19,7 +20,7 @@ export default function LanguagesTable({ languages }: LanguagesTableProps) {
   const [isPending, startTransition] = useTransition()
   const [deletingCode, setDeletingCode] = useState<string | null>(null)
 
-  const handleDelete = (code: string, isDefault: boolean) => {
+  const handleDelete = useCallback((code: string, isDefault: boolean) => {
     if (isDefault) {
       alert('You cannot delete the default language.')
       return
@@ -44,91 +45,90 @@ export default function LanguagesTable({ languages }: LanguagesTableProps) {
 
       setDeletingCode(null)
     })
-  }
+  }, [])
+
+  const columns = useMemo<AdminColumnDef<LanguageData>[]>(
+    () => [
+      {
+        accessorKey: 'code',
+        header: 'Code',
+        cell: ({ row }) => (
+          <span className="font-bold whitespace-nowrap text-zinc-100">
+            {row.original.code.toUpperCase()}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'name',
+        header: 'Name',
+        cell: ({ row }) => (
+          <span className="font-medium">{row.original.name}</span>
+        ),
+      },
+      {
+        id: 'status',
+        accessorFn: (row) => (row.isDefault ? 'Default' : 'Secondary'),
+        header: 'Status',
+        cell: ({ row }) =>
+          row.original.isDefault ? (
+            <span className="inline-flex items-center rounded-full border border-emerald-800 bg-emerald-900/50 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
+              Default
+            </span>
+          ) : (
+            <span className="inline-flex items-center rounded-full border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-400">
+              Secondary
+            </span>
+          ),
+      },
+      {
+        id: 'actions',
+        header: 'Actions',
+        enableSorting: false,
+        enableGlobalFilter: false,
+        meta: { align: 'right' },
+        cell: ({ row }) => {
+          const { code, isDefault } = row.original
+
+          return (
+            <div className="flex justify-end gap-3">
+              <Link
+                href={`/admin/languages/${code}/edit`}
+                className={`font-medium transition-colors hover:text-blue-400 ${
+                  isPending && deletingCode
+                    ? 'pointer-events-none opacity-50'
+                    : 'text-zinc-400'
+                }`}
+              >
+                Edit
+              </Link>
+              <button
+                type="button"
+                onClick={() => handleDelete(code, isDefault)}
+                disabled={isPending || isDefault}
+                className={`cursor-pointer font-medium transition-colors ${
+                  isDefault
+                    ? 'cursor-not-allowed opacity-30'
+                    : deletingCode === code
+                      ? 'cursor-not-allowed text-red-500 opacity-50'
+                      : 'text-zinc-400 hover:text-red-400'
+                }`}
+              >
+                {deletingCode === code ? 'Deleting...' : 'Delete'}
+              </button>
+            </div>
+          )
+        },
+      },
+    ],
+    [deletingCode, handleDelete, isPending],
+  )
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-900 shadow-2xl">
-      <table className="w-full text-left text-sm text-zinc-300">
-        <thead className="bg-zinc-950 text-xs text-zinc-400 uppercase">
-          <tr>
-            <th scope="col" className="px-6 py-4">
-              Code
-            </th>
-            <th scope="col" className="px-6 py-4">
-              Name
-            </th>
-            <th scope="col" className="px-6 py-4">
-              Status
-            </th>
-            <th scope="col" className="px-6 py-4 text-right">
-              Actions
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-zinc-800">
-          {languages.length === 0 ? (
-            <tr>
-              <td colSpan={4} className="px-6 py-8 text-center text-zinc-500">
-                No languages found.
-              </td>
-            </tr>
-          ) : (
-            languages.map((language) => (
-              <tr
-                key={language.code}
-                className="transition-colors hover:bg-zinc-800/50"
-              >
-                <td className="px-6 py-4 font-bold whitespace-nowrap text-zinc-100">
-                  {language.code.toUpperCase()}
-                </td>
-                <td className="px-6 py-4 font-medium">{language.name}</td>
-                <td className="px-6 py-4">
-                  {language.isDefault ? (
-                    <span className="inline-flex items-center rounded-full border border-emerald-800 bg-emerald-900/50 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
-                      Default
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center rounded-full border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-400">
-                      Secondary
-                    </span>
-                  )}
-                </td>
-                <td className="px-6 py-4 text-right">
-                  <div className="flex justify-end gap-3">
-                    <Link
-                      href={`/admin/languages/${language.code}/edit`}
-                      className={`font-medium transition-colors hover:text-blue-400 ${
-                        isPending && deletingCode
-                          ? 'pointer-events-none opacity-50'
-                          : 'text-zinc-400'
-                      }`}
-                    >
-                      Edit
-                    </Link>
-                    <button
-                      onClick={() =>
-                        handleDelete(language.code, language.isDefault)
-                      }
-                      disabled={isPending || language.isDefault}
-                      className={`cursor-pointer font-medium transition-colors ${
-                        language.isDefault
-                          ? 'cursor-not-allowed opacity-30'
-                          : deletingCode === language.code
-                            ? 'cursor-not-allowed text-red-500 opacity-50'
-                            : 'text-zinc-400 hover:text-red-400'
-                      }`}
-                    >
-                      {deletingCode === language.code
-                        ? 'Deleting...'
-                        : 'Delete'}
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      columns={columns}
+      data={languages}
+      searchPlaceholder="Search languages..."
+      emptyMessage="No languages found."
+    />
   )
 }
