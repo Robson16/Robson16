@@ -2,13 +2,22 @@ import { SkillCategory } from '@prisma/client'
 import { z } from 'zod'
 
 const skillFields = z.object({
-  icon: z.string().trim().nullable().optional(),
-  category: z.enum(SkillCategory).default(SkillCategory.FRONTEND),
+  icon: z
+    .string()
+    .trim()
+    .transform((value) => value || null)
+    .nullable()
+    .optional(),
+  category: z
+    .enum(SkillCategory, {
+      error: 'Please select a valid category.',
+    })
+    .default(SkillCategory.FRONTEND),
   showInResume: z.boolean().default(true),
   translations: z.array(
     z.object({
       locale: z.string().trim().min(1),
-      name: z.string(),
+      name: z.string().trim().min(1, 'Skill name is required.'),
     }),
   ),
 })

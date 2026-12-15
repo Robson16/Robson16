@@ -1,22 +1,27 @@
 'use client'
 
+import { zodResolver } from '@hookform/resolvers/zod'
 import { Prisma, SkillCategory } from '@prisma/client'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
+import { useForm } from 'react-hook-form'
 
 import { createSkillAction } from '@/actions/skills/create-skill.action'
 import { updateSkillAction } from '@/actions/skills/update-skill.action'
+import AdminFeedback, {
+  type AdminFeedbackState,
+} from '@/components/admin/AdminFeedback'
+import { FormField } from '@/components/ui/FormField'
+import { FormInput } from '@/components/ui/FormInput'
+import { FormSelect } from '@/components/ui/FormSelect'
+import { createSkillSchema } from '@/schemas/skill.schema'
 import { getSkillCategoryLabel } from '@/utils/get-skill-category-label'
 
 interface Language {
   code: string
   name: string
   isDefault: boolean
-}
-
-type TranslationData = {
-  name: string
 }
 
 export type SkillWithRelations = Prisma.SkillGetPayload<{
@@ -28,74 +33,56 @@ export type SkillWithRelations = Prisma.SkillGetPayload<{
 interface SkillFormProps {
   languages: Language[]
   initialData?: SkillWithRelations
+  initialFeedback?: AdminFeedbackState
 }
 
-export default function SkillForm({ languages, initialData }: SkillFormProps) {
+export default function SkillForm({
+  languages,
+  initialData,
+  initialFeedback = { status: 'idle', message: '' },
+}: SkillFormProps) {
   const [isPending, startTransition] = useTransition()
-  const [message, setMessage] = useState('')
+  const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const router = useRouter()
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
 
-  const initialTranslations =
-    initialData?.translations?.reduce(
-      (translationsByLocale: Record<string, TranslationData>, translation) => {
-        translationsByLocale[translation.locale] = { name: translation.name }
-        return translationsByLocale
-      },
-      {},
-    ) || {}
-
-  const [translations, setTranslations] =
-    useState<Record<string, TranslationData>>(initialTranslations)
-
-  const handleTranslationChange = (locale: string, value: string) => {
-    setTranslations((previousTranslations) => ({
-      ...previousTranslations,
-      [locale]: { name: value },
-    }))
-  }
-
   const isEditing = !!initialData
 
-  function isSkillCategory(value: unknown): value is SkillCategory {
-    return (
-      typeof value === 'string' &&
-      Object.values(SkillCategory).some((category) => category === value)
-    )
-  }
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(createSkillSchema),
+    defaultValues: {
+      category: initialData?.category ?? ('' as SkillCategory),
+      icon: initialData?.icon ?? '',
+      showInResume: initialData?.showInResume ?? true,
+      translations: languages.map((language) => {
+        const existing = initialData?.translations.find(
+          (translation) => translation.locale === language.code,
+        )
 
-  async function handleFormSubmit(formData: FormData) {
-    const category = formData.get('category')
+        return {
+          locale: language.code,
+          name: existing?.name ?? '',
+        }
+      }),
+    },
+  })
 
-    if (!isSkillCategory(category)) {
-      setMessage('Please select a valid category.')
-      return
-    }
+  const isBusy = isSubmitting || isPending
 
+  const onSubmit = handleSubmit((data) => {
     startTransition(async () => {
-      setMessage(isEditing ? 'Updating skill...' : 'Saving skill...')
+      setFeedback({
+        status: 'loading',
+        message: isEditing ? 'Updating skill...' : 'Saving skill...',
+      })
 
-      const formattedTranslations = languages.map((language) => ({
-        locale: language.code,
-        name: translations[language.code]?.name || '',
-      }))
-
-      const iconValue = formData.get('icon')
-      const rawIcon = typeof iconValue === 'string' ? iconValue.trim() : ''
-
-      const data = {
-        icon: rawIcon || null,
-        category,
-        showInResume: formData.get('showInResume') === 'on',
-        translations: formattedTranslations,
-      }
-
-      let result
-      if (isEditing) {
-        result = await updateSkillAction(initialData.id, data)
-      } else {
-        result = await createSkillAction(data)
-      }
+      const result = isEditing
+        ? await updateSkillAction(initialData.id, data)
+        : await createSkillAction(data)
 
       if (result.success) {
         if (!isEditing && 'skillId' in result) {
@@ -103,20 +90,25 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
           return
         }
 
-        setMessage(
-          isEditing
+        setFeedback({
+          status: 'success',
+          message: isEditing
             ? 'Skill updated successfully!'
             : 'Skill created successfully!',
-        )
+        })
       } else {
-        setMessage(result.error || 'An error occurred.')
+        setFeedback({
+          status: 'error',
+          message: result.error || 'An error occurred.',
+        })
       }
     })
-  }
+  })
 
   return (
     <form
-      action={handleFormSubmit}
+      onSubmit={onSubmit}
+      noValidate
       className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl"
     >
       <div className="flex items-center justify-between border-b border-zinc-700 pb-4">
@@ -132,14 +124,17 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <label className="text-zinc-300">Category</label>
-          <select
-            name="category"
-            required
-            defaultValue={initialData?.category || ''}
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+        <FormField
+          label="Category"
+          htmlFor="category"
+          error={errors.category?.message}
+          required
+        >
+          <FormSelect
+            id="category"
+            hasError={Boolean(errors.category)}
+            {...register('category')}
+            disabled={isBusy}
           >
             <option value="" disabled>
               Select a category
@@ -149,31 +144,29 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
                 {getSkillCategoryLabel(category)}
               </option>
             ))}
-          </select>
-        </div>
+          </FormSelect>
+        </FormField>
 
-        <div className="flex flex-col gap-2">
-          <label className="text-zinc-300">
-            Icon (SVG or React Icons class)
-          </label>
-          <input
-            type="text"
-            name="icon"
-            required
-            defaultValue={initialData?.icon || ''}
-            disabled={isPending}
+        <FormField
+          label="Icon (SVG or React Icons class)"
+          htmlFor="icon"
+          error={errors.icon?.message}
+        >
+          <FormInput
+            id="icon"
             placeholder="e.g., SiTypescript"
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            hasError={Boolean(errors.icon)}
+            {...register('icon')}
+            disabled={isBusy}
           />
-        </div>
+        </FormField>
       </div>
 
       <label className="flex cursor-pointer items-center gap-3 rounded border border-zinc-700/60 bg-zinc-900/50 p-3 text-sm text-zinc-200">
         <input
           type="checkbox"
-          name="showInResume"
-          defaultChecked={initialData?.showInResume ?? true}
-          disabled={isPending}
+          disabled={isBusy}
+          {...register('showInResume')}
           className="size-4 accent-emerald-600"
         />
         <span>Show this skill in the ATS Resume (PDF)</span>
@@ -181,43 +174,57 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
 
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((language) => (
-            <button
-              key={language.code}
-              type="button"
-              onClick={() => setActiveTab(language.code)}
-              className={`rounded px-4 py-2 transition-colors ${
-                activeTab === language.code
-                  ? 'bg-emerald-800 text-white'
-                  : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
-              }`}
-            >
-              {language.name}
-            </button>
-          ))}
+          {languages.map((language, index) => {
+            const hasTabError = Boolean(errors.translations?.[index])
+
+            return (
+              <button
+                key={language.code}
+                type="button"
+                onClick={() => setActiveTab(language.code)}
+                className={`flex cursor-pointer items-center gap-2 rounded px-4 py-2 transition-colors ${
+                  activeTab === language.code
+                    ? 'bg-emerald-800 text-white'
+                    : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
+                }`}
+              >
+                <span>{language.name}</span>
+                {hasTabError && (
+                  <span
+                    aria-label="Translation has errors"
+                    className="size-2 rounded-full bg-red-400"
+                  />
+                )}
+              </button>
+            )
+          })}
         </div>
 
-        {languages.map((language) => (
-          <div
-            key={language.code}
-            className={`flex flex-col gap-2 ${activeTab === language.code ? 'block' : 'hidden'}`}
-          >
-            <label className="text-zinc-300">
-              Skill Name ({language.code.toUpperCase()})
-            </label>
-            <input
-              type="text"
-              required={language.isDefault}
-              value={translations[language.code]?.name || ''}
-              onChange={(event) =>
-                handleTranslationChange(language.code, event.target.value)
-              }
-              disabled={isPending}
-              placeholder="e.g., TypeScript"
-              className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-            />
-          </div>
-        ))}
+        {languages.map((language, index) => {
+          const nameError = errors.translations?.[index]?.name?.message
+
+          return (
+            <div
+              key={language.code}
+              className={activeTab === language.code ? 'block' : 'hidden'}
+            >
+              <FormField
+                label={`Skill Name (${language.code.toUpperCase()})`}
+                htmlFor={`translation-name-${language.code}`}
+                error={nameError}
+                required={language.isDefault}
+              >
+                <FormInput
+                  id={`translation-name-${language.code}`}
+                  placeholder="e.g., TypeScript"
+                  hasError={Boolean(nameError)}
+                  {...register(`translations.${index}.name`)}
+                  disabled={isBusy}
+                />
+              </FormField>
+            </div>
+          )
+        })}
       </div>
 
       <button
@@ -232,13 +239,7 @@ export default function SkillForm({ languages, initialData }: SkillFormProps) {
             : 'Register Skill'}
       </button>
 
-      {message && (
-        <p
-          className={`text-center text-sm font-medium ${message.includes('Error') ? 'text-red-500' : 'text-emerald-500'}`}
-        >
-          {message}
-        </p>
-      )}
+      <AdminFeedback feedback={feedback} />
     </form>
   )
 }

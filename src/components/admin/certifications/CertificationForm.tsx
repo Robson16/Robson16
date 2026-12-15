@@ -10,7 +10,7 @@ import { updateCertificationAction } from '@/actions/certifications/update-certi
 import AdminFeedback, {
   type AdminFeedbackState,
 } from '@/components/admin/AdminFeedback'
-import SkillsSelector from '@/components/admin/SkillsSelector'
+import SkillsSelector from '@/components/admin/skills/SkillsSelector'
 
 interface Language {
   code: string

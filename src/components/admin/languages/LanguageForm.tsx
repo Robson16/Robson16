@@ -9,20 +9,24 @@ import { useForm } from 'react-hook-form'
 
 import { createLanguageAction } from '@/actions/languages/create-language.action'
 import { updateLanguageAction } from '@/actions/languages/update-language.action'
+import AdminFeedback, {
+  type AdminFeedbackState,
+} from '@/components/admin/AdminFeedback'
 import { FormField } from '@/components/ui/FormField'
 import { FormInput } from '@/components/ui/FormInput'
 import { createLanguageSchema } from '@/schemas/language.schema'
 
 interface LanguageFormProps {
   initialData?: Prisma.LanguageGetPayload<{}>
+  initialFeedback?: AdminFeedbackState
 }
 
-export default function LanguageForm({ initialData }: LanguageFormProps) {
+export default function LanguageForm({
+  initialData,
+  initialFeedback = { status: 'idle', message: '' },
+}: LanguageFormProps) {
   const [isPending, startTransition] = useTransition()
-  const [feedback, setFeedback] = useState<{
-    type: 'success' | 'error'
-    text: string
-  } | null>(null)
+  const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const router = useRouter()
 
   const {
@@ -42,9 +46,12 @@ export default function LanguageForm({ initialData }: LanguageFormProps) {
   const isEditing = !!initialData
 
   const onSubmit = handleSubmit((data) => {
-    setFeedback(null)
-
     startTransition(async () => {
+      setFeedback({
+        status: 'loading',
+        message: isEditing ? 'Updating language...' : 'Saving language...',
+      })
+
       const result = isEditing
         ? await updateLanguageAction(initialData.code, {
             name: data.name,
@@ -65,15 +72,15 @@ export default function LanguageForm({ initialData }: LanguageFormProps) {
         }
 
         setFeedback({
-          type: 'success',
-          text: isEditing
+          status: 'success',
+          message: isEditing
             ? 'Language updated successfully!'
             : 'Language created successfully!',
         })
       } else {
         setFeedback({
-          type: 'error',
-          text: result.error || 'An error occurred.',
+          status: 'error',
+          message: result.error || 'An error occurred.',
         })
       }
     })
@@ -160,15 +167,7 @@ export default function LanguageForm({ initialData }: LanguageFormProps) {
             : 'Register Language'}
       </button>
 
-      {feedback && (
-        <p
-          className={`text-center text-sm font-medium ${
-            feedback.type === 'error' ? 'text-red-500' : 'text-emerald-500'
-          }`}
-        >
-          {feedback.text}
-        </p>
-      )}
+      <AdminFeedback feedback={feedback} />
     </form>
   )
 }

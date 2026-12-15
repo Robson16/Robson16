@@ -1,15 +1,21 @@
 'use client'
 
+import { zodResolver } from '@hookform/resolvers/zod'
 import { Prisma } from '@prisma/client'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
+import { useForm } from 'react-hook-form'
 
 import { createEducationAction } from '@/actions/educations/create-education.action'
 import { updateEducationAction } from '@/actions/educations/update-education.action'
 import AdminFeedback, {
   type AdminFeedbackState,
 } from '@/components/admin/AdminFeedback'
+import { FormField } from '@/components/ui/FormField'
+import { FormInput } from '@/components/ui/FormInput'
+import { FormTextarea } from '@/components/ui/FormTextarea'
+import { createEducationSchema } from '@/schemas/education.schema'
 
 interface Language {
   code: string
@@ -39,77 +45,49 @@ export default function EducationForm({
   const router = useRouter()
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
 
-  const initialTranslations =
-    initialData?.translations?.reduce(
-      (
-        translationsByLocale: Record<
-          string,
-          { title: string; institution: string; description: string }
-        >,
-        translation,
-      ) => {
-        translationsByLocale[translation.locale] = {
-          title: translation.title,
-          institution: translation.institution,
-          description: translation.description,
-        }
-        return translationsByLocale
-      },
-      {},
-    ) || {}
-
-  const [translations, setTranslations] =
-    useState<
-      Record<
-        string,
-        { title: string; institution: string; description: string }
-      >
-    >(initialTranslations)
-
-  const handleTranslationChange = (
-    locale: string,
-    field: 'title' | 'institution' | 'description',
-    value: string,
-  ) => {
-    setTranslations((previousTranslations) => ({
-      ...previousTranslations,
-      [locale]: {
-        ...previousTranslations[locale],
-        [field]: value,
-      },
-    }))
-  }
-
   const isEditing = !!initialData
 
-  async function handleFormSubmit(formData: FormData) {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(createEducationSchema),
+    defaultValues: {
+      startDate: initialData?.startDate
+        ? new Date(initialData.startDate).toISOString().split('T')[0]
+        : '',
+      endDate: initialData?.endDate
+        ? new Date(initialData.endDate).toISOString().split('T')[0]
+        : '',
+      order: initialData?.order ?? 0,
+      translations: languages.map((language) => {
+        const existing = initialData?.translations.find(
+          (translation) => translation.locale === language.code,
+        )
+
+        return {
+          locale: language.code,
+          title: existing?.title ?? '',
+          institution: existing?.institution ?? '',
+          description: existing?.description ?? '',
+        }
+      }),
+    },
+  })
+
+  const isBusy = isSubmitting || isPending
+
+  const onSubmit = handleSubmit((data) => {
     startTransition(async () => {
       setFeedback({
         status: 'loading',
         message: isEditing ? 'Updating education...' : 'Saving education...',
       })
 
-      const formattedTranslations = languages.map((language) => ({
-        locale: language.code,
-        title: translations[language.code]?.title || '',
-        institution: translations[language.code]?.institution || '',
-        description: translations[language.code]?.description || '',
-      }))
-
-      const data = {
-        startDate: formData.get('startDate') as string,
-        endDate: (formData.get('endDate') as string) || null,
-        order: Number(formData.get('order')) || 0,
-        translations: formattedTranslations,
-      }
-
-      let result
-
-      if (isEditing) {
-        result = await updateEducationAction(initialData.id, data)
-      } else {
-        result = await createEducationAction(data)
-      }
+      const result = isEditing
+        ? await updateEducationAction(initialData.id, data)
+        : await createEducationAction(data)
 
       if (result.success) {
         if (!isEditing && 'educationId' in result) {
@@ -132,11 +110,12 @@ export default function EducationForm({
         })
       }
     })
-  }
+  })
 
   return (
     <form
-      action={handleFormSubmit}
+      onSubmit={onSubmit}
+      noValidate
       className="flex w-full max-w-3xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl"
     >
       <div className="flex items-center justify-between border-b border-zinc-700 pb-4">
@@ -152,140 +131,159 @@ export default function EducationForm({
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
-        <div className="flex flex-col gap-2 md:col-span-2">
-          <label className="text-zinc-300">Start Date</label>
-          <input
+        <FormField
+          label="Start Date"
+          htmlFor="startDate"
+          error={errors.startDate?.message}
+          required
+          className="md:col-span-2"
+        >
+          <FormInput
+            id="startDate"
             type="date"
-            name="startDate"
-            required
-            defaultValue={
-              initialData?.startDate
-                ? new Date(initialData.startDate).toISOString().split('T')[0]
-                : ''
-            }
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            hasError={Boolean(errors.startDate)}
+            {...register('startDate')}
+            disabled={isBusy}
           />
-        </div>
-        <div className="flex flex-col gap-2 md:col-span-2">
-          <label className="text-zinc-300">
-            End Date (Leave blank if current)
-          </label>
-          <input
+        </FormField>
+
+        <FormField
+          label="End Date (Leave blank if current)"
+          htmlFor="endDate"
+          error={errors.endDate?.message}
+          className="md:col-span-2"
+        >
+          <FormInput
+            id="endDate"
             type="date"
-            name="endDate"
-            defaultValue={
-              initialData?.endDate
-                ? new Date(initialData.endDate).toISOString().split('T')[0]
-                : ''
-            }
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            className="scheme-dark"
+            hasError={Boolean(errors.endDate)}
+            {...register('endDate', {
+              setValueAs: (value: string) => value || null,
+            })}
+            disabled={isBusy}
           />
-        </div>
+        </FormField>
+
         <div className="flex flex-col gap-2 md:col-span-1">
-          <label className="text-zinc-300">Order</label>
-          <input
-            type="number"
-            name="order"
-            defaultValue={initialData?.order || 0}
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-          />
+          <FormField
+            label="Order"
+            htmlFor="order"
+            error={errors.order?.message}
+            required
+          >
+            <FormInput
+              id="order"
+              type="number"
+              hasError={Boolean(errors.order)}
+              {...register('order', {
+                valueAsNumber: true,
+              })}
+              disabled={isBusy}
+            />
+          </FormField>
         </div>
       </div>
 
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((language) => (
-            <button
-              key={language.code}
-              type="button"
-              onClick={() => setActiveTab(language.code)}
-              className={`rounded px-4 py-2 transition-colors ${
-                activeTab === language.code
-                  ? 'bg-emerald-800 text-white'
-                  : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
-              }`}
-            >
-              {language.name}
-            </button>
-          ))}
+          {languages.map((language, index) => {
+            const hasTabError = Boolean(errors.translations?.[index])
+
+            return (
+              <button
+                key={language.code}
+                type="button"
+                onClick={() => setActiveTab(language.code)}
+                className={`flex cursor-pointer items-center gap-2 rounded px-4 py-2 transition-colors ${
+                  activeTab === language.code
+                    ? 'bg-emerald-800 text-white'
+                    : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
+                }`}
+              >
+                <span>{language.name}</span>
+                {hasTabError && (
+                  <span
+                    aria-label="Translation has errors"
+                    className="size-2 rounded-full bg-red-400"
+                  />
+                )}
+              </button>
+            )
+          })}
         </div>
 
-        {languages.map((language) => (
-          <div
-            key={language.code}
-            className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
-          >
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                Institution Name ({language.code.toUpperCase()})
-              </label>
-              <input
-                type="text"
-                required={language.isDefault}
-                value={translations[language.code]?.institution || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'institution',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-              />
-            </div>
+        {languages.map((language, index) => {
+          const titleError = errors.translations?.[index]?.title?.message
+          const institutionError =
+            errors.translations?.[index]?.institution?.message
+          const descriptionError =
+            errors.translations?.[index]?.description?.message
 
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                Title / Degree ({language.code.toUpperCase()})
-              </label>
-              <input
-                type="text"
-                required={language.isDefault}
-                value={translations[language.code]?.title || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'title',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-              />
-            </div>
+          return (
+            <div
+              key={language.code}
+              className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
+            >
+              <div className="flex flex-col gap-2">
+                <FormField
+                  label={`Institution Name (${language.code.toUpperCase()})`}
+                  htmlFor={`translation-institution-${language.code}`}
+                  error={institutionError}
+                  required={language.isDefault}
+                >
+                  <FormInput
+                    id={`translation-institution-${language.code}`}
+                    hasError={Boolean(institutionError)}
+                    {...register(`translations.${index}.institution`)}
+                    disabled={isBusy}
+                  />
+                </FormField>
+              </div>
 
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                Description ({language.code.toUpperCase()})
-              </label>
-              <textarea
-                rows={4}
-                value={translations[language.code]?.description || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'description',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="resize-none rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-              />
+              <div className="flex flex-col gap-2">
+                <FormField
+                  label={`Title / Degree (${language.code.toUpperCase()})`}
+                  htmlFor={`translation-title-${language.code}`}
+                  error={titleError}
+                  required={language.isDefault}
+                >
+                  <FormInput
+                    id={`translation-title-${language.code}`}
+                    hasError={Boolean(titleError)}
+                    {...register(`translations.${index}.title`)}
+                    disabled={isBusy}
+                  />
+                </FormField>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <FormField
+                  label={`Description (${language.code.toUpperCase()})`}
+                  htmlFor={`translation-description-${language.code}`}
+                  error={descriptionError}
+                >
+                  <FormTextarea
+                    id={`translation-description-${language.code}`}
+                    rows={4}
+                    className="resize-none"
+                    hasError={Boolean(descriptionError)}
+                    {...register(`translations.${index}.description`)}
+                    disabled={isBusy}
+                  />
+                </FormField>
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
 
       <button
         type="submit"
-        disabled={isPending}
-        className="mt-4 w-full rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:opacity-50"
+        disabled={isBusy}
+        className="mt-4 w-full cursor-pointer rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {isPending
+        {isBusy
           ? 'Processing...'
           : isEditing
             ? 'Save Changes'
