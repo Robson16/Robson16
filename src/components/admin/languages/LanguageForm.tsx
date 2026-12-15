@@ -1,12 +1,17 @@
 'use client'
 
+import { zodResolver } from '@hookform/resolvers/zod'
 import { Prisma } from '@prisma/client'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
+import { useForm } from 'react-hook-form'
 
 import { createLanguageAction } from '@/actions/languages/create-language.action'
 import { updateLanguageAction } from '@/actions/languages/update-language.action'
+import { FormField } from '@/components/ui/FormField'
+import { FormInput } from '@/components/ui/FormInput'
+import { createLanguageSchema } from '@/schemas/language.schema'
 
 interface LanguageFormProps {
   initialData?: Prisma.LanguageGetPayload<{}>
@@ -14,28 +19,38 @@ interface LanguageFormProps {
 
 export default function LanguageForm({ initialData }: LanguageFormProps) {
   const [isPending, startTransition] = useTransition()
-  const [message, setMessage] = useState('')
+  const [feedback, setFeedback] = useState<{
+    type: 'success' | 'error'
+    text: string
+  } | null>(null)
   const router = useRouter()
 
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(createLanguageSchema),
+    defaultValues: {
+      code: initialData?.code ?? '',
+      name: initialData?.name ?? '',
+      isDefault: initialData?.isDefault ?? false,
+    },
+  })
+
+  const isBusy = isSubmitting || isPending
   const isEditing = !!initialData
 
-  async function handleFormSubmit(formData: FormData) {
+  const onSubmit = handleSubmit((data) => {
+    setFeedback(null)
+
     startTransition(async () => {
-      setMessage(isEditing ? 'Updating language...' : 'Saving language...')
-
-      const data = {
-        code: formData.get('code') as string,
-        name: formData.get('name') as string,
-        isDefault: formData.get('isDefault') === 'on',
-      }
-
-      let result
-
-      if (isEditing) {
-        result = await updateLanguageAction(initialData.code, data)
-      } else {
-        result = await createLanguageAction(data)
-      }
+      const result = isEditing
+        ? await updateLanguageAction(initialData.code, {
+            name: data.name,
+            isDefault: data.isDefault,
+          })
+        : await createLanguageAction(data)
 
       if (result.success) {
         if (
@@ -49,20 +64,24 @@ export default function LanguageForm({ initialData }: LanguageFormProps) {
           return
         }
 
-        setMessage(
-          isEditing
+        setFeedback({
+          type: 'success',
+          text: isEditing
             ? 'Language updated successfully!'
             : 'Language created successfully!',
-        )
+        })
       } else {
-        setMessage(result.error || 'An error occurred.')
+        setFeedback({
+          type: 'error',
+          text: result.error || 'An error occurred.',
+        })
       }
     })
-  }
+  })
 
   return (
     <form
-      action={handleFormSubmit}
+      onSubmit={onSubmit}
       className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl"
     >
       <div className="flex items-center justify-between border-b border-zinc-700 pb-4">
@@ -78,42 +97,44 @@ export default function LanguageForm({ initialData }: LanguageFormProps) {
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <label className="text-zinc-300">Language Code</label>
-          <input
-            type="text"
-            name="code"
-            required
-            defaultValue={initialData?.code || ''}
-            disabled={isPending || isEditing}
+        <FormField
+          label="Language Code"
+          htmlFor="code"
+          error={errors.code?.message}
+          required
+        >
+          <FormInput
+            id="code"
             placeholder="e.g., it, es, fr"
             maxLength={5}
-            className={`rounded border border-zinc-700 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none ${
-              isEditing ? 'cursor-not-allowed bg-zinc-900/50' : 'bg-zinc-900'
-            }`}
+            hasError={Boolean(errors.code)}
+            {...register('code')}
+            disabled={isBusy || isEditing}
           />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label className="text-zinc-300">Display Name</label>
-          <input
-            type="text"
-            name="name"
-            required
-            defaultValue={initialData?.name || ''}
-            disabled={isPending}
+        </FormField>
+
+        <FormField
+          label="Display Name"
+          htmlFor="name"
+          error={errors.name?.message}
+          required
+        >
+          <FormInput
+            id="name"
             placeholder="e.g., Italiano"
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            hasError={Boolean(errors.name)}
+            {...register('name')}
+            disabled={isBusy}
           />
-        </div>
+        </FormField>
       </div>
 
       <div className="flex items-center gap-3 rounded border border-zinc-700 bg-zinc-900/50 p-4">
         <input
           type="checkbox"
           id="isDefault"
-          name="isDefault"
-          disabled={isPending}
-          defaultChecked={initialData?.isDefault}
+          disabled={isBusy}
+          {...register('isDefault')}
           className="size-5 rounded border-zinc-700 bg-zinc-900 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-zinc-800"
         />
         <div className="flex flex-col">
@@ -129,21 +150,23 @@ export default function LanguageForm({ initialData }: LanguageFormProps) {
 
       <button
         type="submit"
-        disabled={isPending}
-        className="mt-4 w-full rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:opacity-50"
+        disabled={isBusy}
+        className="mt-4 w-full cursor-pointer rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {isPending
+        {isBusy
           ? 'Processing...'
           : isEditing
             ? 'Save Changes'
             : 'Register Language'}
       </button>
 
-      {message && (
+      {feedback && (
         <p
-          className={`text-center text-sm font-medium ${message.includes('Error') ? 'text-red-500' : 'text-emerald-500'}`}
+          className={`text-center text-sm font-medium ${
+            feedback.type === 'error' ? 'text-red-500' : 'text-emerald-500'
+          }`}
         >
-          {message}
+          {feedback.text}
         </p>
       )}
     </form>

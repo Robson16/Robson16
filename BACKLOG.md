@@ -295,8 +295,8 @@
 
 ### Story 11.4: Migração de Formulários Administrativos para React Hook Form
 
-- [ ] Instalar `react-hook-form` e `@hookform/resolvers` (compatível com Zod v4).
-- [ ] Criar wrappers/componentes base de campo com exibição padronizada de erros de validação inline.
+- [x] Instalar `react-hook-form` e `@hookform/resolvers` (compatível com Zod v4).
+- [x] Criar wrappers/componentes base de campo com exibição padronizada de erros de validação inline.
 - [ ] Migrar os formulários simples (`SkillForm`, `LanguageForm`, `EducationForm` e formulários de Perfil) para `useForm` com `zodResolver`.
 - [ ] Migrar os formulários complexos com arrays dinâmicos (`ExperienceForm`, `CertificationForm` e `ProjectForm`) utilizando `useFieldArray` e validando os dados antes de disparar uploads para o Cloudflare R2.
 
