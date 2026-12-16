@@ -22,6 +22,7 @@ export async function updateEducationAction(
     const translationError = await validateTranslations(data.translations, [
       'title',
       'institution',
+      'description',
     ])
 
     if (translationError) {

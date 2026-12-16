@@ -1,12 +1,14 @@
 import { ProjectLinkType } from '@prisma/client'
 import { z } from 'zod'
 
+import { requireAtLeastOneTranslation } from '@/schemas/common.schema'
+
 export const ProjectLinkTypeValues = Object.values(ProjectLinkType) as [
   string,
   ...string[],
 ]
 
-const projectFields = z.object({
+const projectFieldsObject = z.object({
   tier: z.number().int(),
   showInResume: z.boolean().default(false),
   resumeOrder: z.number().int().positive().nullable().optional(),
@@ -38,12 +40,26 @@ const projectFields = z.object({
   experienceId: z.string().optional(),
 })
 
+const projectFields = projectFieldsObject.superRefine((data, ctx) => {
+  requireAtLeastOneTranslation(data.translations, ctx, [
+    { field: 'title', message: 'Title is required.' },
+    { field: 'description', message: 'Description is required.' },
+  ])
+})
+
 export const createProjectSchema = projectFields
 
 export type CreateProjectInput = z.infer<typeof createProjectSchema>
 
-export const updateProjectSchema = projectFields.extend({
-  existingGalleryOrder: z.array(z.string().trim().min(1)).optional(),
-})
+export const updateProjectSchema = projectFieldsObject
+  .extend({
+    existingGalleryOrder: z.array(z.string().trim().min(1)).optional(),
+  })
+  .superRefine((data, ctx) => {
+    requireAtLeastOneTranslation(data.translations, ctx, [
+      { field: 'title', message: 'Title is required.' },
+      { field: 'description', message: 'Description is required.' },
+    ])
+  })
 
 export type UpdateProjectInput = z.infer<typeof updateProjectSchema>

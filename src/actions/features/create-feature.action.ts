@@ -18,6 +18,7 @@ export async function createFeatureAction(data: CreateFeatureInput) {
     const validatedData = createFeatureSchema.parse(data)
     const translationError = await validateTranslations(
       validatedData.translations,
+      ['title', 'description'],
     )
 
     if (translationError) {

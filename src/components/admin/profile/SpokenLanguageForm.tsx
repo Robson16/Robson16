@@ -97,21 +97,23 @@ export default function SpokenLanguageForm({
         ? await updateSpokenLanguageAction(editingId, data)
         : await createSpokenLanguageAction(data)
 
-      if (result.success) {
-        setFeedback({
-          status: 'success',
-          message: editingId
-            ? 'Spoken language updated successfully!'
-            : 'Spoken language created successfully!',
-        })
-        handleCleanForm()
-        router.refresh()
-      } else {
+      if (!result?.success) {
         setFeedback({
           status: 'error',
           message: result.error || 'Error saving spoken language.',
         })
+
+        return
       }
+
+      setFeedback({
+        status: 'success',
+        message: editingId
+          ? 'Spoken language updated successfully!'
+          : 'Spoken language created successfully!',
+      })
+      handleCleanForm()
+      router.refresh()
     })
   })
 
@@ -120,6 +122,7 @@ export default function SpokenLanguageForm({
 
     startTransition(async () => {
       const result = await deleteSpokenLanguageAction(id)
+
       if (result.success) {
         if (editingId === id) handleCleanForm()
         setFeedback({

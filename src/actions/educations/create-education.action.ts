@@ -20,6 +20,7 @@ export async function createEducationAction(inputData: CreateEducationInput) {
     const translationError = await validateTranslations(data.translations, [
       'title',
       'institution',
+      'description',
     ])
 
     if (translationError) {

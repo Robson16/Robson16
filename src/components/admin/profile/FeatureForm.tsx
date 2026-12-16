@@ -1,8 +1,10 @@
 'use client'
 
+import { zodResolver } from '@hookform/resolvers/zod'
 import { Prisma } from '@prisma/client'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
+import { useForm } from 'react-hook-form'
 
 import { createFeatureAction } from '@/actions/features/create-feature.action'
 import { deleteFeatureAction } from '@/actions/features/delete-feature.action'
@@ -10,16 +12,15 @@ import { updateFeatureAction } from '@/actions/features/update-feature.action'
 import AdminFeedback, {
   type AdminFeedbackState,
 } from '@/components/admin/AdminFeedback'
+import { FormField } from '@/components/ui/FormField'
+import { FormInput } from '@/components/ui/FormInput'
+import { FormTextarea } from '@/components/ui/FormTextarea'
+import { createFeatureSchema } from '@/schemas/feature.schema'
 
 interface Language {
   code: string
   name: string
   isDefault: boolean
-}
-
-type TranslationData = {
-  title: string
-  description: string
 }
 
 export type FeatureWithTranslations = Prisma.FeatureGetPayload<{
@@ -31,128 +32,96 @@ export type FeatureWithTranslations = Prisma.FeatureGetPayload<{
 interface FeatureFormProps {
   languages: Language[]
   initialFeatures: FeatureWithTranslations[]
+  initialFeedback?: AdminFeedbackState
 }
 
 export default function FeatureForm({
   languages,
   initialFeatures,
+  initialFeedback = { status: 'idle', message: '' },
 }: FeatureFormProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const [feedback, setFeedback] = useState<AdminFeedbackState>({
-    status: 'idle',
-    message: '',
-  })
+  const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
-
   const [editingId, setEditingId] = useState<string | null>(null)
 
-  const [icon, setIcon] = useState('')
-  const [order, setOrder] = useState<number>(0)
-  const [translations, setTranslations] = useState<
-    Record<string, TranslationData>
-  >({})
+  const buildDefaultValues = (item?: FeatureWithTranslations) => ({
+    icon: item?.icon ?? '',
+    order: item?.order ?? 0,
+    translations: languages.map((language) => {
+      const existing = item?.translations.find(
+        (translation) => translation.locale === language.code,
+      )
 
-  const handleTranslationChange = (
-    locale: string,
-    field: 'title' | 'description',
-    value: string,
-  ) => {
-    setTranslations((previousTranslations) => ({
-      ...previousTranslations,
-      [locale]: {
-        ...previousTranslations[locale],
-        [field]: value,
-      },
-    }))
-  }
+      return {
+        locale: language.code,
+        title: existing?.title ?? '',
+        description: existing?.description ?? '',
+      }
+    }),
+  })
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(createFeatureSchema),
+    defaultValues: buildDefaultValues(),
+  })
+
+  const isBusy = isSubmitting || isPending
 
   const handleEdit = (feature: FeatureWithTranslations) => {
     setEditingId(feature.id)
-    setIcon(feature.icon)
-    setOrder(feature.order)
-
-    const featureTranslations = feature.translations.reduce(
-      (translationsByLocale: Record<string, TranslationData>, translation) => {
-        translationsByLocale[translation.locale] = {
-          title: translation.title,
-          description: translation.description,
-        }
-        return translationsByLocale
-      },
-      {},
-    )
-
-    setTranslations(featureTranslations)
+    reset(buildDefaultValues(feature))
     setFeedback({ status: 'idle', message: '' })
   }
 
-  const handleCancelEdit = () => {
+  const handleCleanForm = () => {
     setEditingId(null)
-    setIcon('')
-    setOrder(0)
-    setTranslations({})
+    reset(buildDefaultValues())
     setFeedback({ status: 'idle', message: '' })
   }
 
-  async function handleSave() {
+  const onSubmit = handleSubmit((data) => {
     startTransition(async () => {
       setFeedback({ status: 'loading', message: 'Saving...' })
 
-      const formattedTranslations = languages.map((language) => ({
-        locale: language.code,
-        title: translations[language.code]?.title || '',
-        description: translations[language.code]?.description || '',
-      }))
+      const isUpdating = Boolean(editingId)
+      const result = isUpdating
+        ? await updateFeatureAction(editingId!, data)
+        : await createFeatureAction(data)
 
-      const data = {
-        icon,
-        order: Number(order),
-        translations: formattedTranslations,
-      }
-
-      let result
-      if (editingId) {
-        result = await updateFeatureAction(editingId, data)
-      } else {
-        result = await createFeatureAction(data)
-      }
-
-      if (result?.success) {
-        if (
-          !editingId &&
-          'featureId' in result &&
-          typeof result.featureId === 'string'
-        ) {
-          setEditingId(result.featureId)
-          setFeedback({
-            status: 'success',
-            message: 'Feature created successfully!',
-          })
-        } else {
-          handleCancelEdit()
-          setFeedback({
-            status: 'success',
-            message: 'Feature updated successfully!',
-          })
-        }
-        router.refresh()
-      } else {
+      if (!result?.success) {
         setFeedback({
           status: 'error',
           message: result?.error || 'Error saving feature.',
         })
+        return
       }
+
+      setFeedback({
+        status: 'success',
+        message: isUpdating
+          ? 'Feature updated successfully!'
+          : 'Feature created successfully!',
+      })
+      handleCleanForm()
+      router.refresh()
     })
-  }
+  })
 
   async function handleDelete(id: string) {
     if (!confirm('Are you sure you want to delete this feature?')) return
 
     startTransition(async () => {
       const result = await deleteFeatureAction(id)
+
       if (result.success) {
-        if (editingId === id) handleCancelEdit()
+        if (editingId === id) handleCleanForm()
         setFeedback({
           status: 'success',
           message: 'Feature deleted successfully!',
@@ -177,7 +146,6 @@ export default function FeatureForm({
 
       <AdminFeedback feedback={feedback} className="text-left" />
 
-      {/* Lista Existente */}
       <div className="flex flex-col gap-3">
         {initialFeatures.length === 0 ? (
           <p className="text-sm text-zinc-500">No features registered.</p>
@@ -225,126 +193,147 @@ export default function FeatureForm({
         )}
       </div>
 
-      {/* Formulário (Adicionar / Editar) */}
-      <div className="mt-4 flex flex-col gap-4 rounded border border-zinc-700 bg-zinc-900/50 p-4">
+      <form
+        onSubmit={onSubmit}
+        noValidate
+        className="mt-4 flex flex-col gap-4 rounded border border-zinc-700 bg-zinc-900/50 p-4"
+      >
         <h3 className="text-lg font-medium text-zinc-300">
           {editingId ? 'Edit Feature' : 'Add New Feature'}
         </h3>
 
         <div className="flex gap-4">
-          <div className="flex w-full flex-col gap-2">
-            <label className="text-sm text-zinc-300">
-              Icon (ex: &apos;code&apos;, &apos;database&apos;)
-            </label>
-            <input
-              type="text"
-              value={icon}
-              onChange={(event) => setIcon(event.target.value)}
-              disabled={isPending}
-              className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+          <FormField
+            label="Icon (ex: 'code', 'database')"
+            htmlFor="feature-icon"
+            error={errors.icon?.message}
+            required
+            className="w-full"
+          >
+            <FormInput
+              id="feature-icon"
+              hasError={Boolean(errors.icon)}
+              {...register('icon')}
+              disabled={isBusy}
             />
-          </div>
-          <div className="flex w-32 flex-col gap-2">
-            <label className="text-sm text-zinc-300">Order</label>
-            <input
+          </FormField>
+
+          <FormField
+            label="Order"
+            htmlFor="feature-order"
+            error={errors.order?.message}
+            className="w-32 shrink-0"
+          >
+            <FormInput
+              id="feature-order"
               type="number"
-              value={order}
-              onChange={(event) => setOrder(Number(event.target.value))}
-              disabled={isPending}
-              className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              hasError={Boolean(errors.order)}
+              {...register('order', { valueAsNumber: true })}
+              disabled={isBusy}
             />
-          </div>
+          </FormField>
         </div>
 
-        {/* Abas de Idioma */}
         <div className="mt-2 flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((language) => (
-            <button
+          {languages.map((language, index) => {
+            const hasTabError = Boolean(errors.translations?.[index])
+
+            return (
+              <button
+                key={language.code}
+                type="button"
+                onClick={() => setActiveTab(language.code)}
+                className={`flex cursor-pointer items-center gap-2 rounded px-4 py-2 text-sm transition-colors ${
+                  activeTab === language.code
+                    ? 'bg-emerald-800 text-white'
+                    : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
+                }`}
+              >
+                <span>{language.name}</span>
+                {hasTabError && (
+                  <span
+                    aria-label="Translation has errors"
+                    className="size-2 rounded-full bg-red-400"
+                  />
+                )}
+              </button>
+            )
+          })}
+        </div>
+
+        {languages.map((language, index) => {
+          const titleError = errors.translations?.[index]?.title?.message
+          const descriptionError =
+            errors.translations?.[index]?.description?.message
+
+          return (
+            <div
               key={language.code}
-              type="button"
-              onClick={() => setActiveTab(language.code)}
-              className={`rounded px-4 py-2 text-sm transition-colors ${
-                activeTab === language.code
-                  ? 'bg-emerald-800 text-white'
-                  : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
+              className={`flex flex-col gap-4 py-2 ${
+                activeTab === language.code ? 'block' : 'hidden'
               }`}
             >
-              {language.name}
-            </button>
-          ))}
-        </div>
+              <FormField
+                label={`Title (${language.code.toUpperCase()})`}
+                htmlFor={`feature-title-${language.code}`}
+                error={titleError}
+                required={language.isDefault}
+              >
+                <FormInput
+                  id={`feature-title-${language.code}`}
+                  hasError={Boolean(titleError)}
+                  {...register(`translations.${index}.title`)}
+                  disabled={isBusy}
+                />
+              </FormField>
 
-        {languages.map((language) => (
-          <div
-            key={language.code}
-            className={`flex flex-col gap-4 py-2 ${
-              activeTab === language.code ? 'block' : 'hidden'
-            }`}
-          >
-            <div className="flex flex-col gap-2">
-              <label className="text-sm text-zinc-300">
-                Title ({language.code.toUpperCase()})
-              </label>
-              <input
-                type="text"
-                value={translations[language.code]?.title || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'title',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-              />
+              <FormField
+                label={`Description (${language.code.toUpperCase()})`}
+                htmlFor={`feature-description-${language.code}`}
+                error={descriptionError}
+                required={language.isDefault}
+              >
+                <FormTextarea
+                  id={`feature-description-${language.code}`}
+                  rows={3}
+                  className="resize-none"
+                  hasError={Boolean(descriptionError)}
+                  {...register(`translations.${index}.description`)}
+                  disabled={isBusy}
+                />
+              </FormField>
             </div>
-            <div className="flex flex-col gap-2">
-              <label className="text-sm text-zinc-300">
-                Description ({language.code.toUpperCase()})
-              </label>
-              <textarea
-                rows={3}
-                value={translations[language.code]?.description || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'description',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="resize-none rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-              />
-            </div>
-          </div>
-        ))}
+          )
+        })}
 
         <div className="mt-2 flex gap-2">
           {editingId && (
             <button
               type="button"
-              onClick={handleCancelEdit}
-              disabled={isPending}
-              className="w-1/3 rounded border border-zinc-600 bg-transparent py-3 font-medium text-zinc-300 transition-colors hover:bg-zinc-800 disabled:opacity-50"
+              onClick={handleCleanForm}
+              disabled={isBusy}
+              className="w-1/3 cursor-pointer rounded border border-zinc-600 bg-transparent py-3 font-medium text-zinc-300 transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
           )}
           <button
-            type="button"
-            onClick={handleSave}
-            disabled={isPending || !icon}
-            className={`rounded py-3 font-medium text-white transition-colors disabled:opacity-50 ${
+            type="submit"
+            disabled={isBusy}
+            className={`cursor-pointer rounded py-3 font-medium text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
               editingId
                 ? 'w-2/3 bg-blue-700 hover:bg-blue-600'
                 : 'w-full bg-emerald-700 hover:bg-emerald-600'
             }`}
           >
-            {editingId ? 'Update Feature' : '+ Add Feature'}
+            {isBusy
+              ? 'Processing...'
+              : editingId
+                ? 'Update Feature'
+                : '+ Add Feature'}
           </button>
         </div>
-      </div>
+      </form>
     </div>
   )
 }

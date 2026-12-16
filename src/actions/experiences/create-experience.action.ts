@@ -18,7 +18,7 @@ export async function createExperienceAction(data: CreateExperienceInput) {
     const validatedData = createExperienceSchema.parse(data)
     const translationError = await validateTranslations(
       validatedData.translations,
-      ['companyName', 'role'],
+      ['role', 'description'],
     )
 
     if (translationError) {

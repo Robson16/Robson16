@@ -25,7 +25,7 @@ export async function updateProfileAction(
     const validatedData = updateProfileSchema.parse(data)
     const translationError = await validateTranslations(
       validatedData.translations,
-      ['title', 'locationName'],
+      ['title', 'locationName', 'bio', 'objective'],
     )
 
     if (translationError) {

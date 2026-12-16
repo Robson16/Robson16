@@ -24,7 +24,7 @@ export async function updateExperienceAction(
     const validatedData = updateExperienceSchema.parse(data)
     const translationError = await validateTranslations(
       validatedData.translations,
-      ['companyName', 'role'],
+      ['role', 'description'],
     )
 
     if (translationError) {

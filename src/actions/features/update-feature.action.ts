@@ -24,6 +24,7 @@ export async function updateFeatureAction(
     const validatedData = updateFeatureSchema.parse(data)
     const translationError = await validateTranslations(
       validatedData.translations,
+      ['title', 'description'],
     )
 
     if (translationError) {
