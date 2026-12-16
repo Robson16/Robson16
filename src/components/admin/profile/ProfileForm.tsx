@@ -1,15 +1,21 @@
 'use client'
 
+import { zodResolver } from '@hookform/resolvers/zod'
 import { Prisma } from '@prisma/client'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useRef, useState, useTransition } from 'react'
+import { useForm } from 'react-hook-form'
 
 import { updateProfileAction } from '@/actions/profile/update-profile.action'
 import { uploadImageAction } from '@/actions/uploads/upload-image.action'
 import AdminFeedback, {
   type AdminFeedbackState,
 } from '@/components/admin/AdminFeedback'
+import { FormField } from '@/components/ui/FormField'
+import { FormInput } from '@/components/ui/FormInput'
+import { FormTextarea } from '@/components/ui/FormTextarea'
+import { updateProfileSchema } from '@/schemas/profile.schema'
 
 interface Language {
   code: string
@@ -26,85 +32,68 @@ export type ProfileWithRelations = Prisma.ProfileGetPayload<{
 interface ProfileFormProps {
   languages: Language[]
   initialData: ProfileWithRelations | null
+  initialFeedback?: AdminFeedbackState
 }
 
 export default function ProfileForm({
   languages,
   initialData,
+  initialFeedback = { status: 'idle', message: '' },
 }: ProfileFormProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const [feedback, setFeedback] = useState<AdminFeedbackState>({
-    status: 'idle',
-    message: '',
-  })
+  const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
 
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const [avatarFile, setAvatarFile] = useState<File | null>(null)
   const [avatarPreview, setAvatarPreview] = useState<string | null>(
     initialData?.avatarUrl || null,
   )
 
-  const initialTranslations =
-    initialData?.translations?.reduce(
-      (
-        translationsByLocale: Record<
-          string,
-          {
-            title: string
-            locationName: string
-            bio: string
-            objective: string
-          }
-        >,
-        translation,
-      ) => {
-        translationsByLocale[translation.locale] = {
-          title: translation.title || '',
-          locationName: translation.locationName,
-          bio: translation.bio || '',
-          objective: translation.objective || '',
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(updateProfileSchema),
+    defaultValues: {
+      name: initialData?.name ?? '',
+      email: initialData?.email ?? '',
+      phone: initialData?.phone ?? '',
+      locationUrl: initialData?.locationUrl ?? '',
+      avatarUrl: initialData?.avatarUrl ?? '',
+      translations: languages.map((language) => {
+        const existing = initialData?.translations.find(
+          (translation) => translation.locale === language.code,
+        )
+
+        return {
+          locale: language.code,
+          title: existing?.title ?? '',
+          locationName: existing?.locationName ?? '',
+          bio: existing?.bio ?? '',
+          objective: existing?.objective ?? '',
         }
-        return translationsByLocale
-      },
-      {},
-    ) || {}
+      }),
+    },
+  })
 
-  const [translations, setTranslations] =
-    useState<
-      Record<
-        string,
-        { title: string; locationName: string; bio: string; objective: string }
-      >
-    >(initialTranslations)
-
-  const handleTranslationChange = (
-    locale: string,
-    field: 'title' | 'locationName' | 'bio' | 'objective',
-    value: string,
-  ) => {
-    setTranslations((previousTranslations) => ({
-      ...previousTranslations,
-      [locale]: {
-        ...previousTranslations[locale],
-        [field]: value,
-      },
-    }))
-  }
+  const isBusy = isSubmitting || isPending
 
   const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
+    const file = event.target.files?.[0] ?? null
+    setAvatarFile(file)
     if (file) {
       setAvatarPreview(URL.createObjectURL(file))
     }
   }
 
-  async function handleProfileSubmit(formData: FormData) {
+  const onSubmit = handleSubmit((data) => {
     startTransition(async () => {
       setFeedback({ status: 'loading', message: 'Saving...' })
 
-      const avatarFile = formData.get('avatarFile') as File
-      let finalAvatarUrl = initialData?.avatarUrl || ''
+      let finalAvatarUrl = initialData?.avatarUrl || data.avatarUrl || ''
 
       if (avatarFile && avatarFile.size > 0) {
         const uploadData = new FormData()
@@ -123,27 +112,13 @@ export default function ProfileForm({
       }
 
       const profileId = initialData?.id || ''
-
-      const formattedTranslations = languages.map((language) => ({
-        locale: language.code,
-        title: translations[language.code]?.title || '',
-        locationName: translations[language.code]?.locationName || '',
-        bio: translations[language.code]?.bio || '',
-        objective: translations[language.code]?.objective || '',
-      }))
-
-      const data = {
-        name: formData.get('name') as string,
-        email: formData.get('email') as string,
-        phone: formData.get('phone') as string,
-        locationUrl: formData.get('locationUrl') as string,
+      const result = await updateProfileAction(profileId, {
+        ...data,
         avatarUrl: finalAvatarUrl,
-        translations: formattedTranslations,
-      }
-
-      const result = await updateProfileAction(profileId, data)
+      })
 
       if (result.success) {
+        setAvatarFile(null)
         setFeedback({
           status: 'success',
           message: 'Profile updated successfully!',
@@ -156,11 +131,12 @@ export default function ProfileForm({
         })
       }
     })
-  }
+  })
 
   return (
     <form
-      action={handleProfileSubmit}
+      onSubmit={onSubmit}
+      noValidate
       className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl"
     >
       <div className="border-b border-zinc-700 pb-4">
@@ -168,7 +144,6 @@ export default function ProfileForm({
       </div>
 
       <div className="flex flex-col gap-8 md:flex-row">
-        {/* Avatar Area */}
         <div className="flex flex-col items-center gap-4">
           <div className="relative size-32 overflow-hidden rounded-full border-4 border-zinc-700 bg-zinc-900">
             {avatarPreview ? (
@@ -195,173 +170,186 @@ export default function ProfileForm({
           />
           <button
             type="button"
-            disabled={isPending}
+            disabled={isBusy}
             onClick={() => fileInputRef.current?.click()}
-            className="rounded bg-zinc-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-600 disabled:opacity-50"
+            className="cursor-pointer rounded bg-zinc-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Change Photo
           </button>
         </div>
 
-        {/* Dados Básicos */}
         <div className="flex flex-1 flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <label className="text-zinc-300">Name</label>
-            <input
-              type="text"
-              name="name"
-              required
-              defaultValue={initialData?.name || ''}
-              disabled={isPending}
-              className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+          <FormField
+            label="Name"
+            htmlFor="profile-name"
+            error={errors.name?.message}
+            required
+          >
+            <FormInput
+              id="profile-name"
+              hasError={Boolean(errors.name)}
+              {...register('name')}
+              disabled={isBusy}
             />
-          </div>
-          <div className="flex flex-col gap-2">
-            <label className="text-zinc-300">Contact Email</label>
-            <input
+          </FormField>
+
+          <FormField
+            label="Contact Email"
+            htmlFor="profile-email"
+            error={errors.email?.message}
+            required
+          >
+            <FormInput
+              id="profile-email"
               type="email"
-              name="email"
-              required
-              defaultValue={initialData?.email || ''}
-              disabled={isPending}
-              className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              hasError={Boolean(errors.email)}
+              {...register('email')}
+              disabled={isBusy}
             />
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">Phone</label>
-              <input
-                type="text"
-                name="phone"
-                required
-                defaultValue={initialData?.phone || ''}
-                disabled={isPending}
-                className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+          </FormField>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <FormField
+              label="Phone"
+              htmlFor="profile-phone"
+              error={errors.phone?.message}
+              required
+            >
+              <FormInput
+                id="profile-phone"
+                hasError={Boolean(errors.phone)}
+                {...register('phone')}
+                disabled={isBusy}
               />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">Google Maps URL</label>
-              <input
+            </FormField>
+
+            <FormField
+              label="Google Maps URL"
+              htmlFor="profile-location-url"
+              error={errors.locationUrl?.message}
+              required
+            >
+              <FormInput
+                id="profile-location-url"
                 type="url"
-                name="locationUrl"
-                required
-                defaultValue={initialData?.locationUrl || ''}
-                disabled={isPending}
-                className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                hasError={Boolean(errors.locationUrl)}
+                {...register('locationUrl')}
+                disabled={isBusy}
               />
-            </div>
+            </FormField>
           </div>
         </div>
       </div>
 
-      {/* Traduções (Title, Localização e Bio) */}
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((language) => (
-            <button
-              key={language.code}
-              type="button"
-              onClick={() => setActiveTab(language.code)}
-              className={`rounded px-4 py-2 transition-colors ${
-                activeTab === language.code
-                  ? 'bg-emerald-800 text-white'
-                  : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
-              }`}
-            >
-              {language.name}
-            </button>
-          ))}
+          {languages.map((language, index) => {
+            const hasTabError = Boolean(errors.translations?.[index])
+
+            return (
+              <button
+                key={language.code}
+                type="button"
+                onClick={() => setActiveTab(language.code)}
+                className={`flex cursor-pointer items-center gap-2 rounded px-4 py-2 transition-colors ${
+                  activeTab === language.code
+                    ? 'bg-emerald-800 text-white'
+                    : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
+                }`}
+              >
+                <span>{language.name}</span>
+                {hasTabError && (
+                  <span
+                    aria-label="Translation has errors"
+                    className="size-2 rounded-full bg-red-400"
+                  />
+                )}
+              </button>
+            )
+          })}
         </div>
 
-        {languages.map((language) => (
-          <div
-            key={language.code}
-            className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
-          >
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                Title ({language.code.toUpperCase()})
-              </label>
-              <input
-                type="text"
+        {languages.map((language, index) => {
+          const titleError = errors.translations?.[index]?.title?.message
+          const locationNameError =
+            errors.translations?.[index]?.locationName?.message
+          const bioError = errors.translations?.[index]?.bio?.message
+          const objectiveError =
+            errors.translations?.[index]?.objective?.message
+
+          return (
+            <div
+              key={language.code}
+              className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
+            >
+              <FormField
+                label={`Title (${language.code.toUpperCase()})`}
+                htmlFor={`profile-title-${language.code}`}
+                error={titleError}
                 required={language.isDefault}
-                value={translations[language.code]?.title || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'title',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                Location ({language.code.toUpperCase()})
-              </label>
-              <input
-                type="text"
+              >
+                <FormInput
+                  id={`profile-title-${language.code}`}
+                  hasError={Boolean(titleError)}
+                  {...register(`translations.${index}.title`)}
+                  disabled={isBusy}
+                />
+              </FormField>
+
+              <FormField
+                label={`Location (${language.code.toUpperCase()})`}
+                htmlFor={`profile-location-name-${language.code}`}
+                error={locationNameError}
                 required={language.isDefault}
-                value={translations[language.code]?.locationName || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'locationName',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-              />
+              >
+                <FormInput
+                  id={`profile-location-name-${language.code}`}
+                  hasError={Boolean(locationNameError)}
+                  {...register(`translations.${index}.locationName`)}
+                  disabled={isBusy}
+                />
+              </FormField>
+
+              <FormField
+                label={`Bio (${language.code.toUpperCase()})`}
+                htmlFor={`profile-bio-${language.code}`}
+                error={bioError}
+              >
+                <FormTextarea
+                  id={`profile-bio-${language.code}`}
+                  rows={4}
+                  className="resize-none"
+                  hasError={Boolean(bioError)}
+                  {...register(`translations.${index}.bio`)}
+                  disabled={isBusy}
+                />
+              </FormField>
+
+              <FormField
+                label={`Objective (${language.code.toUpperCase()})`}
+                htmlFor={`profile-objective-${language.code}`}
+                error={objectiveError}
+              >
+                <FormTextarea
+                  id={`profile-objective-${language.code}`}
+                  rows={3}
+                  className="resize-none"
+                  hasError={Boolean(objectiveError)}
+                  {...register(`translations.${index}.objective`)}
+                  disabled={isBusy}
+                />
+              </FormField>
             </div>
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                Bio ({language.code.toUpperCase()})
-              </label>
-              <textarea
-                rows={4}
-                value={translations[language.code]?.bio || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'bio',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="resize-none rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                Objective ({language.code.toUpperCase()})
-              </label>
-              <textarea
-                rows={3}
-                value={translations[language.code]?.objective || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'objective',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="resize-none rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-              />
-            </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
 
       <button
         type="submit"
-        disabled={isPending}
-        className="mt-4 w-full rounded bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:opacity-50"
+        disabled={isBusy}
+        className="mt-4 w-full cursor-pointer rounded bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {isPending ? 'Saving...' : 'Save Changes'}
+        {isBusy ? 'Processing...' : 'Save Changes'}
       </button>
 
       <AdminFeedback feedback={feedback} />

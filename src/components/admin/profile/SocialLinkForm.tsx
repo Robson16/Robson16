@@ -1,8 +1,10 @@
 'use client'
 
+import { zodResolver } from '@hookform/resolvers/zod'
 import { SocialLink } from '@prisma/client'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
+import { useForm } from 'react-hook-form'
 
 import { createSocialLinkAction } from '@/actions/socials/create-social-link.action'
 import { deleteSocialLinkAction } from '@/actions/socials/delete-social-link.action'
@@ -10,9 +12,13 @@ import { updateSocialLinkAction } from '@/actions/socials/update-social-link.act
 import AdminFeedback, {
   type AdminFeedbackState,
 } from '@/components/admin/AdminFeedback'
+import { FormField } from '@/components/ui/FormField'
+import { FormInput } from '@/components/ui/FormInput'
+import { createSocialLinkSchema } from '@/schemas/social.schema'
 
 interface SocialLinkFormProps {
   initialSocialLinks: SocialLink[]
+  initialFeedback?: AdminFeedbackState
 }
 
 type SocialLinkEntry = Pick<
@@ -22,117 +28,122 @@ type SocialLinkEntry = Pick<
 
 export default function SocialLinkForm({
   initialSocialLinks,
+  initialFeedback = { status: 'idle', message: '' },
 }: SocialLinkFormProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const [feedback, setFeedback] = useState<AdminFeedbackState>({
-    status: 'idle',
-    message: '',
-  })
+  const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
 
   const [socialLinks, setSocialLinks] =
     useState<SocialLinkEntry[]>(initialSocialLinks)
   const [editingId, setEditingId] = useState<string | null>(null)
 
-  const [newSocialName, setNewSocialName] = useState('')
-  const [newSocialUrl, setNewSocialUrl] = useState('')
-  const [newSocialIcon, setNewSocialIcon] = useState('')
+  const buildDefaultValues = (item?: SocialLinkEntry) => ({
+    icon: item?.icon ?? '',
+    name: item?.name ?? '',
+    url: item?.url ?? '',
+  })
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(createSocialLinkSchema),
+    defaultValues: buildDefaultValues(),
+  })
+
+  const isBusy = isSubmitting || isPending
 
   const handleEdit = (link: SocialLinkEntry) => {
     setEditingId(link.id)
-    setNewSocialName(link.name)
-    setNewSocialUrl(link.url)
-    setNewSocialIcon(link.icon)
+    reset(buildDefaultValues(link))
     setFeedback({ status: 'idle', message: '' })
   }
 
   const handleCleanForm = () => {
     setEditingId(null)
-    setNewSocialName('')
-    setNewSocialUrl('')
-    setNewSocialIcon('')
+    reset(buildDefaultValues())
     setFeedback({ status: 'idle', message: '' })
   }
 
-  async function handleSaveSocial() {
-    if (!newSocialName || !newSocialUrl) return
-
+  const onSubmit = handleSubmit((data) => {
     startTransition(async () => {
       setFeedback({ status: 'loading', message: 'Saving...' })
-      let result
 
-      if (editingId) {
-        const updatedLinks = socialLinks.map((link) => {
-          if (link.id === editingId) {
-            return {
-              id: link.id,
-              icon: newSocialIcon || 'link',
-              name: newSocialName,
-              url: newSocialUrl,
-              order: link.order,
-            }
-          }
-          return link
-        })
+      const isUpdating = Boolean(editingId)
+      const resolvedIcon = data.icon?.trim() || 'link'
+
+      let result
+      if (isUpdating) {
+        const updatedLinks = socialLinks.map((link) =>
+          link.id === editingId
+            ? {
+                ...link,
+                icon: resolvedIcon,
+                name: data.name,
+                url: data.url,
+              }
+            : link,
+        )
 
         result = await updateSocialLinkAction(updatedLinks)
       } else {
         result = await createSocialLinkAction({
-          icon: newSocialIcon,
-          name: newSocialName,
-          url: newSocialUrl,
+          icon: resolvedIcon,
+          name: data.name,
+          url: data.url,
         })
       }
 
-      if (result.success) {
-        if (
-          !editingId &&
-          'socialLinkId' in result &&
-          typeof result.socialLinkId === 'string' &&
-          'order' in result &&
-          typeof result.order === 'number'
-        ) {
-          const createdLink = {
-            id: result.socialLinkId,
-            icon: newSocialIcon || 'link',
-            name: newSocialName,
-            url: newSocialUrl,
-            order: result.order,
-          }
-
-          setSocialLinks((currentLinks) => [...currentLinks, createdLink])
-          setEditingId(createdLink.id)
-          setFeedback({
-            status: 'success',
-            message: 'Social link created successfully!',
-          })
-        } else {
-          if ('socialLinks' in result && Array.isArray(result.socialLinks)) {
-            setSocialLinks(
-              result.socialLinks.map((link) => ({
-                id: link.id,
-                icon: link.icon,
-                name: link.name,
-                url: link.url,
-                order: link.order,
-              })),
-            )
-          }
-          handleCleanForm()
-          setFeedback({
-            status: 'success',
-            message: 'Social link updated successfully!',
-          })
-        }
-        router.refresh()
-      } else {
+      if (!result.success) {
         setFeedback({
           status: 'error',
           message: result.error || 'Error saving social network.',
         })
+        return
       }
+
+      if (
+        !isUpdating &&
+        'socialLinkId' in result &&
+        typeof result.socialLinkId === 'string' &&
+        'order' in result &&
+        typeof result.order === 'number'
+      ) {
+        setSocialLinks((currentLinks) => [
+          ...currentLinks,
+          {
+            id: result.socialLinkId,
+            icon: resolvedIcon,
+            name: data.name,
+            url: data.url,
+            order: result.order,
+          },
+        ])
+      } else if ('socialLinks' in result && Array.isArray(result.socialLinks)) {
+        setSocialLinks(
+          result.socialLinks.map((link) => ({
+            id: link.id,
+            icon: link.icon,
+            name: link.name,
+            url: link.url,
+            order: link.order,
+          })),
+        )
+      }
+
+      handleCleanForm()
+      setFeedback({
+        status: 'success',
+        message: isUpdating
+          ? 'Social link updated successfully!'
+          : 'Social link created successfully!',
+      })
+      router.refresh()
     })
-  }
+  })
 
   async function handleDeleteSocial(id: string) {
     if (!confirm('Are you sure you want to delete this link?')) return
@@ -166,7 +177,6 @@ export default function SocialLinkForm({
 
       <AdminFeedback feedback={feedback} className="text-left" />
 
-      {/* Lista Existente */}
       <div className="flex flex-col gap-3">
         {socialLinks.length === 0 ? (
           <p className="text-sm text-zinc-500">
@@ -195,16 +205,16 @@ export default function SocialLinkForm({
                 <button
                   type="button"
                   onClick={() => handleEdit(link)}
-                  disabled={isPending}
-                  className="rounded px-3 py-1 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-900/30 hover:text-blue-300 disabled:opacity-50"
+                  disabled={isBusy}
+                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-900/30 hover:text-blue-300 disabled:opacity-50"
                 >
                   Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDeleteSocial(link.id)}
-                  disabled={isPending}
-                  className="rounded px-3 py-1 text-sm font-medium text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 disabled:opacity-50"
+                  disabled={isBusy}
+                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 disabled:opacity-50"
                 >
                   Remove
                 </button>
@@ -214,45 +224,61 @@ export default function SocialLinkForm({
         )}
       </div>
 
-      {/* Formulário (Adicionar / Editar) */}
-      <div className="mt-4 flex flex-col gap-4 rounded border border-zinc-700 bg-zinc-900/50 p-4">
+      <form
+        onSubmit={onSubmit}
+        noValidate
+        className="mt-4 flex flex-col gap-4 rounded border border-zinc-700 bg-zinc-900/50 p-4"
+      >
         <h3 className="text-lg font-medium text-zinc-300">
           {editingId ? 'Edit Link' : 'Add New Link'}
         </h3>
+
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="flex flex-col gap-2">
-            <label className="text-sm text-zinc-300">Icon</label>
-            <input
-              type="text"
+          <FormField
+            label="Icon"
+            htmlFor="social-icon"
+            error={errors.icon?.message}
+          >
+            <FormInput
+              id="social-icon"
               placeholder="Icon (Ex: github, linkedin)"
-              value={newSocialIcon}
-              onChange={(event) => setNewSocialIcon(event.target.value)}
-              disabled={isPending}
-              className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              hasError={Boolean(errors.icon)}
+              {...register('icon')}
+              disabled={isBusy}
             />
-          </div>
-          <div className="flex flex-col gap-2">
-            <label className="text-sm text-zinc-300">Name</label>
-            <input
-              type="text"
+          </FormField>
+
+          <FormField
+            label="Name"
+            htmlFor="social-name"
+            error={errors.name?.message}
+            required
+          >
+            <FormInput
+              id="social-name"
               placeholder="Ex: GitHub"
-              value={newSocialName}
-              onChange={(event) => setNewSocialName(event.target.value)}
-              disabled={isPending}
-              className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              hasError={Boolean(errors.name)}
+              {...register('name')}
+              disabled={isBusy}
             />
-          </div>
-          <div className="flex flex-col gap-2 md:col-span-2">
-            <label className="text-sm text-zinc-300">Url</label>
-            <input
+          </FormField>
+
+          <FormField
+            label="Url"
+            htmlFor="social-url"
+            error={errors.url?.message}
+            required
+            className="md:col-span-2"
+          >
+            <FormInput
+              id="social-url"
               type="url"
               placeholder="https://..."
-              value={newSocialUrl}
-              onChange={(event) => setNewSocialUrl(event.target.value)}
-              disabled={isPending}
-              className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              hasError={Boolean(errors.url)}
+              {...register('url')}
+              disabled={isBusy}
             />
-          </div>
+          </FormField>
         </div>
 
         <div className="mt-2 flex gap-2">
@@ -260,26 +286,29 @@ export default function SocialLinkForm({
             <button
               type="button"
               onClick={handleCleanForm}
-              disabled={isPending}
-              className="w-1/3 rounded border border-zinc-600 bg-transparent py-3 font-medium text-zinc-300 transition-colors hover:bg-zinc-800 disabled:opacity-50"
+              disabled={isBusy}
+              className="w-1/3 cursor-pointer rounded border border-zinc-600 bg-transparent py-3 font-medium text-zinc-300 transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
           )}
           <button
-            type="button"
-            onClick={handleSaveSocial}
-            disabled={isPending || !newSocialName || !newSocialUrl}
-            className={`rounded py-3 font-medium text-white transition-colors disabled:opacity-50 ${
+            type="submit"
+            disabled={isBusy}
+            className={`cursor-pointer rounded py-3 font-medium text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
               editingId
                 ? 'w-2/3 bg-blue-700 hover:bg-blue-600'
                 : 'w-full bg-emerald-700 hover:bg-emerald-600'
             }`}
           >
-            {editingId ? 'Update Network' : '+ Add Network'}
+            {isBusy
+              ? 'Processing...'
+              : editingId
+                ? 'Update Network'
+                : '+ Add Network'}
           </button>
         </div>
-      </div>
+      </form>
     </div>
   )
 }
