@@ -1,8 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import ExperiencesTable from '@/components/admin/experiences/ExperiencesTable'
 import { ADMIN_LOCALE } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
+
+export const metadata: Metadata = {
+  title: 'Experiences',
+}
 
 export default async function ExperiencesPage() {
   const rawExperiences = await db.experience.findMany({

@@ -1,8 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import CertificationsTable from '@/components/admin/certifications/CertificationsTable'
 import { ADMIN_LOCALE } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
+
+export const metadata: Metadata = {
+  title: 'Certifications',
+}
 
 export default async function CertificationsPage() {
   const rawCertifications = await db.certification.findMany({

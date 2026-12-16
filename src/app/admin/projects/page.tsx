@@ -1,8 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import ProjectsTable from '@/components/admin/projects/ProjectsTable'
 import { ADMIN_LOCALE } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
+
+export const metadata: Metadata = {
+  title: 'Projects',
+}
 
 export default async function ProjectsListPage() {
   const rawProjects = await db.project.findMany({

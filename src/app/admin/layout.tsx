@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { ReactNode } from 'react'
 
@@ -7,6 +8,13 @@ import { env } from '@/env'
 import { routing } from '@/i18n/routing'
 
 export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: {
+    default: 'Admin',
+    template: '%s | Admin',
+  },
+}
 
 interface AdminLayoutProps {
   children: ReactNode

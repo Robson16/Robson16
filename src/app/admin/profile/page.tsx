@@ -1,8 +1,14 @@
+import type { Metadata } from 'next'
+
 import FeatureForm from '@/components/admin/profile/FeatureForm'
 import ProfileForm from '@/components/admin/profile/ProfileForm'
 import SocialLinkForm from '@/components/admin/profile/SocialLinkForm'
 import SpokenLanguageForm from '@/components/admin/profile/SpokenLanguageForm'
 import { db } from '@/lib/prisma'
+
+export const metadata: Metadata = {
+  title: 'Profile',
+}
 
 export default async function AdminProfilePage() {
   const languages = await db.language.findMany({

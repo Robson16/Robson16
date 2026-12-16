@@ -1,8 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import SkillsTable from '@/components/admin/skills/SkillsTable'
 import { ADMIN_LOCALE } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
+
+export const metadata: Metadata = {
+  title: 'Skills',
+}
 
 export default async function SkillsPage() {
   const rawSkills = await db.skill.findMany({

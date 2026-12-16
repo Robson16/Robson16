@@ -1,8 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import EducationTable from '@/components/admin/education/EducationTable'
 import { ADMIN_LOCALE } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
+
+export const metadata: Metadata = {
+  title: 'Education',
+}
 
 export default async function EducationPage() {
   const rawEducationList = await db.education.findMany({

@@ -1,7 +1,12 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import LanguagesTable from '@/components/admin/languages/LanguagesTable'
 import { db } from '@/lib/prisma'
+
+export const metadata: Metadata = {
+  title: 'Languages',
+}
 
 export default async function LanguagesPage() {
   const languages = await db.language.findMany({
