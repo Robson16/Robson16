@@ -1,9 +1,10 @@
 'use client'
 
+import { zodResolver } from '@hookform/resolvers/zod'
 import { Prisma, type SpokenLanguageLevel } from '@prisma/client'
 import { useRouter } from 'next/navigation'
-import { useLocale } from 'next-intl'
 import { useState, useTransition } from 'react'
+import { useForm } from 'react-hook-form'
 
 import { createSpokenLanguageAction } from '@/actions/spoken-languages/create-spoken-language.action'
 import { deleteSpokenLanguageAction } from '@/actions/spoken-languages/delete-spoken-language.action'
@@ -11,6 +12,11 @@ import { updateSpokenLanguageAction } from '@/actions/spoken-languages/update-sp
 import AdminFeedback, {
   type AdminFeedbackState,
 } from '@/components/admin/AdminFeedback'
+import { FormField } from '@/components/ui/FormField'
+import { FormInput } from '@/components/ui/FormInput'
+import { FormSelect } from '@/components/ui/FormSelect'
+import { ADMIN_LOCALE } from '@/i18n/routing'
+import { createSpokenLanguageSchema } from '@/schemas/spoken-language.schema'
 import {
   getLanguageLevelLabel,
   LANGUAGE_LEVEL_LABELS,
@@ -22,10 +28,6 @@ interface Language {
   isDefault: boolean
 }
 
-type TranslationData = {
-  name: string
-}
-
 export type SpokenLanguageWithTranslations = Prisma.SpokenLanguageGetPayload<{
   include: { translations: true }
 }>
@@ -33,72 +35,63 @@ export type SpokenLanguageWithTranslations = Prisma.SpokenLanguageGetPayload<{
 interface SpokenLanguageFormProps {
   languages: Language[]
   initialLanguages: SpokenLanguageWithTranslations[]
+  initialFeedback?: AdminFeedbackState
 }
 
 export default function SpokenLanguageForm({
   languages,
   initialLanguages,
+  initialFeedback = { status: 'idle', message: '' },
 }: SpokenLanguageFormProps) {
-  const locale = useLocale()
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const [feedback, setFeedback] = useState<AdminFeedbackState>({
-    status: 'idle',
-    message: '',
-  })
+  const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const [editingId, setEditingId] = useState<string | null>(null)
-  const [level, setLevel] = useState<SpokenLanguageLevel>('B1')
-  const [isNative, setIsNative] = useState(false)
-  const [order, setOrder] = useState(0)
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
-  const [translations, setTranslations] = useState<
-    Record<string, TranslationData>
-  >({})
+
+  const buildDefaultValues = (item?: SpokenLanguageWithTranslations) => ({
+    level: item?.level ?? ('B1' as SpokenLanguageLevel),
+    isNative: item?.isNative ?? false,
+    order: item?.order ?? 0,
+    translations: languages.map((language) => {
+      const existing = item?.translations.find(
+        (translation) => translation.locale === language.code,
+      )
+
+      return {
+        locale: language.code,
+        name: existing?.name ?? '',
+      }
+    }),
+  })
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(createSpokenLanguageSchema),
+    defaultValues: buildDefaultValues(),
+  })
+
+  const isBusy = isSubmitting || isPending
 
   const handleEdit = (language: SpokenLanguageWithTranslations) => {
     setEditingId(language.id)
-    setLevel(language.level)
-    setIsNative(language.isNative)
-    setOrder(language.order)
-    setTranslations(
-      language.translations.reduce(
-        (
-          translationsByLocale: Record<string, TranslationData>,
-          translation,
-        ) => {
-          translationsByLocale[translation.locale] = {
-            name: translation.name,
-          }
-          return translationsByLocale
-        },
-        {},
-      ),
-    )
+    reset(buildDefaultValues(language))
     setFeedback({ status: 'idle', message: '' })
   }
 
   const handleCleanForm = () => {
     setEditingId(null)
-    setLevel('B1')
-    setIsNative(false)
-    setOrder(0)
-    setTranslations({})
+    reset(buildDefaultValues())
     setFeedback({ status: 'idle', message: '' })
   }
 
-  async function handleSave() {
+  const onSubmit = handleSubmit((data) => {
     startTransition(async () => {
       setFeedback({ status: 'loading', message: 'Saving...' })
-
-      const data = {
-        level,
-        isNative,
-        order,
-        translations: languages.map((language) => ({
-          locale: language.code,
-          name: translations[language.code]?.name || '',
-        })),
-      }
 
       const result = editingId
         ? await updateSpokenLanguageAction(editingId, data)
@@ -120,7 +113,7 @@ export default function SpokenLanguageForm({
         })
       }
     })
-  }
+  })
 
   async function handleDelete(id: string) {
     if (!confirm('Are you sure you want to remove this language?')) return
@@ -168,7 +161,7 @@ export default function SpokenLanguageForm({
                 <p className="text-sm text-zinc-400">
                   {getLanguageLevelLabel(
                     language.level,
-                    locale,
+                    ADMIN_LOCALE,
                     language.isNative,
                   )}
                 </p>
@@ -177,16 +170,16 @@ export default function SpokenLanguageForm({
                 <button
                   type="button"
                   onClick={() => handleEdit(language)}
-                  disabled={isPending}
-                  className="rounded px-3 py-1 text-sm text-blue-400 hover:bg-blue-900/30"
+                  disabled={isBusy}
+                  className="cursor-pointer rounded px-3 py-1 text-sm text-blue-400 hover:bg-blue-900/30 disabled:opacity-50"
                 >
                   Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDelete(language.id)}
-                  disabled={isPending}
-                  className="rounded px-3 py-1 text-sm text-red-400 hover:bg-red-900/30"
+                  disabled={isBusy}
+                  className="cursor-pointer rounded px-3 py-1 text-sm text-red-400 hover:bg-red-900/30 disabled:opacity-50"
                 >
                   Remove
                 </button>
@@ -196,118 +189,137 @@ export default function SpokenLanguageForm({
         })}
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <label className="text-zinc-300">Level</label>
-          <select
-            name="level"
-            value={level}
-            onChange={(event) =>
-              setLevel(event.target.value as SpokenLanguageLevel)
-            }
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <FormField
+            label="Level"
+            htmlFor="level"
+            error={errors.level?.message}
           >
-            {(Object.keys(LANGUAGE_LEVEL_LABELS) as SpokenLanguageLevel[]).map(
-              (item) => (
+            <FormSelect
+              id="level"
+              hasError={Boolean(errors.level)}
+              {...register('level')}
+              disabled={isBusy}
+            >
+              <option value="" disabled>
+                Select a level
+              </option>
+              {(
+                Object.keys(LANGUAGE_LEVEL_LABELS) as SpokenLanguageLevel[]
+              ).map((item) => (
                 <option key={item} value={item}>
-                  {getLanguageLevelLabel(item, locale)}
+                  {getLanguageLevelLabel(item, ADMIN_LOCALE)}
                 </option>
-              ),
-            )}
-          </select>
-        </div>
-        <div className="flex flex-col gap-2">
-          <label className="text-zinc-300">Order</label>
-          <input
-            type="number"
-            min={0}
-            value={order}
-            onChange={(event) => setOrder(Number(event.target.value))}
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-          />
-        </div>
-      </div>
+              ))}
+            </FormSelect>
+          </FormField>
 
-      <label className="flex items-center gap-2 text-zinc-300">
-        <input
-          type="checkbox"
-          checked={isNative}
-          onChange={(event) => setIsNative(event.target.checked)}
-          disabled={isPending}
-          className="size-4 accent-emerald-600"
-        />
-        Native language
-      </label>
-
-      <div className="flex gap-2 border-b border-zinc-700 pb-2">
-        {languages.map((language) => (
-          <button
-            key={language.code}
-            type="button"
-            onClick={() => setActiveTab(language.code)}
-            className={`rounded px-4 py-2 ${
-              activeTab === language.code
-                ? 'bg-emerald-800 text-white'
-                : 'bg-zinc-900 text-zinc-400'
-            }`}
+          <FormField
+            label="Order"
+            htmlFor="order"
+            error={errors.order?.message}
           >
-            {language.name}
-          </button>
-        ))}
-      </div>
-
-      {languages.map((language) => (
-        <div
-          key={language.code}
-          className={`flex flex-col gap-2 ${
-            activeTab === language.code ? 'block' : 'hidden'
-          }`}
-        >
-          <label className="text-zinc-300">
-            Name ({language.code.toUpperCase()})
-          </label>
-          <input
-            type="text"
-            required={language.isDefault}
-            value={translations[language.code]?.name || ''}
-            onChange={(event) =>
-              setTranslations((current) => ({
-                ...current,
-                [language.code]: { name: event.target.value },
-              }))
-            }
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-          />
+            <FormInput
+              id="order"
+              type="number"
+              min={0}
+              hasError={Boolean(errors.order)}
+              {...register('order', { valueAsNumber: true })}
+              disabled={isBusy}
+            />
+          </FormField>
         </div>
-      ))}
 
-      <div className="flex gap-3">
-        <button
-          type="button"
-          onClick={handleSave}
-          disabled={isPending}
-          className="flex-1 rounded bg-emerald-800 py-3 font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
-        >
-          {isPending
-            ? 'Saving...'
-            : editingId
-              ? 'Update Language'
-              : 'Add Language'}
-        </button>
-        {editingId && (
+        <label className="flex cursor-pointer items-center gap-3 rounded border border-zinc-700/60 bg-zinc-900/50 p-3 text-sm text-zinc-200">
+          <input
+            type="checkbox"
+            disabled={isBusy}
+            {...register('isNative')}
+            className="size-4 accent-emerald-600"
+          />
+          Native language
+        </label>
+
+        <div className="flex flex-col gap-4">
+          <div className="flex gap-2 border-b border-zinc-700 pb-2">
+            {languages.map((language, index) => {
+              const hasTabError = Boolean(errors.translations?.[index])
+
+              return (
+                <button
+                  key={language.code}
+                  type="button"
+                  onClick={() => setActiveTab(language.code)}
+                  className={`flex cursor-pointer items-center gap-2 rounded px-4 py-2 transition-colors ${
+                    activeTab === language.code
+                      ? 'bg-emerald-800 text-white'
+                      : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
+                  }`}
+                >
+                  <span>{language.name}</span>
+                  {hasTabError && (
+                    <span
+                      aria-label="Translation has errors"
+                      className="size-2 rounded-full bg-red-400"
+                    />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+
+          {languages.map((language, index) => {
+            const nameError = errors.translations?.[index]?.name?.message
+
+            return (
+              <div
+                key={language.code}
+                className={activeTab === language.code ? 'block' : 'hidden'}
+              >
+                <FormField
+                  label={`Name (${language.code.toUpperCase()})`}
+                  htmlFor={`translation-name-${language.code}`}
+                  error={nameError}
+                  required={language.isDefault}
+                >
+                  <FormInput
+                    id={`translation-name-${language.code}`}
+                    placeholder="e.g., Inglês"
+                    hasError={Boolean(nameError)}
+                    {...register(`translations.${index}.name`)}
+                    disabled={isBusy}
+                  />
+                </FormField>
+              </div>
+            )
+          })}
+        </div>
+
+        <div className="flex gap-3">
           <button
-            type="button"
-            onClick={handleCleanForm}
-            disabled={isPending}
-            className="rounded bg-zinc-700 px-4 font-medium text-white"
+            type="submit"
+            disabled={isBusy}
+            className="flex-1 cursor-pointer rounded bg-emerald-800 py-3 font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Cancel
+            {isBusy
+              ? 'Saving...'
+              : editingId
+                ? 'Update Language'
+                : 'Add Language'}
           </button>
-        )}
-      </div>
+          {editingId && (
+            <button
+              type="button"
+              onClick={handleCleanForm}
+              disabled={isBusy}
+              className="cursor-pointer rounded bg-zinc-700 px-4 font-medium text-white transition-colors hover:bg-zinc-600 disabled:opacity-50"
+            >
+              Cancel
+            </button>
+          )}
+        </div>
+      </form>
     </div>
   )
 }
