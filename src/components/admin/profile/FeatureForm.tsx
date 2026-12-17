@@ -320,10 +320,8 @@ export default function FeatureForm({
           <button
             type="submit"
             disabled={isBusy}
-            className={`cursor-pointer rounded py-3 font-medium text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-              editingId
-                ? 'w-2/3 bg-blue-700 hover:bg-blue-600'
-                : 'w-full bg-emerald-700 hover:bg-emerald-600'
+            className={`cursor-pointer rounded bg-emerald-800 py-3 font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 ${
+              editingId ? 'w-2/3' : 'w-full'
             }`}
           >
             {isBusy

@@ -299,28 +299,30 @@ export default function SpokenLanguageForm({
           })}
         </div>
 
-        <div className="flex gap-3">
-          <button
-            type="submit"
-            disabled={isBusy}
-            className="flex-1 cursor-pointer rounded bg-emerald-800 py-3 font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {isBusy
-              ? 'Saving...'
-              : editingId
-                ? 'Update Language'
-                : 'Add Language'}
-          </button>
+        <div className="mt-2 flex gap-2">
           {editingId && (
             <button
               type="button"
               onClick={handleCleanForm}
               disabled={isBusy}
-              className="cursor-pointer rounded bg-zinc-700 px-4 font-medium text-white transition-colors hover:bg-zinc-600 disabled:opacity-50"
+              className="w-1/3 cursor-pointer rounded border border-zinc-600 bg-transparent py-3 font-medium text-zinc-300 transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
           )}
+          <button
+            type="submit"
+            disabled={isBusy}
+            className={`cursor-pointer rounded bg-emerald-800 py-3 font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 ${
+              editingId ? 'w-2/3' : 'w-full'
+            }`}
+          >
+            {isBusy
+              ? 'Processing...'
+              : editingId
+                ? 'Update Language'
+                : '+ Add Language'}
+          </button>
         </div>
       </form>
     </div>
