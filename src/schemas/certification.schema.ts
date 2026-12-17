@@ -13,7 +13,12 @@ const certificationFields = z
     credentialUrl: z.string().trim().url().nullable().optional(),
     showInResume: z.boolean().default(false),
     order: z.number().int().nonnegative().default(0),
-    parentId: z.string().trim().min(1).nullable().optional(),
+    parentId: z
+      .string()
+      .trim()
+      .transform((val) => (val === '' ? null : val))
+      .nullable()
+      .optional(),
     translations: z.array(
       z.object({
         locale: z.string().trim().min(1),

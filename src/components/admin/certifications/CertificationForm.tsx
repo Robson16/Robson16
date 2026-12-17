@@ -1,9 +1,11 @@
 'use client'
 
+import { zodResolver } from '@hookform/resolvers/zod'
 import { CertificationType, Prisma } from '@prisma/client'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
+import { useForm, useWatch } from 'react-hook-form'
 
 import { createCertificationAction } from '@/actions/certifications/create-certification.action'
 import { updateCertificationAction } from '@/actions/certifications/update-certification.action'
@@ -11,6 +13,11 @@ import AdminFeedback, {
   type AdminFeedbackState,
 } from '@/components/admin/AdminFeedback'
 import SkillsSelector from '@/components/admin/skills/SkillsSelector'
+import { FormField } from '@/components/ui/FormField'
+import { FormInput } from '@/components/ui/FormInput'
+import { FormSelect } from '@/components/ui/FormSelect'
+import { FormTextarea } from '@/components/ui/FormTextarea'
+import { createCertificationSchema } from '@/schemas/certification.schema'
 
 interface Language {
   code: string
@@ -39,11 +46,6 @@ interface CertificationFormProps {
   initialFeedback?: AdminFeedbackState
 }
 
-type TranslationData = {
-  title: string
-  description: string
-}
-
 export default function CertificationForm({
   languages,
   skills,
@@ -56,38 +58,53 @@ export default function CertificationForm({
   const router = useRouter()
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
 
-  const initialTranslations =
-    initialData?.translations.reduce(
-      (translationsByLocale: Record<string, TranslationData>, translation) => {
-        translationsByLocale[translation.locale] = {
-          title: translation.title,
-          description: translation.description || '',
-        }
-        return translationsByLocale
-      },
-      {},
-    ) || {}
-
-  const [translations, setTranslations] =
-    useState<Record<string, TranslationData>>(initialTranslations)
-
-  const handleTranslationChange = (
-    locale: string,
-    field: 'title' | 'description',
-    value: string,
-  ) => {
-    setTranslations((previousTranslations) => ({
-      ...previousTranslations,
-      [locale]: {
-        ...previousTranslations[locale],
-        [field]: value,
-      },
-    }))
-  }
-
   const isEditing = !!initialData
 
-  async function handleFormSubmit(formData: FormData) {
+  const {
+    control,
+    register,
+    handleSubmit,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(createCertificationSchema),
+    defaultValues: {
+      issuer: initialData?.issuer ?? '',
+      type: initialData?.type ?? CertificationType.COURSE,
+      issuedAt: initialData?.issuedAt
+        ? new Date(initialData.issuedAt).toISOString().split('T')[0]
+        : new Date().toISOString().split('T')[0],
+      workloadHours: initialData?.workloadHours ?? null,
+      credentialId: initialData?.credentialId ?? '',
+      credentialUrl: initialData?.credentialUrl ?? '',
+      showInResume: initialData?.showInResume ?? false,
+      order: initialData?.order ?? 0,
+      parentId: initialData?.parentId ?? '',
+      translations: languages.map((language) => {
+        const existing = initialData?.translations.find(
+          (translation) => translation.locale === language.code,
+        )
+
+        return {
+          locale: language.code,
+          title: existing?.title ?? '',
+          description: existing?.description ?? '',
+        }
+      }),
+      skillIds: initialData?.skills.map((skill) => skill.skillId) ?? [],
+    },
+  })
+
+  const selectedSkillIds =
+    useWatch({
+      control,
+      name: 'skillIds',
+      defaultValue: [],
+    }) ?? []
+
+  const isBusy = isSubmitting || isPending
+
+  const onSubmit = handleSubmit((data) => {
     startTransition(async () => {
       setFeedback({
         status: 'loading',
@@ -95,31 +112,6 @@ export default function CertificationForm({
           ? 'Updating certification...'
           : 'Saving certification...',
       })
-
-      const formattedTranslations = languages.map((language) => ({
-        locale: language.code,
-        title: translations[language.code]?.title?.trim() || '',
-        description: translations[language.code]?.description?.trim() || null,
-      }))
-
-      const rawWorkload = (formData.get('workloadHours') as string)?.trim()
-      const rawCredentialUrl = (formData.get('credentialUrl') as string)?.trim()
-      const rawCredentialId = (formData.get('credentialId') as string)?.trim()
-      const rawParentId = (formData.get('parentId') as string)?.trim()
-
-      const data = {
-        issuer: (formData.get('issuer') as string)?.trim() || '',
-        type: formData.get('type') as CertificationType,
-        issuedAt: formData.get('issuedAt') as string,
-        workloadHours: rawWorkload ? Number(rawWorkload) : null,
-        credentialId: rawCredentialId || null,
-        credentialUrl: rawCredentialUrl || null,
-        showInResume: formData.get('showInResume') === 'on',
-        order: Number(formData.get('order')) || 0,
-        parentId: rawParentId || null,
-        translations: formattedTranslations,
-        skillIds: formData.getAll('skills') as string[],
-      }
 
       const result = isEditing
         ? await updateCertificationAction(initialData.id, data)
@@ -132,6 +124,7 @@ export default function CertificationForm({
           )
           return
         }
+
         setFeedback({
           status: 'success',
           message: isEditing
@@ -145,15 +138,12 @@ export default function CertificationForm({
         })
       }
     })
-  }
-
-  const issuedAt = initialData?.issuedAt
-    ? new Date(initialData.issuedAt).toISOString().split('T')[0]
-    : new Date().toISOString().split('T')[0]
+  })
 
   return (
     <form
-      action={handleFormSubmit}
+      onSubmit={onSubmit}
+      noValidate
       className="flex w-full max-w-3xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl"
     >
       <div className="flex items-center justify-between border-b border-zinc-700 pb-4">
@@ -169,117 +159,125 @@ export default function CertificationForm({
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <label htmlFor="issuer" className="text-zinc-300">
-            Issuer
-          </label>
-          <input
+        <FormField
+          label="Issuer"
+          htmlFor="issuer"
+          error={errors.issuer?.message}
+          required
+        >
+          <FormInput
             id="issuer"
-            name="issuer"
-            required
-            defaultValue={initialData?.issuer || ''}
-            disabled={isPending}
-            placeholder="e.g., Rocketseat"
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            placeholder="e.g., RocketSeat"
+            hasError={Boolean(errors.issuer)}
+            {...register('issuer')}
+            disabled={isBusy}
           />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="type" className="text-zinc-300">
-            Type
-          </label>
-          <select
+        </FormField>
+
+        <FormField
+          label="Type"
+          htmlFor="type"
+          error={errors.type?.message}
+          required
+        >
+          <FormSelect
             id="type"
-            name="type"
-            required
-            defaultValue={initialData?.type || CertificationType.COURSE}
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            hasError={Boolean(errors.type)}
+            {...register('type')}
+            disabled={isBusy}
           >
             {Object.values(CertificationType).map((type) => (
               <option key={type} value={type}>
                 {type}
               </option>
             ))}
-          </select>
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="issuedAt" className="text-zinc-300">
-            Issued At
-          </label>
-          <input
+          </FormSelect>
+        </FormField>
+
+        <FormField
+          label="Issued At"
+          htmlFor="issuedAt"
+          error={errors.issuedAt?.message}
+          required
+        >
+          <FormInput
             id="issuedAt"
             type="date"
-            name="issuedAt"
-            required
-            defaultValue={issuedAt}
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            hasError={Boolean(errors.issuedAt)}
+            {...register('issuedAt')}
+            disabled={isBusy}
           />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="workloadHours" className="text-zinc-300">
-            Workload (hours)
-          </label>
-          <input
+        </FormField>
+
+        <FormField
+          label="Workload (hours)"
+          htmlFor="workloadHours"
+          error={errors.workloadHours?.message}
+        >
+          <FormInput
             id="workloadHours"
             type="number"
-            name="workloadHours"
             min={1}
-            defaultValue={initialData?.workloadHours ?? ''}
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            hasError={Boolean(errors.workloadHours)}
+            {...register('workloadHours', {
+              setValueAs: (value) =>
+                value === '' || Number.isNaN(Number(value))
+                  ? null
+                  : Number(value),
+            })}
+            disabled={isBusy}
           />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="credentialId" className="text-zinc-300">
-            Credential ID
-          </label>
-          <input
+        </FormField>
+
+        <FormField
+          label="Credential ID"
+          htmlFor="credentialId"
+          error={errors.credentialId?.message}
+        >
+          <FormInput
             id="credentialId"
-            name="credentialId"
-            defaultValue={initialData?.credentialId || ''}
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            hasError={Boolean(errors.credentialId)}
+            {...register('credentialId')}
+            disabled={isBusy}
           />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="credentialUrl" className="text-zinc-300">
-            Credential URL
-          </label>
-          <input
+        </FormField>
+
+        <FormField
+          label="Credential URL"
+          htmlFor="credentialUrl"
+          error={errors.credentialUrl?.message}
+        >
+          <FormInput
             id="credentialUrl"
             type="url"
-            name="credentialUrl"
-            defaultValue={initialData?.credentialUrl || ''}
-            disabled={isPending}
             placeholder="https://..."
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            hasError={Boolean(errors.credentialUrl)}
+            {...register('credentialUrl')}
+            disabled={isBusy}
           />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="order" className="text-zinc-300">
-            Order
-          </label>
-          <input
+        </FormField>
+
+        <FormField label="Order" htmlFor="order" error={errors.order?.message}>
+          <FormInput
             id="order"
             type="number"
-            name="order"
             min={0}
-            defaultValue={initialData?.order ?? 0}
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            hasError={Boolean(errors.order)}
+            {...register('order', { valueAsNumber: true })}
+            disabled={isBusy}
           />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="parentId" className="text-zinc-300">
-            Parent Certification
-          </label>
-          <select
+        </FormField>
+
+        <FormField
+          label="Parent Certification"
+          htmlFor="parentId"
+          error={errors.parentId?.message}
+        >
+          <FormSelect
             id="parentId"
-            name="parentId"
-            defaultValue={initialData?.parentId || ''}
-            disabled={isPending}
-            className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            hasError={Boolean(errors.parentId)}
+            {...register('parentId')}
+            disabled={isBusy}
           >
             <option value="">None</option>
             {parents
@@ -289,16 +287,15 @@ export default function CertificationForm({
                   {parent.title}
                 </option>
               ))}
-          </select>
-        </div>
+          </FormSelect>
+        </FormField>
       </div>
 
       <label className="flex cursor-pointer items-center gap-3 rounded border border-zinc-700/60 bg-zinc-900/50 p-3 text-sm text-zinc-200">
         <input
           type="checkbox"
-          name="showInResume"
-          defaultChecked={initialData?.showInResume ?? false}
-          disabled={isPending}
+          {...register('showInResume')}
+          disabled={isBusy}
           className="size-4 accent-emerald-600"
         />
         <span>Show this certification in the ATS Resume (PDF)</span>
@@ -306,80 +303,96 @@ export default function CertificationForm({
 
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((language) => (
-            <button
-              key={language.code}
-              type="button"
-              onClick={() => setActiveTab(language.code)}
-              className={`rounded px-4 py-2 transition-colors ${
-                activeTab === language.code
-                  ? 'bg-emerald-800 text-white'
-                  : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
-              }`}
-            >
-              {language.name}
-            </button>
-          ))}
+          {languages.map((language, index) => {
+            const hasTabError = Boolean(errors.translations?.[index])
+
+            return (
+              <button
+                key={language.code}
+                type="button"
+                onClick={() => setActiveTab(language.code)}
+                className={`flex cursor-pointer items-center gap-2 rounded px-4 py-2 transition-colors ${
+                  activeTab === language.code
+                    ? 'bg-emerald-800 text-white'
+                    : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
+                }`}
+              >
+                <span>{language.name}</span>
+                {hasTabError && (
+                  <span
+                    aria-label="Translation has errors"
+                    className="size-2 rounded-full bg-red-400"
+                  />
+                )}
+              </button>
+            )
+          })}
         </div>
-        {languages.map((language) => (
-          <div
-            key={language.code}
-            className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
-          >
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                Title ({language.code.toUpperCase()})
-              </label>
-              <input
-                required={language.isDefault}
-                value={translations[language.code]?.title || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'title',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-              />
+
+        {languages.map((language, index) => {
+          const titleError = errors.translations?.[index]?.title?.message
+
+          const descriptionError =
+            errors.translations?.[index]?.description?.message
+
+          return (
+            <div
+              key={language.code}
+              className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
+            >
+              <div className="flex flex-col gap-2">
+                <FormField
+                  label={`Title (${language.code.toUpperCase()})`}
+                  htmlFor={`translation-title-${language.code}`}
+                  error={titleError}
+                  required={language.isDefault}
+                >
+                  <FormInput
+                    id={`translation-title-${language.code}`}
+                    hasError={Boolean(titleError)}
+                    {...register(`translations.${index}.title`)}
+                    disabled={isBusy}
+                  />
+                </FormField>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <FormField
+                  label={`Description (${language.code.toUpperCase()})`}
+                  htmlFor={`translation-description-${language.code}`}
+                  error={descriptionError}
+                >
+                  <FormTextarea
+                    id={`translation-description-${language.code}`}
+                    rows={4}
+                    className="resize-none"
+                    hasError={Boolean(descriptionError)}
+                    {...register(`translations.${index}.description`)}
+                    disabled={isBusy}
+                  />
+                </FormField>
+              </div>
             </div>
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                Description ({language.code.toUpperCase()})
-              </label>
-              <textarea
-                rows={4}
-                value={translations[language.code]?.description || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'description',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="resize-y rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 focus:border-emerald-500 focus:outline-none"
-              />
-            </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
 
       <SkillsSelector
         skills={skills}
-        defaultSelectedIds={
-          initialData?.skills.map((certificationSkill) => {
-            return certificationSkill.skillId
-          }) ?? []
+        selectedIds={selectedSkillIds}
+        onChange={(nextIds) =>
+          setValue('skillIds', nextIds, {
+            shouldValidate: true,
+            shouldDirty: true,
+          })
         }
-        disabled={isPending}
+        disabled={isBusy}
       />
 
       <button
         type="submit"
-        disabled={isPending}
-        className="mt-4 w-full rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:opacity-50"
+        disabled={isBusy}
+        className="mt-4 w-full cursor-pointer rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:opacity-50"
       >
         {isPending
           ? 'Processing...'
