@@ -1,10 +1,12 @@
 'use client'
 
+import { zodResolver } from '@hookform/resolvers/zod'
 import { Prisma, ProjectLinkType } from '@prisma/client'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useState, useTransition } from 'react'
+import { useEffect, useState, useTransition } from 'react'
+import { Resolver, useFieldArray, useForm, useWatch } from 'react-hook-form'
 import { FaArrowLeft, FaEye, FaStar } from 'react-icons/fa'
 
 import { createProjectAction } from '@/actions/projects/create-project.action'
@@ -14,29 +16,30 @@ import AdminFeedback, {
   type AdminFeedbackState,
 } from '@/components/admin/AdminFeedback'
 import SkillsSelector from '@/components/admin/skills/SkillsSelector'
+import { FormField } from '@/components/ui/FormField'
+import { FormInput } from '@/components/ui/FormInput'
+import { FormSelect } from '@/components/ui/FormSelect'
+import { FormTextarea } from '@/components/ui/FormTextarea'
+import {
+  createProjectSchema,
+  ProjectLinkTypeValues,
+  UpdateProjectInput,
+  updateProjectSchema,
+} from '@/schemas/project.schema'
 import { getProjectLinkLabel } from '@/utils/get-project-link-label'
 
-/** Idioma disponível para as abas e traduções do projeto. */
 interface Language {
-  /** Código do idioma usado como chave de tradução. */
   code: string
-  /** Nome exibido no seletor de idiomas. */
   name: string
-  /** Indica se o idioma possui campos obrigatórios. */
   isDefault: boolean
 }
 
-/** Item selecionável para relacionar o projeto a uma entidade administrativa. */
 interface Item {
-  /** Identificador único da entidade. */
   id: string
-  /** Nome exibido para skills. */
   name?: string
-  /** Nome da empresa exibido para experiências. */
   company?: string
 }
 
-/** Projeto completo com traduções, galeria, skills, links e experiências relacionadas. */
 export type ProjectWithRelations = Prisma.ProjectGetPayload<{
   include: {
     translations: true
@@ -47,45 +50,14 @@ export type ProjectWithRelations = Prisma.ProjectGetPayload<{
   }
 }>
 
-/** Propriedades recebidas pelo formulário administrativo de projetos. */
 interface ProjectFormProps {
-  /** Idiomas disponíveis para edição das traduções. */
   languages: Language[]
-  /** Lista de skills que podem ser relacionadas ao projeto. */
   skills: Item[]
-  /** Lista de experiências que podem ser relacionadas ao projeto. */
   experiences: Item[]
-  /** Dados existentes quando o formulário está em modo de edição. */
   initialData?: ProjectWithRelations
-  /** Estado inicial exibido pelo componente de feedback. */
   initialFeedback?: AdminFeedbackState
 }
 
-/** Conteúdo traduzido editável para cada idioma do projeto. */
-type TranslationData = {
-  /** Título localizado do projeto. */
-  title: string
-  /** Descrição breve localizada do projeto. */
-  description: string
-  /** Resumo opcional usado no currículo em formato ATS. */
-  resumeSummary?: string
-  /** Descrição opcional do desafio do case study. */
-  challenge?: string
-  /** Descrição opcional da solução implementada. */
-  solution?: string
-  /** Descrição opcional dos resultados alcançados. */
-  impact?: string
-}
-
-/**
- * Formulário administrativo para criação e edição de projetos.
- *
- * Gerencia traduções por idioma, galeria, skills, experiência relacionada,
- * destaque no currículo, links externos e envio das alterações.
- *
- * @param props - Dados de configuração e conteúdo inicial do formulário.
- * @returns Formulário de projeto com os estados e ações administrativos.
- */
 export default function ProjectForm({
   languages,
   skills,
@@ -93,177 +65,152 @@ export default function ProjectForm({
   initialData,
   initialFeedback = { status: 'idle', message: '' },
 }: ProjectFormProps) {
+  const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
-  const router = useRouter()
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
-  const [showInResume, setShowInResume] = useState(
-    initialData?.showInResume ?? false,
-  )
+  const [fileInputKey, setFileInputKey] = useState(0)
+
+  const isEditing = !!initialData
 
   const [existingImages, setExistingImages] = useState(
-    initialData?.gallery?.sort((a, b) => a.order - b.order) || [],
+    () => initialData?.gallery?.slice().sort((a, b) => a.order - b.order) ?? [],
   )
   const [newFiles, setNewFiles] = useState<
     { file: File; previewUrl: string }[]
   >([])
-
-  const [links, setLinks] = useState<{ type: string; url: string }[]>(
-    initialData?.links?.map((link) => ({ type: link.type, url: link.url })) ||
-      [],
-  )
-
-  /**
-   * Adiciona um novo link externo com o tipo GitHub como padrão.
-   *
-   * @returns Nenhum valor.
-   */
-  const handleAddLink = () => {
-    setLinks([...links, { type: 'GITHUB', url: '' }])
-  }
-
-  /**
-   * Remove um link externo pelo índice informado.
-   *
-   * @param index - Índice do link a ser removido.
-   * @returns Nenhum valor.
-   */
-  const handleRemoveLink = (index: number) => {
-    setLinks(links.filter((_, linkIndex) => linkIndex !== index))
-  }
-
-  /**
-   * Atualiza o tipo ou a URL de um link externo.
-   *
-   * @param index - Índice do link a ser alterado.
-   * @param field - Campo do link que será atualizado.
-   * @param value - Novo tipo ou URL informado pelo usuário.
-   * @returns Nenhum valor.
-   */
-  const handleLinkChange = (
-    index: number,
-    field: 'type' | 'url',
-    value: string,
-  ) => {
-    const newLinks = [...links]
-    newLinks[index][field] = value
-    setLinks(newLinks)
-  }
-
-  /**
-   * Converte os arquivos selecionados em prévias locais para a galeria.
-   *
-   * @param event - Evento de alteração do campo de seleção de arquivos.
-   * @returns Nenhum valor.
-   */
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files) {
-      const filesArray = Array.from(event.target.files).map((file) => ({
-        file,
-        previewUrl: URL.createObjectURL(file),
-      }))
-      setNewFiles(filesArray)
-    }
-  }
-
-  /**
-   * Define uma imagem já salva como capa da galeria.
-   *
-   * @param index - Índice da imagem existente no estado da galeria.
-   * @returns Nenhum valor.
-   */
-  const makeExistingFeatured = (index: number) => {
-    const updated = [...existingImages]
-    const [item] = updated.splice(index, 1)
-    updated.unshift(item)
-    setExistingImages(updated)
-  }
-
-  /**
-   * Define um novo arquivo selecionado como capa da galeria.
-   *
-   * @param index - Índice do arquivo no estado de novos uploads.
-   * @returns Nenhum valor.
-   */
-  const makeNewFileFeatured = (index: number) => {
-    const updated = [...newFiles]
-    const [item] = updated.splice(index, 1)
-    updated.unshift(item)
-    setNewFiles(updated)
-  }
-
-  const initialTranslations =
-    initialData?.translations?.reduce(
-      (translationsByLocale: Record<string, TranslationData>, translation) => {
-        translationsByLocale[translation.locale] = {
-          title: translation.title,
-          description: translation.description,
-          resumeSummary: translation.resumeSummary || '',
-          challenge: translation.challenge || '',
-          solution: translation.solution || '',
-          impact: translation.impact || '',
-        }
-        return translationsByLocale
-      },
-      {},
-    ) || {}
-
-  const [translations, setTranslations] =
-    useState<Record<string, TranslationData>>(initialTranslations)
-
-  const isEditing = !!initialData
 
   const defaultDate =
     isEditing && initialData?.developedAt
       ? new Date(initialData.developedAt).toISOString().split('T')[0]
       : new Date().toISOString().split('T')[0]
 
-  /**
-   * Atualiza um campo traduzido do projeto para o idioma informado.
-   *
-   * @param locale - Código do idioma cuja tradução será alterada.
-   * @param field - Campo localizado que receberá o novo valor.
-   * @param value - Texto informado pelo usuário.
-   * @returns Nenhum valor.
-   */
-  const handleTranslationChange = (
-    locale: string,
-    field:
-      | 'title'
-      | 'description'
-      | 'resumeSummary'
-      | 'challenge'
-      | 'solution'
-      | 'impact',
-    value: string,
-  ) => {
-    setTranslations((previousTranslations) => ({
-      ...previousTranslations,
-      [locale]: {
-        ...previousTranslations[locale],
-        [field]: value,
-      },
-    }))
+  const {
+    control,
+    register,
+    handleSubmit,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm<UpdateProjectInput>({
+    resolver: zodResolver(
+      isEditing ? updateProjectSchema : createProjectSchema,
+    ) as Resolver<UpdateProjectInput>,
+    defaultValues: {
+      tier: initialData?.tier ?? 3,
+      showInResume: initialData?.showInResume ?? false,
+      resumeOrder: initialData?.resumeOrder ?? null,
+      developedAt: new Date(defaultDate),
+      gallery: undefined,
+      experienceId: initialData?.experiences?.[0]?.experienceId ?? '',
+      skillIds: initialData?.skills.map((skill) => skill.skillId) ?? [],
+      links:
+        initialData?.links?.map((link) => ({
+          type: link.type as ProjectLinkType,
+          url: link.url,
+        })) ?? [],
+      translations: languages.map((language) => {
+        const existing = initialData?.translations.find(
+          (translation) => translation.locale === language.code,
+        )
+
+        return {
+          locale: language.code,
+          title: existing?.title ?? '',
+          description: existing?.description ?? '',
+          resumeSummary: existing?.resumeSummary ?? '',
+          challenge: existing?.challenge ?? '',
+          solution: existing?.solution ?? '',
+          impact: existing?.impact ?? '',
+        }
+      }),
+    },
+  })
+
+  const {
+    fields: linkFields,
+    append: appendLink,
+    remove: removeLink,
+  } = useFieldArray({
+    control,
+    name: 'links',
+  })
+
+  const selectedSkillIds =
+    useWatch({
+      control,
+      name: 'skillIds',
+      defaultValue: [],
+    }) ?? []
+
+  const showInResume =
+    useWatch({
+      control,
+      name: 'showInResume',
+      defaultValue: initialData?.showInResume ?? false,
+    }) ?? false
+
+  const isBusy = isSubmitting || isPending
+
+  useEffect(() => {
+    return () => {
+      for (const item of newFiles) {
+        URL.revokeObjectURL(item.previewUrl)
+      }
+    }
+  }, [newFiles])
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    for (const item of newFiles) {
+      URL.revokeObjectURL(item.previewUrl)
+    }
+
+    if (event.target.files?.length) {
+      const filesArray = Array.from(event.target.files).map((file) => ({
+        file,
+        previewUrl: URL.createObjectURL(file),
+      }))
+      setNewFiles(filesArray)
+    } else {
+      setNewFiles([])
+    }
   }
 
-  /**
-   * Envia o formulário, faz upload da nova galeria e cria ou atualiza o projeto.
-   *
-   * Exibe o feedback de progresso e resultado e redireciona para a página de
-   * edição quando um novo projeto é criado.
-   *
-   * @param formData - Dados nativos submetidos pelo elemento de formulário.
-   * @returns Uma promessa concluída após o envio e o processamento da resposta.
-   */
-  async function handleFormSubmit(formData: FormData) {
+  const handleClearNewFiles = () => {
+    for (const item of newFiles) {
+      URL.revokeObjectURL(item.previewUrl)
+    }
+    setNewFiles([])
+    setFileInputKey((prev) => prev + 1)
+  }
+
+  const makeExistingFeatured = (index: number) => {
+    setExistingImages((prev) => {
+      const updated = [...prev]
+      const [item] = updated.splice(index, 1)
+      updated.unshift(item)
+      return updated
+    })
+  }
+
+  const makeNewFileFeatured = (index: number) => {
+    setNewFiles((prev) => {
+      const updated = [...prev]
+      const [item] = updated.splice(index, 1)
+      updated.unshift(item)
+      return updated
+    })
+  }
+
+  const onSubmit = handleSubmit((data) => {
     startTransition(async () => {
+      const hasNewFiles = newFiles.length > 0
+
       setFeedback({
         status: 'loading',
-        message: isEditing ? 'Updating project...' : 'Uploading images...',
+        message: hasNewFiles ? 'Uploading images...' : 'Saving project...',
       })
 
-      const imageUrls: string[] = []
-      const hasNewFiles = newFiles.length > 0
+      const uploadedUrls: string[] = []
 
       if (hasNewFiles) {
         for (const item of newFiles) {
@@ -273,7 +220,7 @@ export default function ProjectForm({
           const uploadResult = await uploadImageAction(fileData)
 
           if (uploadResult.success && uploadResult.url) {
-            imageUrls.push(uploadResult.url)
+            uploadedUrls.push(uploadResult.url)
           } else {
             setFeedback({
               status: 'error',
@@ -289,38 +236,42 @@ export default function ProjectForm({
         message: 'Saving to the database...',
       })
 
-      const formattedTranslations = languages.map((language) => ({
-        locale: language.code,
-        title: translations[language.code]?.title?.trim() || '',
-        description: translations[language.code]?.description?.trim() || '',
-        resumeSummary:
-          translations[language.code]?.resumeSummary?.trim() || undefined,
-        challenge: translations[language.code]?.challenge?.trim() || undefined,
-        solution: translations[language.code]?.solution?.trim() || undefined,
-        impact: translations[language.code]?.impact?.trim() || undefined,
+      const formattedTranslations = data.translations.map((translation) => ({
+        locale: translation.locale,
+        title: translation.title.trim(),
+        description: translation.description.trim(),
+        resumeSummary: translation.resumeSummary?.trim() || undefined,
+        challenge: translation.challenge?.trim() || undefined,
+        solution: translation.solution?.trim() || undefined,
+        impact: translation.impact?.trim() || undefined,
       }))
 
-      const rawResumeOrder = (formData.get('resumeOrder') as string)?.trim()
+      const normalizedLinks = data.links?.map((link) => ({
+        type: link.type,
+        url: link.url.trim(),
+      }))
 
-      const data = {
-        tier: Number(formData.get('tier')),
-        showInResume,
-        resumeOrder:
-          showInResume && rawResumeOrder ? Number(rawResumeOrder) : null,
-        developedAt: new Date(formData.get('developedAt') as string),
-        gallery: hasNewFiles ? imageUrls : undefined,
-        existingGalleryOrder: !hasNewFiles
-          ? existingImages.map((image) => image.id)
-          : undefined,
+      const payload = {
+        ...data,
+        tier: Number(data.tier),
+        resumeOrder: data.showInResume ? (data.resumeOrder ?? null) : null,
+        developedAt:
+          data.developedAt instanceof Date
+            ? data.developedAt
+            : new Date(data.developedAt),
+        gallery: hasNewFiles ? uploadedUrls : [],
+        existingGalleryOrder:
+          isEditing && !hasNewFiles
+            ? existingImages.map((image) => image.id)
+            : undefined,
+        experienceId: data.experienceId?.trim() || undefined,
+        links: normalizedLinks,
         translations: formattedTranslations,
-        skillIds: formData.getAll('skills') as string[],
-        experienceId: (formData.get('experience') as string) || undefined,
-        links,
       }
 
       const dbResult = isEditing
-        ? await updateProjectAction(initialData.id, data)
-        : await createProjectAction(data)
+        ? await updateProjectAction(initialData.id, payload)
+        : await createProjectAction(payload)
 
       if (dbResult.success) {
         if (!isEditing && 'projectId' in dbResult) {
@@ -330,12 +281,12 @@ export default function ProjectForm({
           return
         }
 
+        handleClearNewFiles()
         setFeedback({
           status: 'success',
-          message: isEditing
-            ? 'Project successfully updated!'
-            : 'Project successfully created!',
+          message: 'Project successfully updated!',
         })
+        router.refresh()
       } else {
         setFeedback({
           status: 'error',
@@ -343,14 +294,15 @@ export default function ProjectForm({
         })
       }
     })
-  }
+  })
 
   return (
     <form
-      action={handleFormSubmit}
+      onSubmit={onSubmit}
+      noValidate
       className="flex w-full max-w-3xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl"
     >
-      <div className="flex flex-col gap-4 border-b border-zinc-700 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-4 border-b border-zinc-700 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-2xl font-medium text-zinc-100">
           {isEditing ? 'Edit Project' : 'New Project'}
         </h2>
@@ -372,26 +324,43 @@ export default function ProjectForm({
             Back to List
           </Link>
         </div>
-      </div>
+      </header>
 
       <div className="flex flex-col gap-4 rounded border border-zinc-700/50 bg-zinc-900/50 p-4">
-        <label className="font-medium text-zinc-300">
-          Gallery Images{' '}
-          {isEditing && '(Upload new files to overwrite current)'}
-        </label>
+        <div className="flex items-center justify-between gap-2">
+          <label
+            htmlFor="project-gallery-files"
+            className="font-medium text-zinc-300"
+          >
+            Gallery Images{' '}
+            {isEditing
+              ? '(Optional — upload new files to overwrite current)'
+              : '(Optional — leave empty for APIs/backends)'}
+          </label>
+          {newFiles.length > 0 && (
+            <button
+              type="button"
+              onClick={handleClearNewFiles}
+              disabled={isBusy}
+              className="cursor-pointer text-xs font-medium text-zinc-400 hover:text-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Clear new files
+            </button>
+          )}
+        </div>
 
         <input
+          key={fileInputKey}
+          id="project-gallery-files"
           type="file"
           name="files"
           accept="image/*"
           multiple
           onChange={handleFileChange}
-          required={!isEditing && newFiles.length === 0}
-          disabled={isPending}
+          disabled={isBusy}
           className="w-full cursor-pointer rounded border border-zinc-700 bg-zinc-900 px-4 py-2 text-zinc-300 file:mr-4 file:rounded file:border-0 file:bg-emerald-800 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-emerald-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
         />
 
-        {/* Previews das NOVAS imagens selecionadas */}
         {newFiles.length > 0 && (
           <div className="mt-2">
             <p className="mb-3 text-sm font-medium text-emerald-400">
@@ -401,19 +370,24 @@ export default function ProjectForm({
               {newFiles.map((item, index) => (
                 <div
                   key={item.previewUrl}
-                  className={`group relative size-24 overflow-hidden rounded-md border-2 transition-colors ${index === 0 ? 'border-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.3)]' : 'border-zinc-700 hover:border-emerald-500'}`}
+                  className={`group relative size-24 overflow-hidden rounded-md border-2 transition-colors ${
+                    index === 0
+                      ? 'border-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.3)]'
+                      : 'border-zinc-700 hover:border-emerald-500'
+                  }`}
                 >
                   <Image
                     src={item.previewUrl}
                     alt="Preview"
                     fill
+                    sizes="96px"
                     className="object-cover"
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
                     <button
                       type="button"
                       onClick={() => makeNewFileFeatured(index)}
-                      className="p-2 text-white transition-colors hover:text-yellow-400"
+                      className="cursor-pointer p-2 text-white transition-colors hover:text-yellow-400"
                       title="Set as Featured"
                     >
                       <FaStar
@@ -433,7 +407,6 @@ export default function ProjectForm({
           </div>
         )}
 
-        {/* Previews das IMAGENS EXISTENTES (Exibe apenas se não houver novos uploads) */}
         {isEditing && existingImages.length > 0 && newFiles.length === 0 && (
           <div className="mt-2">
             <p className="mb-3 text-sm text-zinc-400">
@@ -443,7 +416,11 @@ export default function ProjectForm({
               {existingImages.map((image, index) => (
                 <div
                   key={image.id}
-                  className={`group relative size-24 overflow-hidden rounded-md border-2 transition-colors ${index === 0 ? 'border-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.3)]' : 'border-zinc-700 hover:border-emerald-500'}`}
+                  className={`group relative size-24 overflow-hidden rounded-md border-2 transition-colors ${
+                    index === 0
+                      ? 'border-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.3)]'
+                      : 'border-zinc-700 hover:border-emerald-500'
+                  }`}
                 >
                   <Image
                     src={image.url}
@@ -456,7 +433,7 @@ export default function ProjectForm({
                     <button
                       type="button"
                       onClick={() => makeExistingFeatured(index)}
-                      className="p-2 text-white transition-colors hover:text-yellow-400"
+                      className="cursor-pointer p-2 text-white transition-colors hover:text-yellow-400"
                       title="Set as Featured"
                     >
                       <FaStar
@@ -481,167 +458,155 @@ export default function ProjectForm({
         )}
       </div>
 
-      {/* TABS DE IDIOMAS */}
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex gap-2 border-b border-zinc-700 pb-2">
-          {languages.map((language) => (
-            <button
-              key={language.code}
-              type="button"
-              onClick={() => setActiveTab(language.code)}
-              className={`rounded px-4 py-2 transition-colors ${
-                activeTab === language.code
-                  ? 'bg-emerald-800 text-white'
-                  : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
-              }`}
-            >
-              {language.name}
-            </button>
-          ))}
+          {languages.map((language, index) => {
+            const hasTabError = Boolean(errors.translations?.[index])
+
+            return (
+              <button
+                key={language.code}
+                type="button"
+                onClick={() => setActiveTab(language.code)}
+                className={`flex cursor-pointer items-center gap-2 rounded px-4 py-2 transition-colors ${
+                  activeTab === language.code
+                    ? 'bg-emerald-800 text-white'
+                    : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-700'
+                }`}
+              >
+                <span>{language.name}</span>
+                {hasTabError && (
+                  <span
+                    aria-label="Translation has errors"
+                    className="size-2 rounded-full bg-red-400"
+                  />
+                )}
+              </button>
+            )
+          })}
         </div>
 
-        {languages.map((language) => (
-          <div
-            key={language.code}
-            className={`flex flex-col gap-6 ${
-              activeTab === language.code ? 'block' : 'hidden'
-            }`}
-          >
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                Title ({language.code.toUpperCase()})
-              </label>
-              <input
-                type="text"
+        {languages.map((language, index) => {
+          const translationErrors = errors.translations?.[index]
+
+          return (
+            <div
+              key={language.code}
+              className={`flex-col gap-6 ${activeTab === language.code ? 'flex' : 'hidden'}`}
+            >
+              <FormField
+                label={`Title (${language.code.toUpperCase()})`}
+                htmlFor={`project-title-${language.code}`}
+                error={translationErrors?.title?.message}
                 required={language.isDefault}
-                value={translations[language.code]?.title || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'title',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="w-full rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-              />
-            </div>
+              >
+                <FormInput
+                  id={`project-title-${language.code}`}
+                  hasError={Boolean(translationErrors?.title)}
+                  {...register(`translations.${index}.title`)}
+                  disabled={isBusy}
+                />
+              </FormField>
 
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                Brief Description ({language.code.toUpperCase()})
-              </label>
-              <textarea
+              <FormField
+                label={`Brief Description (${language.code.toUpperCase()})`}
+                htmlFor={`project-description-${language.code}`}
+                error={translationErrors?.description?.message}
                 required={language.isDefault}
-                rows={3}
-                value={translations[language.code]?.description || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'description',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                className="w-full resize-y rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-              />
-            </div>
+              >
+                <FormTextarea
+                  id={`project-description-${language.code}`}
+                  rows={3}
+                  className="resize-y"
+                  hasError={Boolean(translationErrors?.description)}
+                  {...register(`translations.${index}.description`)}
+                  disabled={isBusy}
+                />
+              </FormField>
 
-            <div className="flex flex-col gap-2">
-              <label className="text-zinc-300">
-                ATS Resume Summary ({language.code.toUpperCase()}) — Optional
-              </label>
-              <textarea
-                rows={3}
-                value={translations[language.code]?.resumeSummary || ''}
-                onChange={(event) =>
-                  handleTranslationChange(
-                    language.code,
-                    'resumeSummary',
-                    event.target.value,
-                  )
-                }
-                disabled={isPending}
-                placeholder="Concise bullet points for the PDF resume (one per line). Leave blank to use the Brief Description."
-                className="w-full resize-y rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-              />
-            </div>
+              <FormField
+                label={`ATS Resume Summary (${language.code.toUpperCase()}) — Optional`}
+                htmlFor={`project-resume-summary-${language.code}`}
+                error={translationErrors?.resumeSummary?.message}
+              >
+                <FormTextarea
+                  id={`project-resume-summary-${language.code}`}
+                  rows={3}
+                  className="resize-y"
+                  placeholder="Concise bullet points for the PDF resume (one per line). Leave blank to use the Brief Description."
+                  hasError={Boolean(translationErrors?.resumeSummary)}
+                  {...register(`translations.${index}.resumeSummary`)}
+                  disabled={isBusy}
+                />
+              </FormField>
 
-            <div className="rounded border border-emerald-900/50 bg-emerald-900/10 p-4">
-              <h4 className="mb-4 text-sm font-semibold text-emerald-500 uppercase">
-                Case Study Content
-              </h4>
-              <div className="flex flex-col gap-4">
-                <div className="flex flex-col gap-2">
-                  <label className="text-zinc-300">
-                    The Challenge ({language.code.toUpperCase()})
-                  </label>
-                  <textarea
-                    rows={4}
-                    value={translations[language.code]?.challenge || ''}
-                    onChange={(event) =>
-                      handleTranslationChange(
-                        language.code,
-                        'challenge',
-                        event.target.value,
-                      )
-                    }
-                    disabled={isPending}
-                    className="w-full resize-y rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-                  />
-                </div>
+              <div className="rounded border border-emerald-900/50 bg-emerald-900/10 p-4">
+                <h4 className="mb-4 text-sm font-semibold text-emerald-500 uppercase">
+                  Case Study Content
+                </h4>
+                <div className="flex flex-col gap-4">
+                  <FormField
+                    label={`The Challenge (${language.code.toUpperCase()})`}
+                    htmlFor={`project-challenge-${language.code}`}
+                    error={translationErrors?.challenge?.message}
+                  >
+                    <FormTextarea
+                      id={`project-challenge-${language.code}`}
+                      rows={4}
+                      className="resize-y"
+                      hasError={Boolean(translationErrors?.challenge)}
+                      {...register(`translations.${index}.challenge`)}
+                      disabled={isBusy}
+                    />
+                  </FormField>
 
-                <div className="flex flex-col gap-2">
-                  <label className="text-zinc-300">
-                    The Solution ({language.code.toUpperCase()})
-                  </label>
-                  <textarea
-                    rows={4}
-                    value={translations[language.code]?.solution || ''}
-                    onChange={(event) =>
-                      handleTranslationChange(
-                        language.code,
-                        'solution',
-                        event.target.value,
-                      )
-                    }
-                    disabled={isPending}
-                    className="w-full resize-y rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-                  />
-                </div>
+                  <FormField
+                    label={`The Solution (${language.code.toUpperCase()})`}
+                    htmlFor={`project-solution-${language.code}`}
+                    error={translationErrors?.solution?.message}
+                  >
+                    <FormTextarea
+                      id={`project-solution-${language.code}`}
+                      rows={4}
+                      className="resize-y"
+                      hasError={Boolean(translationErrors?.solution)}
+                      {...register(`translations.${index}.solution`)}
+                      disabled={isBusy}
+                    />
+                  </FormField>
 
-                <div className="flex flex-col gap-2">
-                  <label className="text-zinc-300">
-                    Impact / Results ({language.code.toUpperCase()})
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={translations[language.code]?.impact || ''}
-                    onChange={(event) =>
-                      handleTranslationChange(
-                        language.code,
-                        'impact',
-                        event.target.value,
-                      )
-                    }
-                    disabled={isPending}
-                    className="w-full resize-y rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-                  />
+                  <FormField
+                    label={`Impact / Results (${language.code.toUpperCase()})`}
+                    htmlFor={`project-impact-${language.code}`}
+                    error={translationErrors?.impact?.message}
+                  >
+                    <FormTextarea
+                      id={`project-impact-${language.code}`}
+                      rows={3}
+                      className="resize-y"
+                      hasError={Boolean(translationErrors?.impact)}
+                      {...register(`translations.${index}.impact`)}
+                      disabled={isBusy}
+                    />
+                  </FormField>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div className="flex flex-col gap-2">
-          <label className="text-zinc-300">Related Experience</label>
-          <select
-            name="experience"
-            defaultValue={initialData?.experiences?.[0]?.experienceId || ''}
-            disabled={isPending}
-            className="w-full rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        <FormField
+          label="Related Experience"
+          htmlFor="experienceId"
+          error={errors.experienceId?.message}
+        >
+          <FormSelect
+            id="experienceId"
+            hasError={Boolean(errors.experienceId)}
+            {...register('experienceId')}
+            disabled={isBusy}
           >
             <option value="">Personal / Freelance (None)</option>
             {experiences.map((experience) => (
@@ -649,148 +614,168 @@ export default function ProjectForm({
                 {experience.company}
               </option>
             ))}
-          </select>
-        </div>
+          </FormSelect>
+        </FormField>
 
-        <div className="flex flex-col gap-2">
-          <label className="text-zinc-300">Level of Distinction (Tier)</label>
-          <select
-            name="tier"
-            defaultValue={initialData?.tier || '3'}
-            disabled={isPending}
-            className="w-full rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        <FormField
+          label="Level of Distinction (Tier)"
+          htmlFor="tier"
+          error={errors.tier?.message}
+        >
+          <FormSelect
+            id="tier"
+            hasError={Boolean(errors.tier)}
+            {...register('tier', { valueAsNumber: true })}
+            disabled={isBusy}
           >
-            <option value="1">1 - Top Highlight</option>
-            <option value="2">2 - Normal Highlight</option>
-            <option value="3">3 - Archive</option>
-          </select>
-        </div>
+            <option value={1}>1 - Top Highlight</option>
+            <option value={2}>2 - Normal Highlight</option>
+            <option value={3}>3 - Archive</option>
+          </FormSelect>
+        </FormField>
 
-        <div className="flex flex-col gap-2">
-          <label className="text-zinc-300">Development Date</label>
-          <input
+        <FormField
+          label="Development Date"
+          htmlFor="developedAt"
+          error={errors.developedAt?.message}
+          required
+        >
+          <FormInput
+            id="developedAt"
             type="date"
-            name="developedAt"
-            defaultValue={defaultDate}
-            required
-            disabled={isPending}
-            className="w-full rounded border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+            className="scheme-dark"
+            hasError={Boolean(errors.developedAt)}
+            {...register('developedAt')}
+            disabled={isBusy}
           />
-        </div>
+        </FormField>
       </div>
 
       <div className="flex flex-col gap-4 rounded border border-zinc-700/50 bg-zinc-900/50 p-4 sm:flex-row sm:items-center sm:justify-between">
         <label className="flex cursor-pointer items-center gap-3 text-sm text-zinc-200">
           <input
             type="checkbox"
-            name="showInResume"
-            checked={showInResume}
-            onChange={(event) => setShowInResume(event.target.checked)}
-            disabled={isPending}
+            {...register('showInResume')}
+            disabled={isBusy}
             className="size-4 accent-emerald-600"
           />
           <span>Highlight this project in the ATS Resume (PDF)</span>
         </label>
 
-        <div className="flex items-center gap-3">
-          <label htmlFor="resumeOrder" className="text-sm text-zinc-300">
-            Resume Order
-          </label>
-          <input
+        <FormField
+          label="Resume Order"
+          htmlFor="resumeOrder"
+          error={errors.resumeOrder?.message}
+          className="flex-row items-center gap-3 space-y-0"
+        >
+          <FormInput
             id="resumeOrder"
             type="number"
-            name="resumeOrder"
             min={1}
-            defaultValue={initialData?.resumeOrder ?? ''}
-            disabled={isPending || !showInResume}
             placeholder="e.g., 1"
-            className="w-24 rounded border border-zinc-700 bg-zinc-900 p-2 text-sm text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-24"
+            hasError={Boolean(errors.resumeOrder)}
+            {...register('resumeOrder', {
+              setValueAs: (value) =>
+                value === '' || value === null || Number.isNaN(Number(value))
+                  ? null
+                  : Number(value),
+            })}
+            disabled={isBusy || !showInResume}
           />
-        </div>
+        </FormField>
       </div>
 
       <SkillsSelector
         skills={skills}
-        defaultSelectedIds={
-          initialData?.skills.map((skill) => skill.skillId) ?? []
+        selectedIds={selectedSkillIds}
+        onChange={(nextIds) =>
+          setValue('skillIds', nextIds, {
+            shouldValidate: true,
+            shouldDirty: true,
+          })
         }
-        disabled={isPending}
+        disabled={isBusy}
       />
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <label className="text-zinc-300">External Links</label>
+          <span className="text-zinc-300">External Links</span>
           <button
             type="button"
-            onClick={handleAddLink}
-            disabled={isPending}
-            className="text-sm font-medium text-emerald-500 hover:text-emerald-400 focus:outline-none"
+            onClick={() =>
+              appendLink({ type: ProjectLinkTypeValues[0], url: '' })
+            }
+            disabled={isBusy}
+            className="cursor-pointer text-sm font-medium text-emerald-500 hover:text-emerald-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
           >
             + Add Link
           </button>
         </div>
 
-        {links.length === 0 && (
+        {linkFields.length === 0 && (
           <p className="text-sm text-zinc-500 italic">
             No external links added.
           </p>
         )}
 
-        {links.map((link, index) => (
-          <div
-            key={index}
-            className="flex flex-col items-start gap-2 rounded border border-zinc-700/50 bg-zinc-900/50 p-3 sm:flex-row sm:items-center"
-          >
-            <select
-              value={link.type}
-              onChange={(event) =>
-                handleLinkChange(
-                  index,
-                  'type',
-                  event.target.value as ProjectLinkType,
-                )
-              }
-              disabled={isPending}
-              className="w-full rounded border border-zinc-700 bg-zinc-900 p-2 text-sm text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:w-1/3"
-            >
-              {Object.values(ProjectLinkType).map((type) => (
-                <option key={type} value={type}>
-                  {getProjectLinkLabel(type)}
-                </option>
-              ))}
-            </select>
+        {linkFields.map((field, index) => {
+          const linkError = errors.links?.[index]
 
-            <input
-              type="url"
-              placeholder="https://..."
-              value={link.url}
-              onChange={(event) =>
-                handleLinkChange(index, 'url', event.target.value)
-              }
-              disabled={isPending}
-              required
-              className="w-full rounded border border-zinc-700 bg-zinc-900 p-2 text-sm text-zinc-100 transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:w-2/3"
-            />
-
-            <button
-              type="button"
-              onClick={() => handleRemoveLink(index)}
-              disabled={isPending}
-              className="p-2 text-red-500 hover:text-red-400 focus:outline-none disabled:opacity-50"
-              title="Remove link"
+          return (
+            <div
+              key={field.id}
+              className="flex flex-col items-start gap-2 rounded border border-zinc-700/50 bg-zinc-900/50 p-3 sm:flex-row sm:items-start"
             >
-              ✕
-            </button>
-          </div>
-        ))}
+              <FormSelect
+                aria-label="Link type"
+                hasError={Boolean(linkError?.type)}
+                {...register(`links.${index}.type`)}
+                disabled={isBusy}
+                className="sm:w-1/3"
+              >
+                {Object.values(ProjectLinkType).map((type) => (
+                  <option key={type} value={type}>
+                    {getProjectLinkLabel(type)}
+                  </option>
+                ))}
+              </FormSelect>
+
+              <div className="flex w-full flex-col gap-1 sm:w-2/3">
+                <FormInput
+                  type="url"
+                  placeholder="https://..."
+                  hasError={Boolean(linkError?.url)}
+                  {...register(`links.${index}.url`)}
+                  disabled={isBusy}
+                />
+                {linkError?.url?.message && (
+                  <span className="text-xs text-red-400">
+                    {linkError.url.message}
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => removeLink(index)}
+                disabled={isBusy}
+                className="cursor-pointer p-2 text-red-500 hover:text-red-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                title="Remove link"
+              >
+                ✕
+              </button>
+            </div>
+          )
+        })}
       </div>
 
       <button
         type="submit"
-        disabled={isPending}
-        className="mt-8 w-full rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        disabled={isBusy}
+        className="mt-8 w-full cursor-pointer rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {isPending
+        {isBusy
           ? 'Processing...'
           : isEditing
             ? 'Save Changes'

@@ -298,7 +298,7 @@
 - [x] Instalar `react-hook-form` e `@hookform/resolvers` (compatível com Zod v4).
 - [x] Criar wrappers/componentes base de campo com exibição padronizada de erros de validação inline.
 - [x] Migrar os formulários simples (`SkillForm`, `LanguageForm`, `EducationForm` e formulários de Perfil) para `useForm` com `zodResolver`.
-- [ ] Migrar os formulários complexos com arrays dinâmicos (`ExperienceForm`, `CertificationForm` e `ProjectForm`) utilizando `useFieldArray` e validando os dados antes de disparar uploads para o Cloudflare R2.
+- [x] Migrar os formulários complexos com arrays dinâmicos (`ExperienceForm`, `CertificationForm` e `ProjectForm`) utilizando `useFieldArray` e validando os dados antes de disparar uploads para o Cloudflare R2.
 
 ### Story 11.5: Documentação e Release v3.0.0
 
