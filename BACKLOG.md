@@ -149,8 +149,8 @@
 
 ### Story 6.4: Métricas do Dashboard Administrativo
 
-- [ ] Substituir os valores provisórios do dashboard por contagens reais de projetos, skills e idiomas.
-- [ ] Adicionar atalhos para as principais áreas de gerenciamento do painel.
+- [x] Substituir os valores provisórios do dashboard por contagens reais de projetos, skills e idiomas.
+- [x] Adicionar atalhos para as principais áreas de gerenciamento do painel.
 
 ---
 
