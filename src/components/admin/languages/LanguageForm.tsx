@@ -52,12 +52,19 @@ export default function LanguageForm({
         message: isEditing ? 'Updating language...' : 'Saving language...',
       })
 
+      const normalizedName = data.name.trim()
+      const normalizedCode = data.code.trim().toLowerCase()
+
       const result = isEditing
         ? await updateLanguageAction(initialData.code, {
-            name: data.name,
+            name: normalizedName,
             isDefault: data.isDefault,
           })
-        : await createLanguageAction(data)
+        : await createLanguageAction({
+            ...data,
+            code: normalizedCode,
+            name: normalizedName,
+          })
 
       if (result.success) {
         if (
@@ -77,6 +84,7 @@ export default function LanguageForm({
             ? 'Language updated successfully!'
             : 'Language created successfully!',
         })
+        router.refresh()
       } else {
         setFeedback({
           status: 'error',
@@ -89,9 +97,10 @@ export default function LanguageForm({
   return (
     <form
       onSubmit={onSubmit}
+      noValidate
       className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl"
     >
-      <div className="flex items-center justify-between border-b border-zinc-700 pb-4">
+      <header className="flex items-center justify-between border-b border-zinc-700 pb-4">
         <h2 className="text-2xl font-medium text-zinc-100">
           {isEditing ? 'Edit Language' : 'New Language'}
         </h2>
@@ -101,7 +110,7 @@ export default function LanguageForm({
         >
           ← Back to List
         </Link>
-      </div>
+      </header>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <FormField

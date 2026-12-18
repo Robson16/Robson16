@@ -72,18 +72,20 @@ export default function SocialLinkForm({
     startTransition(async () => {
       setFeedback({ status: 'loading', message: 'Saving...' })
 
-      const isUpdating = Boolean(editingId)
+      const isEditing = Boolean(editingId)
       const resolvedIcon = data.icon?.trim() || 'link'
+      const normalizedName = data.name.trim()
+      const normalizedUrl = data.url.trim()
 
       let result
-      if (isUpdating) {
+      if (isEditing) {
         const updatedLinks = socialLinks.map((link) =>
           link.id === editingId
             ? {
                 ...link,
                 icon: resolvedIcon,
-                name: data.name,
-                url: data.url,
+                name: normalizedName,
+                url: normalizedUrl,
               }
             : link,
         )
@@ -92,8 +94,8 @@ export default function SocialLinkForm({
       } else {
         result = await createSocialLinkAction({
           icon: resolvedIcon,
-          name: data.name,
-          url: data.url,
+          name: normalizedName,
+          url: normalizedUrl,
         })
       }
 
@@ -106,7 +108,7 @@ export default function SocialLinkForm({
       }
 
       if (
-        !isUpdating &&
+        !isEditing &&
         'socialLinkId' in result &&
         typeof result.socialLinkId === 'string' &&
         'order' in result &&
@@ -117,8 +119,8 @@ export default function SocialLinkForm({
           {
             id: result.socialLinkId,
             icon: resolvedIcon,
-            name: data.name,
-            url: data.url,
+            name: normalizedName,
+            url: normalizedUrl,
             order: result.order,
           },
         ])
@@ -137,7 +139,7 @@ export default function SocialLinkForm({
       handleCleanForm()
       setFeedback({
         status: 'success',
-        message: isUpdating
+        message: isEditing
           ? 'Social link updated successfully!'
           : 'Social link created successfully!',
       })
@@ -171,9 +173,9 @@ export default function SocialLinkForm({
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl">
-      <div className="border-b border-zinc-700 pb-4">
+      <header className="border-b border-zinc-700 pb-4">
         <h2 className="text-2xl font-medium text-zinc-100">Social media</h2>
-      </div>
+      </header>
 
       <AdminFeedback feedback={feedback} className="text-left" />
 
@@ -206,7 +208,7 @@ export default function SocialLinkForm({
                   type="button"
                   onClick={() => handleEdit(link)}
                   disabled={isBusy}
-                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-900/30 hover:text-blue-300 disabled:opacity-50"
+                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-900/30 hover:text-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Edit
                 </button>
@@ -214,7 +216,7 @@ export default function SocialLinkForm({
                   type="button"
                   onClick={() => handleDeleteSocial(link.id)}
                   disabled={isBusy}
-                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 disabled:opacity-50"
+                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Remove
                 </button>

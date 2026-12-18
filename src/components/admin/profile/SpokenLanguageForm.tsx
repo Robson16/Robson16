@@ -49,6 +49,11 @@ export default function SpokenLanguageForm({
   const [editingId, setEditingId] = useState<string | null>(null)
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
 
+  const defaultLocale =
+    languages.find((language) => language.isDefault)?.code ??
+    languages[0]?.code ??
+    ADMIN_LOCALE
+
   const buildDefaultValues = (item?: SpokenLanguageWithTranslations) => ({
     level: item?.level ?? ('B1' as SpokenLanguageLevel),
     isNative: item?.isNative ?? false,
@@ -93,9 +98,17 @@ export default function SpokenLanguageForm({
     startTransition(async () => {
       setFeedback({ status: 'loading', message: 'Saving...' })
 
+      const normalizedData = {
+        ...data,
+        translations: data.translations.map((translation) => ({
+          ...translation,
+          name: translation.name.trim(),
+        })),
+      }
+
       const result = editingId
-        ? await updateSpokenLanguageAction(editingId, data)
-        : await createSpokenLanguageAction(data)
+        ? await updateSpokenLanguageAction(editingId, normalizedData)
+        : await createSpokenLanguageAction(normalizedData)
 
       if (!result?.success) {
         setFeedback({
@@ -140,18 +153,19 @@ export default function SpokenLanguageForm({
   }
 
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl">
-      <div className="border-b border-zinc-700 pb-4">
+    <div className="flex w-full max-w-2xl flex-col gap-6 rounded-lg border border-zinc-700 bg-zinc-800 p-8 shadow-2xl">
+      <header className="border-b border-zinc-700 pb-4">
         <h2 className="text-2xl font-medium text-zinc-100">Spoken Languages</h2>
-      </div>
+      </header>
 
       <AdminFeedback feedback={feedback} className="text-left" />
 
       <div className="flex flex-col gap-3">
         {initialLanguages.map((language) => {
           const translation =
-            language.translations.find((item) => item.locale === 'pt') ||
-            language.translations[0]
+            language.translations.find(
+              (item) => item.locale === defaultLocale,
+            ) || language.translations[0]
           return (
             <div
               key={language.id}
@@ -174,7 +188,7 @@ export default function SpokenLanguageForm({
                   type="button"
                   onClick={() => handleEdit(language)}
                   disabled={isBusy}
-                  className="cursor-pointer rounded px-3 py-1 text-sm text-blue-400 hover:bg-blue-900/30 disabled:opacity-50"
+                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-900/30 hover:text-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Edit
                 </button>
@@ -182,7 +196,7 @@ export default function SpokenLanguageForm({
                   type="button"
                   onClick={() => handleDelete(language.id)}
                   disabled={isBusy}
-                  className="cursor-pointer rounded px-3 py-1 text-sm text-red-400 hover:bg-red-900/30 disabled:opacity-50"
+                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Remove
                 </button>
@@ -192,7 +206,15 @@ export default function SpokenLanguageForm({
         })}
       </div>
 
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
+      <form
+        onSubmit={onSubmit}
+        noValidate
+        className="flex flex-col gap-6 rounded border border-zinc-700 bg-zinc-900/50 p-4"
+      >
+        <h3 className="text-lg font-medium text-zinc-300">
+          {editingId ? 'Edit Language' : 'Add New Language'}
+        </h3>
+
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <FormField
             label="Level"

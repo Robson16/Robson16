@@ -113,9 +113,22 @@ export default function CertificationForm({
           : 'Saving certification...',
       })
 
+      const normalizedData = {
+        ...data,
+        issuer: data.issuer.trim(),
+        credentialId: data.credentialId?.trim() || null,
+        credentialUrl: data.credentialUrl?.trim() || null,
+        parentId: data.parentId?.trim() || null,
+        translations: data.translations.map((translation) => ({
+          ...translation,
+          title: translation.title.trim(),
+          description: translation.description?.trim() || null,
+        })),
+      }
+
       const result = isEditing
-        ? await updateCertificationAction(initialData.id, data)
-        : await createCertificationAction(data)
+        ? await updateCertificationAction(initialData.id, normalizedData)
+        : await createCertificationAction(normalizedData)
 
       if (result.success) {
         if (!isEditing && 'certificationId' in result) {
@@ -131,6 +144,7 @@ export default function CertificationForm({
             ? 'Certification updated successfully!'
             : 'Certification created successfully!',
         })
+        router.refresh()
       } else {
         setFeedback({
           status: 'error',
@@ -146,7 +160,7 @@ export default function CertificationForm({
       noValidate
       className="flex w-full max-w-3xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl"
     >
-      <div className="flex items-center justify-between border-b border-zinc-700 pb-4">
+      <header className="flex items-center justify-between border-b border-zinc-700 pb-4">
         <h2 className="text-2xl font-medium text-zinc-100">
           {isEditing ? 'Edit Certification' : 'New Certification'}
         </h2>
@@ -156,7 +170,7 @@ export default function CertificationForm({
         >
           ← Back to List
         </Link>
-      </div>
+      </header>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <FormField
@@ -331,7 +345,6 @@ export default function CertificationForm({
 
         {languages.map((language, index) => {
           const titleError = errors.translations?.[index]?.title?.message
-
           const descriptionError =
             errors.translations?.[index]?.description?.message
 
@@ -340,38 +353,34 @@ export default function CertificationForm({
               key={language.code}
               className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
             >
-              <div className="flex flex-col gap-2">
-                <FormField
-                  label={`Title (${language.code.toUpperCase()})`}
-                  htmlFor={`translation-title-${language.code}`}
-                  error={titleError}
-                  required={language.isDefault}
-                >
-                  <FormInput
-                    id={`translation-title-${language.code}`}
-                    hasError={Boolean(titleError)}
-                    {...register(`translations.${index}.title`)}
-                    disabled={isBusy}
-                  />
-                </FormField>
-              </div>
+              <FormField
+                label={`Title (${language.code.toUpperCase()})`}
+                htmlFor={`translation-title-${language.code}`}
+                error={titleError}
+                required={language.isDefault}
+              >
+                <FormInput
+                  id={`translation-title-${language.code}`}
+                  hasError={Boolean(titleError)}
+                  {...register(`translations.${index}.title`)}
+                  disabled={isBusy}
+                />
+              </FormField>
 
-              <div className="flex flex-col gap-2">
-                <FormField
-                  label={`Description (${language.code.toUpperCase()})`}
-                  htmlFor={`translation-description-${language.code}`}
-                  error={descriptionError}
-                >
-                  <FormTextarea
-                    id={`translation-description-${language.code}`}
-                    rows={4}
-                    className="resize-none"
-                    hasError={Boolean(descriptionError)}
-                    {...register(`translations.${index}.description`)}
-                    disabled={isBusy}
-                  />
-                </FormField>
-              </div>
+              <FormField
+                label={`Description (${language.code.toUpperCase()})`}
+                htmlFor={`translation-description-${language.code}`}
+                error={descriptionError}
+              >
+                <FormTextarea
+                  id={`translation-description-${language.code}`}
+                  rows={4}
+                  className="resize-none"
+                  hasError={Boolean(descriptionError)}
+                  {...register(`translations.${index}.description`)}
+                  disabled={isBusy}
+                />
+              </FormField>
             </div>
           )
         })}
@@ -392,9 +401,9 @@ export default function CertificationForm({
       <button
         type="submit"
         disabled={isBusy}
-        className="mt-4 w-full cursor-pointer rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:opacity-50"
+        className="mt-4 w-full cursor-pointer rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {isPending
+        {isBusy
           ? 'Processing...'
           : isEditing
             ? 'Save Changes'

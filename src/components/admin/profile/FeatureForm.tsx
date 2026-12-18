@@ -46,6 +46,11 @@ export default function FeatureForm({
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
   const [editingId, setEditingId] = useState<string | null>(null)
 
+  const defaultLocale =
+    languages.find((language) => language.isDefault)?.code ??
+    languages[0]?.code ??
+    'pt'
+
   const buildDefaultValues = (item?: FeatureWithTranslations) => ({
     icon: item?.icon ?? '',
     order: item?.order ?? 0,
@@ -90,10 +95,20 @@ export default function FeatureForm({
     startTransition(async () => {
       setFeedback({ status: 'loading', message: 'Saving...' })
 
-      const isUpdating = Boolean(editingId)
-      const result = isUpdating
-        ? await updateFeatureAction(editingId!, data)
-        : await createFeatureAction(data)
+      const normalizedData = {
+        ...data,
+        icon: data.icon.trim(),
+        translations: data.translations.map((translation) => ({
+          ...translation,
+          title: translation.title.trim(),
+          description: translation.description.trim(),
+        })),
+      }
+
+      const isEditing = Boolean(editingId)
+      const result = isEditing
+        ? await updateFeatureAction(editingId!, normalizedData)
+        : await createFeatureAction(normalizedData)
 
       if (!result?.success) {
         setFeedback({
@@ -105,7 +120,7 @@ export default function FeatureForm({
 
       setFeedback({
         status: 'success',
-        message: isUpdating
+        message: isEditing
           ? 'Feature updated successfully!'
           : 'Feature created successfully!',
       })
@@ -138,11 +153,11 @@ export default function FeatureForm({
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl">
-      <div className="border-b border-zinc-700 pb-4">
+      <header className="border-b border-zinc-700 pb-4">
         <h2 className="text-2xl font-medium text-zinc-100">
           Features / Services
         </h2>
-      </div>
+      </header>
 
       <AdminFeedback feedback={feedback} className="text-left" />
 
@@ -153,7 +168,7 @@ export default function FeatureForm({
           initialFeatures.map((feature) => {
             const currentTranslation =
               feature.translations.find(
-                (translation) => translation.locale === 'pt',
+                (translation) => translation.locale === defaultLocale,
               ) || feature.translations[0]
 
             return (
@@ -173,16 +188,16 @@ export default function FeatureForm({
                   <button
                     type="button"
                     onClick={() => handleEdit(feature)}
-                    disabled={isPending}
-                    className="rounded px-3 py-1 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-900/30 hover:text-blue-300 disabled:opacity-50"
+                    disabled={isBusy}
+                    className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-900/30 hover:text-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete(feature.id)}
-                    disabled={isPending}
-                    className="rounded px-3 py-1 text-sm font-medium text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 disabled:opacity-50"
+                    disabled={isBusy}
+                    className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Remove
                   </button>
@@ -227,6 +242,7 @@ export default function FeatureForm({
             <FormInput
               id="feature-order"
               type="number"
+              min={0}
               hasError={Boolean(errors.order)}
               {...register('order', { valueAsNumber: true })}
               disabled={isBusy}

@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Prisma } from '@prisma/client'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { useRef, useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { updateProfileAction } from '@/actions/profile/update-profile.action'
@@ -46,6 +46,7 @@ export default function ProfileForm({
   const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
 
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const [fileInputKey, setFileInputKey] = useState(0)
   const [avatarFile, setAvatarFile] = useState<File | null>(null)
   const [avatarPreview, setAvatarPreview] = useState<string | null>(
     initialData?.avatarUrl || null,
@@ -54,6 +55,7 @@ export default function ProfileForm({
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(updateProfileSchema),
@@ -81,11 +83,27 @@ export default function ProfileForm({
 
   const isBusy = isSubmitting || isPending
 
+  useEffect(() => {
+    return () => {
+      if (avatarPreview?.startsWith('blob:')) {
+        URL.revokeObjectURL(avatarPreview)
+      }
+    }
+  }, [avatarPreview])
+
+  const handleOpenFilePicker = () => {
+    fileInputRef.current?.click()
+  }
+
   const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null
     setAvatarFile(file)
+
     if (file) {
-      setAvatarPreview(URL.createObjectURL(file))
+      const objectUrl = URL.createObjectURL(file)
+      setAvatarPreview(objectUrl)
+    } else {
+      setAvatarPreview(initialData?.avatarUrl || null)
     }
   }
 
@@ -102,6 +120,11 @@ export default function ProfileForm({
         const uploadResult = await uploadImageAction(uploadData)
         if (uploadResult.success && uploadResult.url) {
           finalAvatarUrl = uploadResult.url
+          setAvatarPreview(uploadResult.url)
+          setValue('avatarUrl', uploadResult.url, {
+            shouldDirty: true,
+            shouldValidate: true,
+          })
         } else {
           setFeedback({
             status: 'error',
@@ -111,14 +134,28 @@ export default function ProfileForm({
         }
       }
 
-      const profileId = initialData?.id || ''
-      const result = await updateProfileAction(profileId, {
+      const normalizedData = {
         ...data,
-        avatarUrl: finalAvatarUrl,
-      })
+        name: data.name.trim(),
+        email: data.email.trim(),
+        phone: data.phone.trim(),
+        locationUrl: data.locationUrl.trim(),
+        avatarUrl: finalAvatarUrl.trim(),
+        translations: data.translations.map((translation) => ({
+          ...translation,
+          title: translation.title.trim(),
+          locationName: translation.locationName.trim(),
+          bio: translation.bio?.trim() ?? '',
+          objective: translation.objective?.trim() ?? '',
+        })),
+      }
+
+      const profileId = initialData?.id || ''
+      const result = await updateProfileAction(profileId, normalizedData)
 
       if (result.success) {
         setAvatarFile(null)
+        setFileInputKey((prev) => prev + 1)
         setFeedback({
           status: 'success',
           message: 'Profile updated successfully!',
@@ -139,9 +176,9 @@ export default function ProfileForm({
       noValidate
       className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl"
     >
-      <div className="border-b border-zinc-700 pb-4">
+      <header className="border-b border-zinc-700 pb-4">
         <h2 className="text-2xl font-medium text-zinc-100">Global Settings</h2>
-      </div>
+      </header>
 
       <div className="flex flex-col gap-8 md:flex-row">
         <div className="flex flex-col items-center gap-4">
@@ -161,9 +198,11 @@ export default function ProfileForm({
             )}
           </div>
           <input
+            key={fileInputKey}
             type="file"
             name="avatarFile"
             accept="image/*"
+            disabled={isBusy}
             className="hidden"
             ref={fileInputRef}
             onChange={handleAvatarChange}
@@ -171,7 +210,7 @@ export default function ProfileForm({
           <button
             type="button"
             disabled={isBusy}
-            onClick={() => fileInputRef.current?.click()}
+            onClick={handleOpenFilePicker}
             className="cursor-pointer rounded bg-zinc-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Change Photo
@@ -280,7 +319,7 @@ export default function ProfileForm({
           return (
             <div
               key={language.code}
-              className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
+              className={`flex-col gap-4 ${activeTab === language.code ? 'flex' : 'hidden'}`}
             >
               <FormField
                 label={`Title (${language.code.toUpperCase()})`}

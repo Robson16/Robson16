@@ -80,9 +80,18 @@ export default function SkillForm({
         message: isEditing ? 'Updating skill...' : 'Saving skill...',
       })
 
+      const normalizedData = {
+        ...data,
+        icon: data.icon?.trim() || null,
+        translations: data.translations.map((translation) => ({
+          ...translation,
+          name: translation.name.trim(),
+        })),
+      }
+
       const result = isEditing
-        ? await updateSkillAction(initialData.id, data)
-        : await createSkillAction(data)
+        ? await updateSkillAction(initialData.id, normalizedData)
+        : await createSkillAction(normalizedData)
 
       if (result.success) {
         if (!isEditing && 'skillId' in result) {
@@ -96,6 +105,7 @@ export default function SkillForm({
             ? 'Skill updated successfully!'
             : 'Skill created successfully!',
         })
+        router.refresh()
       } else {
         setFeedback({
           status: 'error',
@@ -111,7 +121,7 @@ export default function SkillForm({
       noValidate
       className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl"
     >
-      <div className="flex items-center justify-between border-b border-zinc-700 pb-4">
+      <header className="flex items-center justify-between border-b border-zinc-700 pb-4">
         <h2 className="text-2xl font-medium text-zinc-100">
           {isEditing ? 'Edit Skill' : 'New Skill'}
         </h2>
@@ -121,7 +131,7 @@ export default function SkillForm({
         >
           ← Back to List
         </Link>
-      </div>
+      </header>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <FormField
@@ -229,10 +239,10 @@ export default function SkillForm({
 
       <button
         type="submit"
-        disabled={isPending}
-        className="mt-4 w-full rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:opacity-50"
+        disabled={isBusy}
+        className="mt-4 w-full cursor-pointer rounded-full bg-emerald-800 py-4 font-bold text-white transition-all hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {isPending
+        {isBusy
           ? 'Processing...'
           : isEditing
             ? 'Save Changes'

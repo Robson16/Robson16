@@ -85,9 +85,20 @@ export default function EducationForm({
         message: isEditing ? 'Updating education...' : 'Saving education...',
       })
 
+      const normalizedData = {
+        ...data,
+        endDate: data.endDate || null,
+        translations: data.translations.map((translation) => ({
+          ...translation,
+          title: translation.title.trim(),
+          institution: translation.institution.trim(),
+          description: translation.description?.trim() ?? '',
+        })),
+      }
+
       const result = isEditing
-        ? await updateEducationAction(initialData.id, data)
-        : await createEducationAction(data)
+        ? await updateEducationAction(initialData.id, normalizedData)
+        : await createEducationAction(normalizedData)
 
       if (result.success) {
         if (!isEditing && 'educationId' in result) {
@@ -103,6 +114,7 @@ export default function EducationForm({
             ? 'Education updated successfully!'
             : 'Education created successfully!',
         })
+        router.refresh()
       } else {
         setFeedback({
           status: 'error',
@@ -118,7 +130,7 @@ export default function EducationForm({
       noValidate
       className="flex w-full max-w-3xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl"
     >
-      <div className="flex items-center justify-between border-b border-zinc-700 pb-4">
+      <header className="flex items-center justify-between border-b border-zinc-700 pb-4">
         <h2 className="text-2xl font-medium text-zinc-100">
           {isEditing ? 'Edit Education' : 'New Education'}
         </h2>
@@ -128,7 +140,7 @@ export default function EducationForm({
         >
           ← Back to List
         </Link>
-      </div>
+      </header>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
         <FormField
@@ -165,24 +177,24 @@ export default function EducationForm({
           />
         </FormField>
 
-        <div className="flex flex-col gap-2 md:col-span-1">
-          <FormField
-            label="Order"
-            htmlFor="order"
-            error={errors.order?.message}
-            required
-          >
-            <FormInput
-              id="order"
-              type="number"
-              hasError={Boolean(errors.order)}
-              {...register('order', {
-                valueAsNumber: true,
-              })}
-              disabled={isBusy}
-            />
-          </FormField>
-        </div>
+        <FormField
+          label="Order"
+          htmlFor="order"
+          error={errors.order?.message}
+          required
+          className="md:col-span-1"
+        >
+          <FormInput
+            id="order"
+            type="number"
+            min={0}
+            hasError={Boolean(errors.order)}
+            {...register('order', {
+              valueAsNumber: true,
+            })}
+            disabled={isBusy}
+          />
+        </FormField>
       </div>
 
       <div className="mt-4 flex flex-col gap-4">
@@ -225,54 +237,48 @@ export default function EducationForm({
               key={language.code}
               className={`flex flex-col gap-4 ${activeTab === language.code ? 'block' : 'hidden'}`}
             >
-              <div className="flex flex-col gap-2">
-                <FormField
-                  label={`Institution Name (${language.code.toUpperCase()})`}
-                  htmlFor={`translation-institution-${language.code}`}
-                  error={institutionError}
-                  required={language.isDefault}
-                >
-                  <FormInput
-                    id={`translation-institution-${language.code}`}
-                    hasError={Boolean(institutionError)}
-                    {...register(`translations.${index}.institution`)}
-                    disabled={isBusy}
-                  />
-                </FormField>
-              </div>
+              <FormField
+                label={`Institution Name (${language.code.toUpperCase()})`}
+                htmlFor={`translation-institution-${language.code}`}
+                error={institutionError}
+                required={language.isDefault}
+              >
+                <FormInput
+                  id={`translation-institution-${language.code}`}
+                  hasError={Boolean(institutionError)}
+                  {...register(`translations.${index}.institution`)}
+                  disabled={isBusy}
+                />
+              </FormField>
 
-              <div className="flex flex-col gap-2">
-                <FormField
-                  label={`Title / Degree (${language.code.toUpperCase()})`}
-                  htmlFor={`translation-title-${language.code}`}
-                  error={titleError}
-                  required={language.isDefault}
-                >
-                  <FormInput
-                    id={`translation-title-${language.code}`}
-                    hasError={Boolean(titleError)}
-                    {...register(`translations.${index}.title`)}
-                    disabled={isBusy}
-                  />
-                </FormField>
-              </div>
+              <FormField
+                label={`Title / Degree (${language.code.toUpperCase()})`}
+                htmlFor={`translation-title-${language.code}`}
+                error={titleError}
+                required={language.isDefault}
+              >
+                <FormInput
+                  id={`translation-title-${language.code}`}
+                  hasError={Boolean(titleError)}
+                  {...register(`translations.${index}.title`)}
+                  disabled={isBusy}
+                />
+              </FormField>
 
-              <div className="flex flex-col gap-2">
-                <FormField
-                  label={`Description (${language.code.toUpperCase()})`}
-                  htmlFor={`translation-description-${language.code}`}
-                  error={descriptionError}
-                >
-                  <FormTextarea
-                    id={`translation-description-${language.code}`}
-                    rows={4}
-                    className="resize-none"
-                    hasError={Boolean(descriptionError)}
-                    {...register(`translations.${index}.description`)}
-                    disabled={isBusy}
-                  />
-                </FormField>
-              </div>
+              <FormField
+                label={`Description (${language.code.toUpperCase()})`}
+                htmlFor={`translation-description-${language.code}`}
+                error={descriptionError}
+              >
+                <FormTextarea
+                  id={`translation-description-${language.code}`}
+                  rows={4}
+                  className="resize-none"
+                  hasError={Boolean(descriptionError)}
+                  {...register(`translations.${index}.description`)}
+                  disabled={isBusy}
+                />
+              </FormField>
             </div>
           )
         })}
