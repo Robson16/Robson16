@@ -1,7 +1,7 @@
 'use client'
 
-import { Link } from '@heroui/react'
 import { sendGTMEvent } from '@next/third-parties/google'
+import Link from 'next/link'
 
 import DynamicIcon from '@/components/ui/DynamicIcon'
 import iconsData from '@/data/icons.json'

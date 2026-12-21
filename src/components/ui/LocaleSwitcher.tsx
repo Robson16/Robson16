@@ -1,15 +1,15 @@
 'use client'
 
-import { ListBox, Select } from '@heroui/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useState, useTransition } from 'react'
+import { HiChevronDown } from 'react-icons/hi2'
 
 import { usePathname, useRouter } from '@/i18n/routing'
 
 const languages = [
   { key: 'pt', label: 'Português (Brasil)' },
   { key: 'en', label: 'English' },
-]
+] as const
 
 export default function LocaleSwitcher() {
   const [isMobile, setIsMobile] = useState(false)
@@ -26,9 +26,9 @@ export default function LocaleSwitcher() {
     return () => window.removeEventListener('resize', checkIsMobile)
   }, [])
 
-  const handleLocaleChange = (value: React.Key | null) => {
-    if (!value) return
-    const nextLocale = String(value) as 'pt' | 'en'
+  const handleLocaleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const nextLocale = event.target.value as 'pt' | 'en'
+    if (!nextLocale || nextLocale === localActive) return
 
     startTransition(() => {
       router.replace(pathname, { locale: nextLocale })
@@ -36,31 +36,29 @@ export default function LocaleSwitcher() {
   }
 
   return (
-    <Select
-      className={isMobile ? 'w-auto' : 'w-52 min-w-52'}
-      value={localActive}
-      onChange={handleLocaleChange}
-      isDisabled={isPending}
-      aria-label={t('languageSelector')}
-    >
-      <Select.Trigger className="border-2 border-solid border-white hover:border-emerald-500">
-        <Select.Value />
-        <Select.Indicator />
-      </Select.Trigger>
-      <Select.Popover>
-        <ListBox>
-          {languages.map((language) => (
-            <ListBox.Item
-              key={language.key}
-              id={language.key}
-              textValue={language.label}
-            >
-              {language.label}
-              <ListBox.ItemIndicator />
-            </ListBox.Item>
-          ))}
-        </ListBox>
-      </Select.Popover>
-    </Select>
+    <div className={`relative ${isMobile ? 'w-auto' : 'w-52 min-w-52'}`}>
+      <select
+        value={localActive}
+        onChange={handleLocaleChange}
+        disabled={isPending}
+        aria-label={t('languageSelector')}
+        className="w-full cursor-pointer appearance-none rounded-xl border-2 border-solid border-white bg-zinc-900/90 py-2 pr-9 pl-3.5 text-sm font-medium text-white transition-colors hover:border-emerald-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/40 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {languages.map((language) => (
+          <option
+            key={language.key}
+            value={language.key}
+            className="bg-zinc-900 text-white"
+          >
+            {language.label}
+          </option>
+        ))}
+      </select>
+
+      <HiChevronDown
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-zinc-300"
+      />
+    </div>
   )
 }

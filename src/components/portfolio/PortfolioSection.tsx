@@ -1,6 +1,5 @@
 'use client'
 
-import { Button } from '@heroui/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -74,17 +73,19 @@ export default function PortfolioSection({
 
         {hasMore && (
           <div className="mt-8 flex items-center justify-center text-center">
-            <Button
-              size="lg"
-              onPress={handleLoadMore}
+            <button
+              type="button"
+              onClick={handleLoadMore}
+              disabled={isLoading}
               className={clsx(
-                'flex items-center gap-2 rounded-full px-8 py-3',
+                'flex cursor-pointer items-center gap-2 rounded-full px-8 py-3',
                 'bg-emerald-800 font-bold text-white transition-all',
                 'hover:bg-emerald-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none',
+                'disabled:cursor-not-allowed disabled:opacity-60',
               )}
             >
               {isLoading ? t('loading') : t('loadMore')}
-            </Button>
+            </button>
           </div>
         )}
       </div>
