@@ -6,7 +6,8 @@ import { FaBriefcase, FaCalendarDays } from 'react-icons/fa6'
 
 import CommitTimeline from '@/components/portfolio/CommitTimeline'
 import Header from '@/components/portfolio/Header'
-import ProjectImageModal from '@/components/portfolio/ProjectImageModal'
+import ProjectGallerySection from '@/components/portfolio/ProjectGallerySection'
+import LightboxImage from '@/components/ui/LightboxImage'
 import { PlatformIcon } from '@/components/ui/PlatformIcon'
 import { env } from '@/env'
 import { db } from '@/lib/prisma'
@@ -178,13 +179,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
           {/* Imagem Principal (Hero) */}
           {project.gallery.length > 0 && (
-            <ProjectImageModal
-              src={project.gallery[0].url}
+            <LightboxImage
+              image={project.gallery[0]}
               alt={`Hero image for ${translation.title}`}
-              triggerClassName="relative mb-16 block aspect-[4/3] w-full overflow-hidden rounded-xl border border-zinc-800 shadow-2xl"
-              imageClassName="object-cover"
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              loading="eager"
+              hoverLabel={t('viewImage')}
+              closeLabel={t('closeModal')}
             />
           )}
 
@@ -336,25 +335,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </div>
 
-          {project.gallery.length > 1 && (
-            <section className="mt-20 border-t border-zinc-800/50 pt-16">
-              <h2 className="mb-12 text-center text-3xl font-semibold text-white">
-                {t('gallery')}
-              </h2>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {project.gallery.slice(1).map((image) => (
-                  <ProjectImageModal
-                    key={image.id}
-                    src={image.url}
-                    alt={`${translation.title} gallery image`}
-                    triggerClassName="group relative aspect-video w-full overflow-hidden rounded-xl border border-zinc-800 shadow-lg"
-                    imageClassName="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                ))}
-              </div>
-            </section>
-          )}
+          <ProjectGallerySection
+            images={project.gallery}
+            title={translation.title}
+            galleryHeading={t('gallery')}
+          />
 
           {project.links.map((link) => {
             if (link.type === 'GITHUB' || link.type === 'GITLAB') {

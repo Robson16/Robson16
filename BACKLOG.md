@@ -145,7 +145,7 @@
 
 ### Story 6.3: Galeria de Imagens Rotativa
 
-- [ ] Exibir as imagens da galeria em um carrossel rotativo.
+- [x] Exibir as imagens da galeria em um carrossel rotativo.
 
 ### Story 6.4: Métricas do Dashboard Administrativo
 
