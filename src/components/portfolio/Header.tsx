@@ -1,12 +1,14 @@
 'use client'
 
+import NextLink from 'next/link'
 import { useParams, usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { IoIosMenu, IoMdClose } from 'react-icons/io'
 
 import LocaleSwitcher from '@/components/ui/LocaleSwitcher'
-import { Link } from '@/i18n/navigation'
+
+import AdminBar from './AdminBar'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -17,7 +19,7 @@ export default function Header() {
 
   const pathname = usePathname()
   const params = useParams()
-  const locale = params.locale as string
+  const locale = (params.locale as string) || 'pt'
 
   const isHomePage = pathname === '/' || pathname === `/${locale}`
 
@@ -57,16 +59,17 @@ export default function Header() {
     }
   }, [isHomePage])
 
+  const navPaddingClass = isScrolled || !isHomePage ? 'lg:py-6' : 'lg:py-5'
+
   const headerBgClass =
-    isScrolled || !isHomePage
-      ? 'bg-zinc-800 shadow-lg lg:py-6'
-      : 'bg-transparent lg:py-5'
+    isScrolled || !isHomePage ? 'bg-zinc-800 shadow-lg' : 'bg-transparent'
 
   return (
     <header
       className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${headerBgClass}`}
     >
-      <div className="container mx-auto">
+      <AdminBar />
+      <div className={`container mx-auto transition-all ${navPaddingClass}`}>
         <nav className="flex items-start justify-between transition-all max-lg:px-4 max-lg:py-6 lg:items-center lg:justify-center lg:space-x-10">
           <button
             type="button"
@@ -94,13 +97,13 @@ export default function Header() {
 
                 return (
                   <li key={href} className="flex items-center py-2 lg:py-0">
-                    <Link
+                    <NextLink
                       onClick={() => setIsOpen(false)}
                       href={linkHref}
                       className={`text-white lg:hover:text-emerald-500 ${isActive ? 'rounded-none border-b-2 border-white' : ''}`}
                     >
                       {label}
-                    </Link>
+                    </NextLink>
                   </li>
                 )
               })}

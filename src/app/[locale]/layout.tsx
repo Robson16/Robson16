@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation'
-import { NextIntlClientProvider } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { ReactNode } from 'react'
 
 import { routing } from '@/i18n/routing'
+import AppProviders from '@/providers/AppProviders'
 
 interface LocaleLayoutProps {
   children: ReactNode
@@ -59,8 +59,8 @@ export default async function LocaleLayout({
   const messages = (await import(`../../../messages/${locale}.json`)).default
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
+    <AppProviders locale={locale} messages={messages}>
       {children}
-    </NextIntlClientProvider>
+    </AppProviders>
   )
 }

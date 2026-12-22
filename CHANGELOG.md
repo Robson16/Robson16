@@ -6,19 +6,19 @@ All notable changes to this project will be documented in this file. See [commit
 
 ### Features
 
-* **admin:** add form wrappers and migrate LanguageForm to React Hook Form ([8ee5f94](https://github.com/Robson16/Robson16/commit/8ee5f9417a1751664c9a79a5d515ab03959e8e05))
-* **admin:** enhance dashboard metrics and navigation ([6ac2603](https://github.com/Robson16/Robson16/commit/6ac2603f3dccdab882aa69c199ccff4a967a8e11))
-* **admin:** migrate CertificationForm to React Hook Form and controlled SkillsSelector ([836eded](https://github.com/Robson16/Robson16/commit/836eded949539d7bc9129d5daa32cb5630ad354e))
-* **admin:** migrate FeatureForm and enforce default translation validation ([ec532fe](https://github.com/Robson16/Robson16/commit/ec532fe07a8b139566f559dbc16bcadc2a609516))
-* **admin:** migrate ProfileForm and SocialLinkForm to React Hook Form ([e2f7ea7](https://github.com/Robson16/Robson16/commit/e2f7ea7b608eb1ad5ec8196b3f8dd9dd21f865d5))
-* **admin:** migrate SkillForm and EducationForm to React Hook Form ([3a056c5](https://github.com/Robson16/Robson16/commit/3a056c5d30911a6df3812e6c9a7bbd8158a5b307))
-* **admin:** migrate SpokenLanguageForm to React Hook Form ([8f41c50](https://github.com/Robson16/Robson16/commit/8f41c509ccea0c862c8ac96014393841b0ad34fe))
-* **admin:** standardize admin tables with TanStack Table DataTable ([a8a2ae0](https://github.com/Robson16/Robson16/commit/a8a2ae0ce1a8392066068f3cbb83fd94aca31193))
-* **portfolio:** implement rotating project gallery lightbox ([a3b9fd0](https://github.com/Robson16/Robson16/commit/a3b9fd0790950e596e007d224da150eca02b789b))
+- **admin:** add form wrappers and migrate LanguageForm to React Hook Form ([8ee5f94](https://github.com/Robson16/Robson16/commit/8ee5f9417a1751664c9a79a5d515ab03959e8e05))
+- **admin:** enhance dashboard metrics and navigation ([6ac2603](https://github.com/Robson16/Robson16/commit/6ac2603f3dccdab882aa69c199ccff4a967a8e11))
+- **admin:** migrate CertificationForm to React Hook Form and controlled SkillsSelector ([836eded](https://github.com/Robson16/Robson16/commit/836eded949539d7bc9129d5daa32cb5630ad354e))
+- **admin:** migrate FeatureForm and enforce default translation validation ([ec532fe](https://github.com/Robson16/Robson16/commit/ec532fe07a8b139566f559dbc16bcadc2a609516))
+- **admin:** migrate ProfileForm and SocialLinkForm to React Hook Form ([e2f7ea7](https://github.com/Robson16/Robson16/commit/e2f7ea7b608eb1ad5ec8196b3f8dd9dd21f865d5))
+- **admin:** migrate SkillForm and EducationForm to React Hook Form ([3a056c5](https://github.com/Robson16/Robson16/commit/3a056c5d30911a6df3812e6c9a7bbd8158a5b307))
+- **admin:** migrate SpokenLanguageForm to React Hook Form ([8f41c50](https://github.com/Robson16/Robson16/commit/8f41c509ccea0c862c8ac96014393841b0ad34fe))
+- **admin:** standardize admin tables with TanStack Table DataTable ([a8a2ae0](https://github.com/Robson16/Robson16/commit/a8a2ae0ce1a8392066068f3cbb83fd94aca31193))
+- **portfolio:** implement rotating project gallery lightbox ([a3b9fd0](https://github.com/Robson16/Robson16/commit/a3b9fd0790950e596e007d224da150eca02b789b))
 
 ### Bug Fixes
 
-* **seed:** increase transaction timeout for remote database seeding ([edd19f7](https://github.com/Robson16/Robson16/commit/edd19f74f00a118dd487ba695db9171a591215fc))
+- **seed:** increase transaction timeout for remote database seeding ([edd19f7](https://github.com/Robson16/Robson16/commit/edd19f74f00a118dd487ba695db9171a591215fc))
 
 ## [3.0.0](https://github.com/Robson16/Robson16/compare/v2.10.0...v3.0.0) (2026-12-18)
 
