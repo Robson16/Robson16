@@ -23,6 +23,8 @@ import {
   LANGUAGE_LEVEL_LABELS,
 } from '@/utils/get-language-level-label'
 
+import ProfileEntityList from './ProfileEntityList'
+
 interface Language {
   code: string
   name: string
@@ -153,58 +155,40 @@ export default function SpokenLanguageForm({
   }
 
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-6 rounded-lg border border-zinc-700 bg-zinc-800 p-8 shadow-2xl">
+    <div className="flex w-full max-w-2xl flex-col gap-6 rounded-lg border border-zinc-700 bg-zinc-800 p-4 shadow-2xl sm:p-8">
       <header className="border-b border-zinc-700 pb-4">
         <h2 className="text-2xl font-medium text-zinc-100">Spoken Languages</h2>
       </header>
 
       <AdminFeedback feedback={feedback} className="text-left" />
 
-      <div className="flex flex-col gap-3">
-        {initialLanguages.map((language) => {
+      <ProfileEntityList
+        items={initialLanguages}
+        isBusy={isBusy}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+        renderContent={(language) => {
           const translation =
             language.translations.find(
               (item) => item.locale === defaultLocale,
             ) || language.translations[0]
+
           return (
-            <div
-              key={language.id}
-              className="flex items-center justify-between rounded border border-zinc-700 bg-zinc-900 p-3"
-            >
-              <div>
-                <p className="font-medium text-zinc-100">
-                  {translation?.name || 'Untitled'}
-                </p>
-                <p className="text-sm text-zinc-400">
-                  {getLanguageLevelLabel(
-                    language.level,
-                    ADMIN_LOCALE,
-                    language.isNative,
-                  )}
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleEdit(language)}
-                  disabled={isBusy}
-                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-900/30 hover:text-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(language.id)}
-                  disabled={isBusy}
-                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  Remove
-                </button>
-              </div>
+            <div>
+              <p className="font-medium text-zinc-100">
+                {translation?.name || 'Untitled'}
+              </p>
+              <p className="text-sm text-zinc-400">
+                {getLanguageLevelLabel(
+                  language.level,
+                  ADMIN_LOCALE,
+                  language.isNative,
+                )}
+              </p>
             </div>
           )
-        })}
-      </div>
+        }}
+      />
 
       <form
         onSubmit={onSubmit}
@@ -267,7 +251,7 @@ export default function SpokenLanguageForm({
         </label>
 
         <div className="flex flex-col gap-4">
-          <div className="flex gap-2 border-b border-zinc-700 pb-2">
+          <div className="flex flex-wrap gap-2 border-b border-zinc-700 pb-2">
             {languages.map((language, index) => {
               const hasTabError = Boolean(errors.translations?.[index])
 

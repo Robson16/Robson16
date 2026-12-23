@@ -18,6 +18,8 @@ import { FormTextarea } from '@/components/ui/FormTextarea'
 import { createFeatureSchema } from '@/schemas/feature.schema'
 import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 
+import ProfileEntityList from './ProfileEntityList'
+
 interface Language {
   code: string
   name: string
@@ -152,7 +154,7 @@ export default function FeatureForm({
   }
 
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl">
+    <div className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-4 shadow-2xl sm:p-8">
       <header className="border-b border-zinc-700 pb-4">
         <h2 className="text-2xl font-medium text-zinc-100">
           Features / Services
@@ -161,52 +163,30 @@ export default function FeatureForm({
 
       <AdminFeedback feedback={feedback} className="text-left" />
 
-      <div className="flex flex-col gap-3">
-        {initialFeatures.length === 0 ? (
-          <p className="text-sm text-zinc-500">No features registered.</p>
-        ) : (
-          initialFeatures.map((feature) => {
-            const currentTranslation =
-              feature.translations.find(
-                (translation) => translation.locale === defaultLocale,
-              ) || feature.translations[0]
+      <ProfileEntityList
+        items={initialFeatures}
+        emptyMessage="No features registered."
+        isBusy={isBusy}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+        renderContent={(feature) => {
+          const currentTranslation =
+            feature.translations.find(
+              (translation) => translation.locale === defaultLocale,
+            ) || feature.translations[0]
 
-            return (
-              <div
-                key={feature.id}
-                className="flex items-center justify-between rounded border border-zinc-700 bg-zinc-900 p-3"
-              >
-                <div className="flex flex-col">
-                  <span className="font-medium text-zinc-100">
-                    {currentTranslation?.title || 'Untitled'}
-                  </span>
-                  <span className="text-sm text-zinc-400">
-                    Icon: {feature.icon}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleEdit(feature)}
-                    disabled={isBusy}
-                    className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-900/30 hover:text-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(feature.id)}
-                    disabled={isBusy}
-                    className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    Remove
-                  </button>
-                </div>
-              </div>
-            )
-          })
-        )}
-      </div>
+          return (
+            <div className="flex flex-col">
+              <span className="font-medium text-zinc-100">
+                {currentTranslation?.title || 'Untitled'}
+              </span>
+              <span className="text-sm text-zinc-400">
+                Icon: {feature.icon}
+              </span>
+            </div>
+          )
+        }}
+      />
 
       <form
         onSubmit={onSubmit}
@@ -217,7 +197,7 @@ export default function FeatureForm({
           {editingId ? 'Edit Feature' : 'Add New Feature'}
         </h3>
 
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row">
           <FormField
             label="Icon (ex: 'code', 'database')"
             htmlFor="feature-icon"
@@ -237,7 +217,7 @@ export default function FeatureForm({
             label="Order"
             htmlFor="feature-order"
             error={errors.order?.message}
-            className="w-32 shrink-0"
+            className="w-full sm:w-32 sm:shrink-0"
           >
             <FormInput
               id="feature-order"
@@ -250,7 +230,7 @@ export default function FeatureForm({
           </FormField>
         </div>
 
-        <div className="mt-2 flex gap-2 border-b border-zinc-700 pb-2">
+        <div className="mt-2 flex flex-wrap gap-2 border-b border-zinc-700 pb-2">
           {languages.map((language, index) => {
             const hasTabError = Boolean(errors.translations?.[index])
 

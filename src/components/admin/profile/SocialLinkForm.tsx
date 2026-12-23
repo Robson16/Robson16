@@ -16,6 +16,8 @@ import { FormField } from '@/components/ui/FormField'
 import { FormInput } from '@/components/ui/FormInput'
 import { createSocialLinkSchema } from '@/schemas/social.schema'
 
+import ProfileEntityList from './ProfileEntityList'
+
 interface SocialLinkFormProps {
   initialSocialLinks: SocialLink[]
   initialFeedback?: AdminFeedbackState
@@ -172,59 +174,34 @@ export default function SocialLinkForm({
   }
 
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-8 shadow-2xl">
+    <div className="flex w-full max-w-2xl flex-col gap-6 rounded-lg bg-zinc-800 p-4 shadow-2xl sm:p-8">
       <header className="border-b border-zinc-700 pb-4">
         <h2 className="text-2xl font-medium text-zinc-100">Social media</h2>
       </header>
 
       <AdminFeedback feedback={feedback} className="text-left" />
 
-      <div className="flex flex-col gap-3">
-        {socialLinks.length === 0 ? (
-          <p className="text-sm text-zinc-500">
-            No social networks registered.
-          </p>
-        ) : (
-          socialLinks.map((link) => (
-            <div
-              key={link.id}
-              className="flex items-center justify-between rounded border border-zinc-700 bg-zinc-900 p-3"
+      <ProfileEntityList
+        items={socialLinks}
+        emptyMessage="No social networks registered."
+        isBusy={isBusy}
+        onEdit={handleEdit}
+        onDelete={handleDeleteSocial}
+        renderContent={(link) => (
+          <div className="flex flex-col">
+            <span className="font-medium text-zinc-100">{link.name}</span>
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm break-all text-zinc-400 hover:text-emerald-400"
             >
-              <div className="flex flex-col">
-                <span className="font-medium text-zinc-100">{link.name}</span>
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sm text-zinc-400 hover:text-emerald-400"
-                >
-                  {link.url}
-                </a>
-                <span className="text-sm text-zinc-400">Icon: {link.icon}</span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleEdit(link)}
-                  disabled={isBusy}
-                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-900/30 hover:text-blue-300 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDeleteSocial(link.id)}
-                  disabled={isBusy}
-                  className="cursor-pointer rounded px-3 py-1 text-sm font-medium text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  Remove
-                </button>
-              </div>
-            </div>
-          ))
+              {link.url}
+            </a>
+            <span className="text-sm text-zinc-400">Icon: {link.icon}</span>
+          </div>
         )}
-      </div>
+      />
 
       <form
         onSubmit={onSubmit}
