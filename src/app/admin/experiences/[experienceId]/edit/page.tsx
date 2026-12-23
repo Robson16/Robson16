@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation'
 
 import ExperienceForm from '@/components/admin/experiences/ExperienceForm'
-import { ADMIN_LOCALE } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
 
 interface EditExperiencePageProps {
   params: Promise<{
@@ -34,19 +34,20 @@ export default async function EditExperiencePage({
     notFound()
   }
 
-  const languages = await db.language.findMany({
-    orderBy: {
-      isDefault: 'desc',
-    },
-  })
-
-  const rawSkills = await db.skill.findMany({
-    include: {
-      translations: {
-        where: { locale: ADMIN_LOCALE },
+  const [languages, rawSkills] = await Promise.all([
+    getAdminLanguages(),
+    db.skill.findMany({
+      include: {
+        translations: {
+          where: {
+            language: {
+              isDefault: true,
+            },
+          },
+        },
       },
-    },
-  })
+    }),
+  ])
 
   const skills = rawSkills.map((skill) => ({
     id: skill.id,

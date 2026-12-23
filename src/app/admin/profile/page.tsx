@@ -5,39 +5,35 @@ import ProfileForm from '@/components/admin/profile/ProfileForm'
 import SocialLinkForm from '@/components/admin/profile/SocialLinkForm'
 import SpokenLanguageForm from '@/components/admin/profile/SpokenLanguageForm'
 import { db } from '@/lib/prisma'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
 
 export const metadata: Metadata = {
   title: 'Profile',
 }
 
 export default async function AdminProfilePage() {
-  const languages = await db.language.findMany({
-    orderBy: {
-      isDefault: 'desc',
-    },
-  })
-
-  const profile = await db.profile.findFirst({
-    include: {
-      translations: true,
-    },
-  })
-
-  const features = await db.feature.findMany({
-    include: { translations: true },
-    orderBy: { order: 'asc' },
-  })
-
-  const socialLinks = await db.socialLink.findMany({
-    orderBy: {
-      order: 'asc',
-    },
-  })
-
-  const spokenLanguages = await db.spokenLanguage.findMany({
-    include: { translations: true },
-    orderBy: { order: 'asc' },
-  })
+  const [languages, profile, features, socialLinks, spokenLanguages] =
+    await Promise.all([
+      getAdminLanguages(),
+      db.profile.findFirst({
+        include: {
+          translations: true,
+        },
+      }),
+      db.feature.findMany({
+        include: { translations: true },
+        orderBy: { order: 'asc' },
+      }),
+      db.socialLink.findMany({
+        orderBy: {
+          order: 'asc',
+        },
+      }),
+      db.spokenLanguage.findMany({
+        include: { translations: true },
+        orderBy: { order: 'asc' },
+      }),
+    ])
 
   return (
     <div className="flex flex-col gap-6">

@@ -7,13 +7,24 @@ import { createElement, ReactElement } from 'react'
 
 import ResumePDF from '@/components/resume/ResumePDF'
 import { env } from '@/env'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
 import { getCurriculumData } from '@/queries/get-curriculum-data.query'
+import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 import { getPublicSiteUrl } from '@/utils/get-public-site-url'
 
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams
-    const locale = searchParams.get('locale') || 'pt'
+    const requestedLocale = searchParams.get('locale')?.toLowerCase()
+
+    const languages = await getAdminLanguages()
+
+    const fallbackLocale = getDefaultLanguageCode(languages)
+    const availableCodes = new Set(languages.map((lang) => lang.code))
+    const locale =
+      requestedLocale && availableCodes.has(requestedLocale)
+        ? requestedLocale
+        : fallbackLocale
 
     const data = await getCurriculumData(locale)
 
@@ -32,6 +43,7 @@ export async function GET(request: NextRequest) {
       previousExperienceTitle: t('previousExperienceTitle'),
       portfolioLabel: t('portfolioLabel'),
       workloadHoursSuffix: t('workloadHoursSuffix'),
+      presentLabel: t('presentLabel'),
       compactExperienceDescriptions: {
         web_2017_2020: t('compactExperienceDescriptions.web_2017_2020'),
         it_2009_2017: t('compactExperienceDescriptions.it_2009_2017'),

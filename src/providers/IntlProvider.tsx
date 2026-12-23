@@ -16,7 +16,11 @@ export default function IntlProvider({
   children,
 }: IntlProviderProps) {
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
+    <NextIntlClientProvider
+      locale={locale}
+      messages={messages}
+      timeZone="America/Sao_Paulo"
+    >
       {children}
     </NextIntlClientProvider>
   )

@@ -9,29 +9,18 @@ import { styles } from './styles'
 
 Font.registerHyphenationCallback((word) => [word])
 
-/** Dados tipados que a consulta do currículo retorna do Prisma. */
 type CurriculumDataType = Awaited<ReturnType<typeof getCurriculumData>>
-
-/** Registro de experiência profissional incluído no currículo. */
 type ResumeExperience = CurriculumDataType['experiences'][number]
 
-/** Experiências consecutivas da mesma empresa exibidas como um único bloco. */
 type ResumeExperienceGroup = {
-  /** Nome localizado da empresa, usado no bloco e no agrupamento. */
   company: string
-  /** Cargos da empresa na ordem recebida da consulta. */
   experiences: ResumeExperience[]
 }
 
-/** Propriedades necessárias para renderizar o currículo localizado. */
 interface ResumePDFProps {
-  /** Locale usado para escolher traduções e formatar datas e idiomas. */
   locale: string
-  /** URL pública do portfólio, normalizada antes de ser renderizada. */
   siteUrl: string
-  /** Dados do perfil e das entidades selecionadas para o currículo. */
   data: CurriculumDataType
-  /** Rótulos e descrições traduzidos para o locale atual. */
   dictionary: {
     objectiveTitle: string
     summaryTitle: string
@@ -44,6 +33,7 @@ interface ResumePDFProps {
     previousExperienceTitle: string
     portfolioLabel: string
     workloadHoursSuffix: string
+    presentLabel: string
     compactExperienceDescriptions: {
       web_2017_2020: string
       it_2009_2017: string
@@ -123,7 +113,11 @@ function formatCompactMonthYear(date: Date, locale: string) {
  * @param locale - Locale usado para formatar datas e o texto de período atual.
  * @returns Intervalo compacto de mês/ano.
  */
-function getDateRange(experiences: ResumeExperience[], locale: string) {
+function getDateRange(
+  experiences: ResumeExperience[],
+  locale: string,
+  presentLabel: string,
+) {
   const startDate = new Date(
     Math.min(
       ...experiences.map((experience) => experience.startDate.getTime()),
@@ -139,10 +133,9 @@ function getDateRange(experiences: ResumeExperience[], locale: string) {
     !hasCurrentRole && endTimes.length > 0
       ? new Date(Math.max(...endTimes))
       : null
-  const present = locale === 'pt' ? 'Presente' : 'Present'
 
   return `${formatCompactMonthYear(startDate, locale)} – ${
-    endDate ? formatCompactMonthYear(endDate, locale) : present
+    endDate ? formatCompactMonthYear(endDate, locale) : presentLabel
   }`
 }
 
@@ -402,7 +395,11 @@ export default function ResumePDF({
                       <View style={styles.roleHeader}>
                         <Text style={styles.roleTitle}>{translation.role}</Text>
                         <Text style={styles.roleDate}>
-                          {getDateRange([experience], locale)}
+                          {getDateRange(
+                            [experience],
+                            locale,
+                            dictionary.presentLabel,
+                          )}
                         </Text>
                       </View>
                       {getDescriptionLines(translation.description).map(
@@ -444,7 +441,8 @@ export default function ResumePDF({
                     >
                       <Text style={styles.bullet}>•</Text>
                       <Text style={styles.bulletText}>
-                        {companies} — {getDateRange(group, locale)}
+                        {companies} —{' '}
+                        {getDateRange(group, locale, dictionary.presentLabel)}
                         {description ? `. ${description}` : ''}
                       </Text>
                     </View>
@@ -464,9 +462,7 @@ export default function ResumePDF({
 
               const endDate = education.endDate
                 ? formatCompactMonthYear(education.endDate, locale)
-                : locale === 'pt'
-                  ? 'Presente'
-                  : 'Present'
+                : dictionary.presentLabel
 
               return (
                 <View

@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation'
 
 import CertificationForm from '@/components/admin/certifications/CertificationForm'
-import { ADMIN_LOCALE } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
+import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 
 interface EditCertificationPageProps {
   params: Promise<{ certificationId: string }>
@@ -16,15 +17,21 @@ export default async function EditCertificationPage({
   const { certificationId } = await params
   const { feedback } = await searchParams
 
-  const [certification, languages, rawSkills, rawParents] = await Promise.all([
+  const [languages, certification, rawSkills, rawParents] = await Promise.all([
+    getAdminLanguages(),
     db.certification.findUnique({
       where: { id: certificationId },
       include: { translations: true, skills: true },
     }),
-    db.language.findMany({ orderBy: { isDefault: 'desc' } }),
     db.skill.findMany({
       include: {
-        translations: { where: { locale: ADMIN_LOCALE } },
+        translations: {
+          where: {
+            language: {
+              isDefault: true,
+            },
+          },
+        },
       },
     }),
     db.certification.findMany({
@@ -35,6 +42,8 @@ export default async function EditCertificationPage({
 
   if (!certification) notFound()
 
+  const defaultLocale = getDefaultLanguageCode(languages)
+
   const skills = rawSkills.map((skill) => ({
     id: skill.id,
     name: skill.translations[0]?.name || 'Unnamed Skill',
@@ -44,7 +53,7 @@ export default async function EditCertificationPage({
     id: item.id,
     title:
       item.translations.find(
-        (translation) => translation.locale === ADMIN_LOCALE,
+        (translation) => translation.locale === defaultLocale,
       )?.title ||
       item.translations[0]?.title ||
       'Untitled',

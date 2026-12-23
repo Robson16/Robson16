@@ -12,7 +12,9 @@ import {
   FaUserCog,
 } from 'react-icons/fa'
 
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
 import { getAdminMetrics } from '@/queries/get-admin-metrics.query'
+import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 
 export const metadata: Metadata = {
   title: 'Dashboard',
@@ -35,6 +37,11 @@ const shortcuts = [
 ]
 
 export default async function AdminDashboardPage() {
+  const [metrics, languages] = await Promise.all([
+    getAdminMetrics(),
+    getAdminLanguages(),
+  ])
+
   const {
     projectsCount,
     resumeProjectsCount,
@@ -44,7 +51,9 @@ export default async function AdminDashboardPage() {
     experiencesCount,
     certificationsCount,
     recentProjects,
-  } = await getAdminMetrics()
+  } = metrics
+
+  const defaultLocale = getDefaultLanguageCode(languages)
 
   const kpis = [
     {
@@ -149,7 +158,8 @@ export default async function AdminDashboardPage() {
             <ul className="divide-y divide-zinc-800">
               {recentProjects.map((project) => {
                 const title =
-                  project.translations.find((t) => t.locale === 'pt')?.title ||
+                  project.translations.find((t) => t.locale === defaultLocale)
+                    ?.title ||
                   project.translations[0]?.title ||
                   project.slug
 

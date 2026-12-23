@@ -7,6 +7,8 @@ import FeaturesSection from '@/components/portfolio/FeaturesSection'
 import Header from '@/components/portfolio/Header'
 import HeroSection from '@/components/portfolio/HeroSection'
 import PortfolioSection from '@/components/portfolio/PortfolioSection'
+import { routing } from '@/i18n/routing'
+import { db } from '@/lib/prisma'
 import { getHomeData } from '@/queries/get-home-data.query'
 
 interface PageProps {
@@ -16,7 +18,19 @@ interface PageProps {
 export const revalidate = 86400
 
 export async function generateStaticParams() {
-  return [{ locale: 'pt' }, { locale: 'en' }]
+  try {
+    const languages = await db.language.findMany({
+      select: { code: true },
+    })
+
+    if (languages.length > 0) {
+      return languages.map(({ code }) => ({ locale: code }))
+    }
+  } catch {
+    // Fallback para build sem conexão com o banco
+  }
+
+  return routing.locales.map((locale) => ({ locale }))
 }
 
 export default async function Home({ params }: PageProps) {

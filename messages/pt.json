@@ -63,6 +63,7 @@
     "previousExperienceTitle": "Experiências Anteriores em Desenvolvimento Web, Sistemas e TI",
     "portfolioLabel": "Portfólio",
     "workloadHoursSuffix": "h",
+    "presentLabel": "Presente",
     "compactExperienceDescriptions": {
       "web_2017_2020": "Desenvolvimento web e de sistemas com PHP, HTML5, CSS3/SASS e JavaScript; automação de build com Gulp/Webpack, SEO e levantamento de requisitos.",
       "it_2009_2017": "Suporte N1/N2, administração de redes, projetos de rollout, migração de dados e sustentação de sistemas comerciais e ERPs."

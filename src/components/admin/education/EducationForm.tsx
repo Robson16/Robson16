@@ -16,6 +16,7 @@ import { FormField } from '@/components/ui/FormField'
 import { FormInput } from '@/components/ui/FormInput'
 import { FormTextarea } from '@/components/ui/FormTextarea'
 import { createEducationSchema } from '@/schemas/education.schema'
+import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 
 interface Language {
   code: string
@@ -43,7 +44,9 @@ export default function EducationForm({
   const [isPending, startTransition] = useTransition()
   const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
+  const [activeTab, setActiveTab] = useState(() =>
+    getDefaultLanguageCode(languages),
+  )
 
   const isEditing = !!initialData
 

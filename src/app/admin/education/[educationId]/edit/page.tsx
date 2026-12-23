@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 
 import EducationForm from '@/components/admin/education/EducationForm'
 import { db } from '@/lib/prisma'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
 
 interface EditEducationPageProps {
   params: Promise<{
@@ -19,24 +20,21 @@ export default async function EditEducationPage({
   const { educationId } = await params
   const { feedback } = await searchParams
 
-  const education = await db.education.findUnique({
-    where: {
-      id: educationId,
-    },
-    include: {
-      translations: true,
-    },
-  })
+  const [education, languages] = await Promise.all([
+    db.education.findUnique({
+      where: {
+        id: educationId,
+      },
+      include: {
+        translations: true,
+      },
+    }),
+    getAdminLanguages(),
+  ])
 
   if (!education) {
     notFound()
   }
-
-  const languages = await db.language.findMany({
-    orderBy: {
-      isDefault: 'desc',
-    },
-  })
 
   return (
     <div className="container mx-auto flex min-h-screen flex-col items-center p-4 py-10">

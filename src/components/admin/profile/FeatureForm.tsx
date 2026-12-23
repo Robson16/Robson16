@@ -16,6 +16,7 @@ import { FormField } from '@/components/ui/FormField'
 import { FormInput } from '@/components/ui/FormInput'
 import { FormTextarea } from '@/components/ui/FormTextarea'
 import { createFeatureSchema } from '@/schemas/feature.schema'
+import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 
 interface Language {
   code: string
@@ -43,13 +44,12 @@ export default function FeatureForm({
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
-  const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
+  const [activeTab, setActiveTab] = useState(() =>
+    getDefaultLanguageCode(languages),
+  )
   const [editingId, setEditingId] = useState<string | null>(null)
 
-  const defaultLocale =
-    languages.find((language) => language.isDefault)?.code ??
-    languages[0]?.code ??
-    'pt'
+  const defaultLocale = getDefaultLanguageCode(languages)
 
   const buildDefaultValues = (item?: FeatureWithTranslations) => ({
     icon: item?.icon ?? '',

@@ -1,13 +1,20 @@
 import CertificationForm from '@/components/admin/certifications/CertificationForm'
-import { ADMIN_LOCALE } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
+import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 
 export default async function NewCertificationPage() {
   const [languages, rawSkills, rawParents] = await Promise.all([
-    db.language.findMany({ orderBy: { isDefault: 'desc' } }),
+    getAdminLanguages(),
     db.skill.findMany({
       include: {
-        translations: { where: { locale: ADMIN_LOCALE } },
+        translations: {
+          where: {
+            language: {
+              isDefault: true,
+            },
+          },
+        },
       },
     }),
     db.certification.findMany({
@@ -15,6 +22,8 @@ export default async function NewCertificationPage() {
       orderBy: [{ order: 'asc' }, { issuedAt: 'desc' }],
     }),
   ])
+
+  const defaultLocale = getDefaultLanguageCode(languages)
 
   const skills = rawSkills.map((skill) => ({
     id: skill.id,
@@ -24,7 +33,7 @@ export default async function NewCertificationPage() {
   const parents = rawParents.map((certification) => ({
     id: certification.id,
     title:
-      certification.translations.find((item) => item.locale === ADMIN_LOCALE)
+      certification.translations.find((item) => item.locale === defaultLocale)
         ?.title ||
       certification.translations[0]?.title ||
       'Untitled',

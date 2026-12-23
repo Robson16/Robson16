@@ -29,6 +29,7 @@ export default async function CVPreviewPage({ params }: PageProps) {
     previousExperienceTitle: t('previousExperienceTitle'),
     portfolioLabel: t('portfolioLabel'),
     workloadHoursSuffix: t('workloadHoursSuffix'),
+    presentLabel: t('presentLabel'),
     compactExperienceDescriptions: {
       web_2017_2020: t('compactExperienceDescriptions.web_2017_2020'),
       it_2009_2017: t('compactExperienceDescriptions.it_2009_2017'),

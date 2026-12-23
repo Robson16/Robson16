@@ -10,6 +10,7 @@ import ProjectGallerySection from '@/components/portfolio/ProjectGallerySection'
 import LightboxImage from '@/components/ui/LightboxImage'
 import { PlatformIcon } from '@/components/ui/PlatformIcon'
 import { env } from '@/env'
+import { routing } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
 import { getProjectLinkLabel } from '@/utils/get-project-link-label'
 
@@ -83,8 +84,15 @@ const getProfileName = cache(async () => {
 export const revalidate = 86400
 
 export async function generateStaticParams() {
-  const projects = await db.project.findMany({ select: { slug: true } })
-  const locales = ['pt', 'en']
+  const [projects, languages] = await Promise.all([
+    db.project.findMany({ select: { slug: true } }),
+    db.language.findMany({ select: { code: true } }).catch(() => []),
+  ])
+
+  const locales =
+    languages.length > 0
+      ? languages.map((lang) => lang.code)
+      : [...routing.locales]
 
   return locales.flatMap((locale) =>
     projects.map((project) => ({ locale, slug: project.slug })),

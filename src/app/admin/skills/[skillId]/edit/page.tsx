@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 
 import SkillForm from '@/components/admin/skills/SkillForm'
 import { db } from '@/lib/prisma'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
 
 interface EditSkillPageProps {
   params: Promise<{
@@ -12,24 +13,21 @@ interface EditSkillPageProps {
 export default async function EditSkillPage({ params }: EditSkillPageProps) {
   const { skillId } = await params
 
-  const skill = await db.skill.findUnique({
-    where: {
-      id: skillId,
-    },
-    include: {
-      translations: true,
-    },
-  })
+  const [languages, skill] = await Promise.all([
+    getAdminLanguages(),
+    db.skill.findUnique({
+      where: {
+        id: skillId,
+      },
+      include: {
+        translations: true,
+      },
+    }),
+  ])
 
   if (!skill) {
     notFound()
   }
-
-  const languages = await db.language.findMany({
-    orderBy: {
-      isDefault: 'desc',
-    },
-  })
 
   return (
     <div className="container mx-auto flex min-h-screen flex-col items-center p-4 py-10">

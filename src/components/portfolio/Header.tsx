@@ -1,8 +1,8 @@
 'use client'
 
 import NextLink from 'next/link'
-import { useParams, usePathname } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { usePathname } from 'next/navigation'
+import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { IoIosMenu, IoMdClose } from 'react-icons/io'
 
@@ -18,8 +18,7 @@ export default function Header() {
   const t = useTranslations('Header')
 
   const pathname = usePathname()
-  const params = useParams()
-  const locale = (params.locale as string) || 'pt'
+  const locale = useLocale()
 
   const isHomePage = pathname === '/' || pathname === `/${locale}`
 

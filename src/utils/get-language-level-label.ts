@@ -1,8 +1,15 @@
 import type { SpokenLanguageLevel } from '@prisma/client'
 
+type SupportedLabelLocale = 'pt' | 'en'
+
+const NATIVE_LABELS: Record<SupportedLabelLocale, string> = {
+  pt: 'Nativo',
+  en: 'Native',
+}
+
 export const LANGUAGE_LEVEL_LABELS: Record<
   SpokenLanguageLevel,
-  { pt: string; en: string }
+  Record<SupportedLabelLocale, string>
 > = {
   A1: {
     pt: 'A1 – Iniciante',
@@ -30,12 +37,19 @@ export const LANGUAGE_LEVEL_LABELS: Record<
   },
 }
 
+function resolveLabelLocale(locale: string): SupportedLabelLocale {
+  const normalized = locale.toLowerCase()
+  if (normalized.startsWith('pt')) return 'pt'
+  return 'en'
+}
+
 export function getLanguageLevelLabel(
   level: SpokenLanguageLevel,
   locale: string,
   isNative = false,
+  nativeLabel?: string,
 ): string {
-  const lang = locale === 'pt' ? 'pt' : 'en'
-  if (isNative) return lang === 'pt' ? 'Nativo' : 'Native'
+  const lang = resolveLabelLocale(locale)
+  if (isNative) return nativeLabel ?? NATIVE_LABELS[lang]
   return LANGUAGE_LEVEL_LABELS[level][lang]
 }

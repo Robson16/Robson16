@@ -16,6 +16,7 @@ import { FormField } from '@/components/ui/FormField'
 import { FormInput } from '@/components/ui/FormInput'
 import { FormSelect } from '@/components/ui/FormSelect'
 import { createSkillSchema } from '@/schemas/skill.schema'
+import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 import { getSkillCategoryLabel } from '@/utils/get-skill-category-label'
 
 interface Language {
@@ -44,7 +45,9 @@ export default function SkillForm({
   const [isPending, startTransition] = useTransition()
   const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
+  const [activeTab, setActiveTab] = useState(() =>
+    getDefaultLanguageCode(languages),
+  )
 
   const isEditing = !!initialData
 

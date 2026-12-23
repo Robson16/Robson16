@@ -26,6 +26,7 @@ import {
   UpdateProjectInput,
   updateProjectSchema,
 } from '@/schemas/project.schema'
+import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 import { getProjectLinkLabel } from '@/utils/get-project-link-label'
 
 interface Language {
@@ -68,7 +69,9 @@ export default function ProjectForm({
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
-  const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
+  const [activeTab, setActiveTab] = useState(() =>
+    getDefaultLanguageCode(languages),
+  )
   const [fileInputKey, setFileInputKey] = useState(0)
 
   const isEditing = !!initialData

@@ -1,41 +1,39 @@
 import ProjectForm from '@/components/admin/projects/ProjectForm'
-import { ADMIN_LOCALE } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
 
 export default async function NewProjectPage() {
-  const languages = await db.language.findMany({
-    orderBy: {
-      isDefault: 'desc',
-    },
-  })
-
-  const skills = await db.skill.findMany({
-    include: {
-      translations: {
-        where: {
-          locale: ADMIN_LOCALE,
-        },
-      },
-    },
-  })
-
-  const experiences = await db.experience.findMany({
-    include: {
-      translations: {
-        where: {
-          language: {
-            isDefault: true,
+  const [languages, skills, experiences] = await Promise.all([
+    getAdminLanguages(),
+    db.skill.findMany({
+      include: {
+        translations: {
+          where: {
+            language: {
+              isDefault: true,
+            },
           },
         },
-        select: {
-          companyName: true,
+      },
+    }),
+    db.experience.findMany({
+      include: {
+        translations: {
+          where: {
+            language: {
+              isDefault: true,
+            },
+          },
+          select: {
+            companyName: true,
+          },
         },
       },
-    },
-    orderBy: {
-      startDate: 'desc',
-    },
-  })
+      orderBy: {
+        startDate: 'desc',
+      },
+    }),
+  ])
 
   const formattedSkills = skills.map((skill) => ({
     id: skill.id,

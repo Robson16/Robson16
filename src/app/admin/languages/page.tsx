@@ -2,29 +2,27 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import LanguagesTable from '@/components/admin/languages/LanguagesTable'
-import { db } from '@/lib/prisma'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
 
 export const metadata: Metadata = {
   title: 'Languages',
 }
 
 export default async function LanguagesPage() {
-  const languages = await db.language.findMany({
-    orderBy: [
-      {
-        isDefault: 'desc',
-      },
-      {
-        name: 'asc',
-      },
-    ],
-  })
+  const languages = await getAdminLanguages()
 
-  const formattedLanguages = languages.map((lang) => ({
-    code: lang.code,
-    name: lang.name,
-    isDefault: lang.isDefault,
-  }))
+  const formattedLanguages = [...languages]
+    .sort((a, b) => {
+      if (a.isDefault !== b.isDefault) {
+        return a.isDefault ? -1 : 1
+      }
+      return a.name.localeCompare(b.name)
+    })
+    .map((lang) => ({
+      code: lang.code,
+      name: lang.name,
+      isDefault: lang.isDefault,
+    }))
 
   return (
     <div className="flex flex-col gap-6">

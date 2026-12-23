@@ -18,6 +18,7 @@ import { FormInput } from '@/components/ui/FormInput'
 import { FormSelect } from '@/components/ui/FormSelect'
 import { FormTextarea } from '@/components/ui/FormTextarea'
 import { createExperienceSchema } from '@/schemas/experience.schema'
+import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 
 interface Language {
   code: string
@@ -54,7 +55,9 @@ export default function ExperienceForm({
   const [isPending, startTransition] = useTransition()
   const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
+  const [activeTab, setActiveTab] = useState(() =>
+    getDefaultLanguageCode(languages),
+  )
 
   const isEditing = !!initialData
 

@@ -5,11 +5,13 @@ import { ProjectLinkType } from '@prisma/client'
 import { isAdminSession } from '@/lib/admin-auth'
 import { db } from '@/lib/prisma'
 import { revalidatePortfolioCache } from '@/lib/revalidate-portfolio'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
 import {
   CreateProjectInput,
   createProjectSchema,
 } from '@/schemas/project.schema'
 import { generateSlug } from '@/utils/generate-slug'
+import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 import { validateTranslations } from '@/utils/validate-translations'
 
 export async function createProjectAction(inputData: CreateProjectInput) {
@@ -32,24 +34,19 @@ export async function createProjectAction(inputData: CreateProjectInput) {
       }
     }
 
-    const defaultLanguage = await db.language.findFirst({
-      where: {
-        isDefault: true,
-      },
-      select: {
-        code: true,
-      },
-    })
+    const languages = await getAdminLanguages()
 
-    if (!defaultLanguage) {
+    if (languages.length === 0) {
       return {
         success: false,
         error: 'No default language is configured.',
       }
     }
 
+    const defaultLocale = getDefaultLanguageCode(languages)
+
     const defaultTranslation = data.translations.find(
-      (translation) => translation.locale === defaultLanguage.code,
+      (translation) => translation.locale === defaultLocale,
     )
 
     if (!defaultTranslation) {

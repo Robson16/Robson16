@@ -17,6 +17,7 @@ import { FormInput } from '@/components/ui/FormInput'
 import { FormSelect } from '@/components/ui/FormSelect'
 import { ADMIN_LOCALE } from '@/i18n/routing'
 import { createSpokenLanguageSchema } from '@/schemas/spoken-language.schema'
+import { getDefaultLanguageCode } from '@/utils/get-default-language-code'
 import {
   getLanguageLevelLabel,
   LANGUAGE_LEVEL_LABELS,
@@ -47,12 +48,11 @@ export default function SpokenLanguageForm({
   const [isPending, startTransition] = useTransition()
   const [feedback, setFeedback] = useState<AdminFeedbackState>(initialFeedback)
   const [editingId, setEditingId] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState(languages[0]?.code || 'pt')
+  const [activeTab, setActiveTab] = useState(() =>
+    getDefaultLanguageCode(languages),
+  )
 
-  const defaultLocale =
-    languages.find((language) => language.isDefault)?.code ??
-    languages[0]?.code ??
-    ADMIN_LOCALE
+  const defaultLocale = getDefaultLanguageCode(languages)
 
   const buildDefaultValues = (item?: SpokenLanguageWithTranslations) => ({
     level: item?.level ?? ('B1' as SpokenLanguageLevel),

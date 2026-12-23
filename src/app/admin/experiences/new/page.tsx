@@ -1,23 +1,22 @@
 import ExperienceForm from '@/components/admin/experiences/ExperienceForm'
-import { ADMIN_LOCALE } from '@/i18n/routing'
 import { db } from '@/lib/prisma'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
 
 export default async function NewExperiencePage() {
-  const languages = await db.language.findMany({
-    orderBy: {
-      isDefault: 'desc',
-    },
-  })
-
-  const skills = await db.skill.findMany({
-    include: {
-      translations: {
-        where: {
-          locale: ADMIN_LOCALE,
+  const [languages, skills] = await Promise.all([
+    getAdminLanguages(),
+    db.skill.findMany({
+      include: {
+        translations: {
+          where: {
+            language: {
+              isDefault: true,
+            },
+          },
         },
       },
-    },
-  })
+    }),
+  ])
 
   const formattedSkills = skills.map((skill) => ({
     id: skill.id,

@@ -1,4 +1,4 @@
-import { db } from '@/lib/prisma'
+import { getAdminLanguages } from '@/queries/get-admin-languages.query'
 
 interface LocaleTranslation {
   locale: string
@@ -11,9 +11,7 @@ export async function validateTranslations<
   translations: T[],
   requiredFields: readonly K[] = [],
 ): Promise<string | null> {
-  const languages = await db.language.findMany({
-    select: { code: true, isDefault: true },
-  })
+  const languages = await getAdminLanguages()
   const languageCodes = new Set(languages.map((language) => language.code))
   const defaultLanguage = languages.find((language) => language.isDefault)
 
