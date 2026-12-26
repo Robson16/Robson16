@@ -27,7 +27,7 @@ export async function generateStaticParams() {
       return languages.map(({ code }) => ({ locale: code }))
     }
   } catch {
-    // Fallback para build sem conexão com o banco
+    return routing.locales.map((locale) => ({ locale }))
   }
 
   return routing.locales.map((locale) => ({ locale }))

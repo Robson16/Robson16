@@ -1,6 +1,5 @@
 import '@/app/globals.css'
 
-import { GoogleTagManager } from '@next/third-parties/google'
 import type { Metadata } from 'next'
 import { Viewport } from 'next'
 import { Roboto } from 'next/font/google'
@@ -35,7 +34,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
-      <GoogleTagManager gtmId={env.GOOGLE_TAG_ID} />
       <body className={roboto.className} suppressHydrationWarning>
         {children}
       </body>

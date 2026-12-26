@@ -13,9 +13,6 @@
     "NextJS",
     "GitHub"
   ],
-  "engines": {
-    "node": ">=24"
-  },
   "scripts": {
     "dev": "next dev",
     "dev:migrate": "prisma migrate dev",
@@ -47,6 +44,8 @@
     "@prisma/client": "7.10.1",
     "@react-pdf/renderer": "^4.9.2",
     "@tanstack/react-table": "^9.3.1",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.2",
     "next": "^16.5.1",

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { ReactNode } from 'react'
 
+import { env } from '@/env'
 import { routing } from '@/i18n/routing'
 import AppProviders from '@/providers/AppProviders'
 
@@ -59,7 +60,7 @@ export default async function LocaleLayout({
   const messages = (await import(`../../../messages/${locale}.json`)).default
 
   return (
-    <AppProviders locale={locale} messages={messages}>
+    <AppProviders locale={locale} messages={messages} gtmId={env.GOOGLE_TAG_ID}>
       {children}
     </AppProviders>
   )
